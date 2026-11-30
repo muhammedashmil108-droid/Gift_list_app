@@ -9,6 +9,7 @@ class Addscreen extends StatefulWidget {
 }
 
 class _AddscreenState extends State<Addscreen> {
+  String? selectedStatus;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -93,8 +94,11 @@ style: TextStyle(
                           fontSize: 13
                         ),
                       ),
+                    ],
+                  ),
 
-
+                ),
+              ),
 
 
                       // GIFT NAME
@@ -133,11 +137,148 @@ style: TextStyle(
                     ),
                 ],
               ),
-                    ],
+              SizedBox(height: 12,),
+
+              
+                      // Person NAME
+
+
+                      Text(
+                        "Person Name",
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+
+                        ),
+                      ),
+                      
+              SizedBox(height: 4,),
+
+              // Textformfield person name
+
+              Row(
+                children: [
+                  Icon(
+                    Icons.person,
+                    color: MainColour.purple,
+                    size: 20,
                   ),
-                ),
+                  SizedBox(width: 8,),
+
+                  Expanded(
+                    
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        hintText: "Enter person name",
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                      ),
+                    ),
+                    ),
+                ],
               ),
-            ],
+
+              SizedBox(height: 12,),
+
+              
+                      // Price
+
+
+                      Text(
+                        "Price (₹)",
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+
+                        ),
+                      ),
+                      
+              SizedBox(height: 4,),
+
+              // Textformfield price
+
+              Row(
+                children: [
+                  Icon(
+                    Icons.currency_rupee,
+                    color: MainColour.purple,
+                    size: 20,
+                  ),
+                  SizedBox(width: 8,),
+
+                  Expanded(
+                    
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        hintText: "Enter price",
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                      ),
+                    ),
+                    ),
+                ],
+              ),
+
+              SizedBox(height: 12,),
+
+              // Status Label
+ Text(
+  "Status",
+  style: TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.bold,
+  ),
+),
+
+ SizedBox(height: 4),
+
+// Status Dropdown
+Row(
+  children: [
+    Icon(
+      Icons.circle,
+      color: MainColour.purple,
+      size: 18,
+    ),
+
+     SizedBox(width: 8),
+
+    Expanded(
+      child: DropdownButtonFormField<String>(
+        initialValue: selectedStatus,
+        hint:  Text("Select status"),
+        decoration: InputDecoration(
+        
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+
+        items:  [
+          DropdownMenuItem(
+            value: "Pending",
+            child: Text("Pending"),
+          ),
+
+          DropdownMenuItem(
+            value: "Purchased",
+            child: Text("Purchased"),
+          ),
+        ],
+
+        onChanged: (value) {
+          setState(() {
+            selectedStatus = value;
+          });
+        },
+      ),
+    ),
+  ],
+),
+
+ SizedBox(height: 12),
+
+                    ],
+
+                  
           ),
         ),
     

@@ -1,6 +1,7 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:gift_list_app/Veiw/addscreen.dart';
 import 'package:gift_list_app/Veiw/homescreen.dart';
 import 'package:gift_list_app/Veiw/loginscreen.dart';
 import 'package:gift_list_app/Veiw/signupscreen.dart';
@@ -30,5 +31,9 @@ static void goToHomenav(BuildContext context) {
       builder: (context) => BottomNavigation(),
     ),
   );
+}
+ static void goToLoginaddpage(BuildContext context){
+    Navigator.push(context, MaterialPageRoute(builder: (context)=> Addscreen())
+    );
 }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/appcolour.dart';
 import 'package:gift_list_app/Veiw/homescreen.dart';
 import 'package:gift_list_app/Veiw/profilescreen.dart';
+import 'package:gift_list_app/navigations/movepage.dart';
 
 
 
@@ -33,7 +34,9 @@ class _BottomNavigationState extends State<BottomNavigation> {
 
       // Add Button
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          Movepage.goToLoginaddpage(context);
+        },
         backgroundColor: MainColour.purple,
         foregroundColor: Colors.white,
         shape:  CircleBorder(),
