@@ -275,6 +275,69 @@ Row(
 ),
 
  SizedBox(height: 12),
+ // Description Label
+const Text(
+  "Description",
+  style: TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.bold,
+  ),
+),
+
+ SizedBox(height: 4),
+
+// Description TextFormField
+Row(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Icon(
+      Icons.description,
+      color: MainColour.purple,
+      size: 20,
+    ),
+
+     SizedBox(width: 8),
+
+    Expanded(
+      child: TextFormField(
+        maxLines: 3,
+        decoration: InputDecoration(
+          hintText: "Enter description...",
+         
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+      ),
+    ),
+  ],
+),
+
+ SizedBox(height: 15),
+
+//  Save button
+
+SizedBox(
+  width: double.infinity,
+  height: 45,
+  child: ElevatedButton(
+    onPressed: (){},
+      style: ElevatedButton.styleFrom(
+      backgroundColor: MainColour.purple,
+      foregroundColor: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
+    ),
+    child:Text(
+      "Save",
+      style: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.bold
+      )
+      ),
+     ),
+),
 
                     ],
 

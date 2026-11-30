@@ -26,9 +26,7 @@ class Movepage {
 }
 static void goToHomenav(BuildContext context) {
   Navigator.pushReplacement(
-    context,
-    MaterialPageRoute(
-      builder: (context) => BottomNavigation(),
+    context, MaterialPageRoute( builder: (context) => BottomNavigation(),
     ),
   );
 }
@@ -36,4 +34,8 @@ static void goToHomenav(BuildContext context) {
     Navigator.push(context, MaterialPageRoute(builder: (context)=> Addscreen())
     );
 }
+  static void goToHome1(BuildContext context){
+    Navigator.push(context, MaterialPageRoute(builder: (context)=> Homescreen())
+    );
+  }
 }
