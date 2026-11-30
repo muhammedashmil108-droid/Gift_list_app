@@ -34,8 +34,8 @@ static void goToHomenav(BuildContext context) {
     Navigator.push(context, MaterialPageRoute(builder: (context)=> Addscreen())
     );
 }
-  static void goToHome1(BuildContext context){
-    Navigator.push(context, MaterialPageRoute(builder: (context)=> Homescreen())
-    );
-  }
+   static void goToHome1(BuildContext context){
+    Navigator.pop(context, MaterialPageRoute(builder: (context)=> BottomNavigation())
+     );
+   }
 }

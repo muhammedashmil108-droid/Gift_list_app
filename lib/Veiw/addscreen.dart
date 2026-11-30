@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/appcolour.dart';
+import 'package:gift_list_app/navigations/movepage.dart';
 
 class Addscreen extends StatefulWidget {
   const Addscreen({super.key});
@@ -16,7 +17,9 @@ class _AddscreenState extends State<Addscreen> {
       appBar: AppBar(
         backgroundColor: MainColour.purple,
         leading: IconButton(
-          onPressed: (){},
+          onPressed: (){
+            Movepage.goToHome1(context);
+          },
            icon:Icon(
             Icons.arrow_back,
              size: 28,
