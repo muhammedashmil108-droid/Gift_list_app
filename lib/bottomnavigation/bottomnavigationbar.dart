@@ -4,6 +4,7 @@ import 'package:gift_list_app/Veiw/homescreen.dart';
 import 'package:gift_list_app/Veiw/profilescreen.dart';
 
 
+
 class BottomNavigation extends StatefulWidget {
   const BottomNavigation({super.key});
 
@@ -35,8 +36,8 @@ class _BottomNavigationState extends State<BottomNavigation> {
         onPressed: () {},
         backgroundColor: MainColour.purple,
         foregroundColor: Colors.white,
-        shape: const CircleBorder(),
-        child: const Icon(Icons.add, size: 30),
+        shape:  CircleBorder(),
+        child:  Icon(Icons.add, size: 30),
       ),
 
       floatingActionButtonLocation:
@@ -44,14 +45,14 @@ class _BottomNavigationState extends State<BottomNavigation> {
 
       // Bottom Navigation
       bottomNavigationBar: ClipRRect(
-        borderRadius: const BorderRadius.only(
+        borderRadius:  BorderRadius.only(
           topLeft: Radius.circular(15),
           topRight: Radius.circular(15),
         ),
 
         child: BottomAppBar(
           color: Colors.white,
-          shape:  CircularNotchedRectangle(),
+          shape: const CircularNotchedRectangle(),
           notchMargin: 6,
 
           child: SizedBox(

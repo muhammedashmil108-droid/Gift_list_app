@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/appcolour.dart';
 import 'package:gift_list_app/Gift%20Card/giftcardmethods.dart';
-import 'package:gift_list_app/bottomnavigation/bottomnavigationbar.dart';
 
 
 class Homescreen extends StatefulWidget {

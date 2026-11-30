@@ -15,15 +15,7 @@ class _ProfilescreenState extends State<Profilescreen> {
     return Scaffold(
          appBar: AppBar(
         backgroundColor: MainColour.purple,
-        leading: IconButton(
-          onPressed: (){
-           Navigator.pop(context);
-          },
-           icon:Icon(
-            Icons.arrow_back,
-             size: 28,
-                  color:  Color.fromARGB(255, 255, 254, 254),
-            ) ),
+       
           title: Text(
         "PROFILE",
         style: TextStyle(
