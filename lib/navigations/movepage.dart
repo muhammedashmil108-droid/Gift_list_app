@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:gift_list_app/Veiw/homescreen.dart';
 import 'package:gift_list_app/Veiw/loginscreen.dart';
 import 'package:gift_list_app/Veiw/signupscreen.dart';
+import 'package:gift_list_app/bottomnavigation/bottomnavigationbar.dart';
 
 class Movepage {
   static void goToLogin(BuildContext context){
@@ -21,5 +22,13 @@ class Movepage {
    static void goToLoginpageback(BuildContext context){
     Navigator.push(context, MaterialPageRoute(builder: (context)=> Loginscreen())
     );
+}
+static void goToHomenav(BuildContext context) {
+  Navigator.pushReplacement(
+    context,
+    MaterialPageRoute(
+      builder: (context) => BottomNavigation(),
+    ),
+  );
 }
 }

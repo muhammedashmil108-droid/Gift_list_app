@@ -11,102 +11,104 @@ Widget giftCard(
   return Card(
     color: Colors.white,
     elevation: 2,
-    margin:  EdgeInsets.only(bottom: 8),
-
+    margin:  EdgeInsets.only(bottom: 22),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(10),
     ),
 
-    child: Column(
-      children: [
+    child: SizedBox(
+      height: 68,
 
-        // ListTile
-        ListTile(
-          contentPadding:  EdgeInsets.all(6),
+      child: ListTile(
+        contentPadding:  EdgeInsets.symmetric(horizontal: 5),
+        minLeadingWidth: 58,
+        horizontalTitleGap: 8,
+       
 
-          // Leading Image
-          leading: Container(
-            height: 60,
-            width: 60,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                image,
-                fit: BoxFit.cover,
-              ),
-            ),
+        // Leading Image
+        leading: ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.asset(
+            image,
+            height: 56,
+            width: 58,
+            fit: BoxFit.contain,
           ),
+        ),
 
-          // Three Texts
-          title: Column(
+        // Gift Details
+        title: SizedBox(
+          height: 58,
+
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
             children: [
 
+              // Gift Name
               Text(
                 name,
                 style:  TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
+                  color: Colors.black,
                 ),
               ),
 
-               SizedBox(height: 8),
-
+              // Person Name
               Text(
                 person,
                 style:  TextStyle(
                   fontSize: 11,
+                  color: Colors.black,
                 ),
               ),
 
-               SizedBox(height: 5),
+              // Price and Status
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
 
-              Text(
-                price,
-                style:  TextStyle(
-                  fontSize: 11,
-                  color: Colors.green,
-                  fontWeight: FontWeight.bold,
-                ),
+                  // Price
+                  Text(
+                    price,
+                    style:  TextStyle(
+                      fontSize: 10,
+                      color: Colors.green,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                  // Status
+                  Container(
+                    padding:  EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 4,
+                    ),
+
+                    decoration: BoxDecoration(
+                      color: statusColor,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+
+                    child: Text(
+                      status,
+                      style:  TextStyle(
+                        color: Colors.white,
+                        fontSize: 9,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+
+                ],
               ),
 
             ],
           ),
         ),
-
-        // Status Container
-        Align(
-          alignment: Alignment.bottomRight,
-          child: Container(
-            margin:  EdgeInsets.only(
-              right: 8,
-              bottom: 5,
-            ),
-            padding:  EdgeInsets.symmetric(
-              horizontal: 8,
-              vertical: 4,
-            ),
-
-            decoration: BoxDecoration(
-              color: statusColor,
-              borderRadius: BorderRadius.circular(10),
-            ),
-
-            child: Text(
-              status,
-              style:  TextStyle(
-                color: Colors.white,
-                fontSize: 9,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ),
-
-      ],
+      ),
     ),
   );
 }

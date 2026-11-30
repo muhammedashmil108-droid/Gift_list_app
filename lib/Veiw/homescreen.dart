@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/appcolour.dart';
 import 'package:gift_list_app/Gift%20Card/giftcardmethods.dart';
+import 'package:gift_list_app/bottomnavigation/bottomnavigationbar.dart';
+
 
 class Homescreen extends StatefulWidget {
   const Homescreen({super.key});
@@ -32,65 +34,61 @@ class _HomescreenState extends State<Homescreen> {
   ),
       ),
   body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: BoxDecoration(
-          gradient:AppColour.backgroundGradient,
-        ),
+  width: double.infinity,
+  height: double.infinity,
+  decoration: BoxDecoration(
+    gradient: AppColour.backgroundGradient,
+  ),
 
-        child: Padding(
-          padding: EdgeInsets.all(22),
+  child: Padding(
+    padding:  EdgeInsets.all(12),
 
-          child: Column(
-            children: [
+    child: Column(
+      children: [
 
+        // Category Filters
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
 
-              // Category Filters
+            // All
+            Container(
+              padding:  EdgeInsets.symmetric(
+                horizontal: 15,
+                vertical: 5,
+              ),
+              decoration: BoxDecoration(
+                color: MainColour.purple,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child:  Text(
+                'All',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
 
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
+            // Pending
+            Container(
+              padding:  EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 5,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.grey.shade300,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child:  Text(
+                'Pending',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
 
-                  // All
-
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 15,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: MainColour.purple,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      "All",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-
-
-                  // Pending
-
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 15,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      "Pending",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                    // Purchased
+            // Purchased
             Container(
               padding:  EdgeInsets.symmetric(
                 horizontal: 12,
@@ -107,78 +105,66 @@ class _HomescreenState extends State<Homescreen> {
                 ),
               ),
             ),
+          ],
+        ),
 
-            SizedBox(height: 15,),
+         SizedBox(height: 60),
+
+        // Gift Cards ListView
+        Expanded(
+         
+            child: ListView(
+              padding: EdgeInsets.zero,
+              children: [
             
-
-            // Gift cards
-
-            Expanded(
-              child:ListView(
-                children: [
-
-                  //  Watch
-                  giftCard(
-                    'assets/images/Giftcardbox.png',
-                    'Watch',
-                    'For : Friend',
-                    '₹1500',
-                    'Purchased',
-                    Colors.green,
-                  ),
-
-                  
-
-                // Headphone 
-                  giftCard(
-                    'assets/images/headphone.png',
-                    'Watch',
-                    'For : Friend',
-                    '₹1500',
-                   'Pending',
-                     Color.fromARGB(255, 255, 169, 9),
-                  ),
-
-
-                     
-
-                //  Book
-                  giftCard(
-                    'assets/images/book.png',
-                    'Watch',
-                    'For : Friend',
-                    '₹1500',
-                    'Pending',
-                     Color.fromARGB(255, 255, 169, 9),
-                  ),
-
-
-
-               
-
-                  //  Perfume
-                  giftCard(
-                    'assets/images/perfume.png',
-                    'Watch',
-                    'For : Friend',
-                    '₹1500',
-                    'Purchased',
-                    Colors.green,
-                  ),
-
-
-                  
-                ],
-              ), 
-              ),
+                giftCard(
+                  'assets/images/Giftcardbox.png',
+                  'Watch',
+                  'For: Friend',
+                  '₹1500',
+                  'Purchased',
+                  Colors.green,
+                ),
+            
+                giftCard(
+                  'assets/images/headphone.png',
+                  'HeadPhones',
+                  'For: Brother',
+                  '₹2000',
+                  'Pending',
+                   Color.fromARGB(255, 255, 169, 9),
+                ),
+            
+                giftCard(
+                  'assets/images/book.png',
+                  'Book',
+                  'For: Sister',
+                  '₹500',
+                  'Pending',
+                   Color.fromARGB(255, 255, 169, 9),
+                ),
+            
+                giftCard(
+                  'assets/images/perfume.png',
+                  'Perfume',
+                  'For: Mom',
+                  '₹1200',
+                  'Purchased',
+                  Colors.green,
+                ),
+              ],
+            ),
+          ),
           
-                ],
-              )
-            ],
-          ),
-          ),
-    
-  )
-  );
+        
+      ],
+    ),
+  ),
+),
+
+
+  
+);
+  
   }
 }

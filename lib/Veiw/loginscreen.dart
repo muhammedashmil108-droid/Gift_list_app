@@ -22,7 +22,7 @@ class _LoginscreenState extends State<Loginscreen> {
       if(usernameController.text == 'ashmil' &&
       passwordController.text == '1234'){
 
-     Movepage.goToHome(context);
+     Movepage.goToHomenav(context);
       }else{
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("Invalid user or password"))
@@ -163,7 +163,9 @@ void dispose() {
             width: double.infinity,
             height: 45,
             child: ElevatedButton(
-              onPressed: login,
+              onPressed:() {
+                login();
+              },
               style: ElevatedButton.styleFrom(
                 backgroundColor: MainColour.purple,
                 foregroundColor: Colors.white,
