@@ -82,11 +82,11 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
               ),
             ),
 
-            const SizedBox(height: 35),
+             SizedBox(height: 55),
 
 // Person Name Row
 Padding(
-  padding: const EdgeInsets.symmetric(horizontal: 20),
+  padding:  EdgeInsets.symmetric(horizontal: 20),
   child: Row(
     children: [
 
@@ -96,9 +96,9 @@ Padding(
         size: 22,
       ),
 
-      const SizedBox(width: 15),
+       SizedBox(width: 15),
 
-      const Text(
+       Text(
         "For",
         style: TextStyle(
           fontSize: 15,
@@ -106,9 +106,9 @@ Padding(
         ),
       ),
 
-      const Spacer(),
+       Spacer(),
 
-      const Text(
+       Text(
         "Friend",
         style: TextStyle(
           fontSize: 15,
@@ -120,7 +120,7 @@ Padding(
   ),
 ),
 
- SizedBox(height: 25),
+ SizedBox(height: 30),
 
 // Price Row
 Padding(
@@ -159,7 +159,7 @@ Padding(
 ),
 
 
- SizedBox(height: 25),
+ SizedBox(height: 30),
 
 // Status Row
 Padding(
@@ -208,11 +208,11 @@ Padding(
     ],
   ),
 ),
-const SizedBox(height: 25),
+ SizedBox(height: 30),
 
 // Description Section
 Padding(
-  padding: const EdgeInsets.symmetric(horizontal: 20),
+  padding:  EdgeInsets.symmetric(horizontal: 20),
   child: Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -255,7 +255,7 @@ Padding(
   ),
 ),
 
- SizedBox(height: 35),
+ SizedBox(height: 80),
 
 // edit and delete buttons
 Padding(
@@ -267,7 +267,7 @@ Padding(
       Expanded(
         child: ElevatedButton.icon(
           onPressed: () {
-            
+            Movepage.goToLoginaddpage(context);
           },
           icon:  Icon(Icons.edit),
           label:  Text("EDIT"),
@@ -288,7 +288,43 @@ Padding(
       Expanded(
         child: ElevatedButton.icon(
           onPressed: () {
-            
+            showDialog(
+    context: context,
+    builder: (context) {
+      return AlertDialog(
+        title:  Text("Delete Gift?"),
+
+        content:  Text(
+          "Are you sure you want to delete this gift?",
+        ),
+
+        actions: [
+
+          // Cancel Button
+          TextButton(
+            onPressed: () {
+             Movepage.gobackdetailspage(context);
+            },
+            child:  Text("Cancel"),
+          ),
+
+          // Delete Button
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            child:  Text(
+              "Delete",
+              style: TextStyle(
+                color: Colors.red,
+              ),
+            ),
+          ),
+
+        ],
+      );
+    },
+  );
           },
           icon: Icon(Icons.delete),
           label:  Text("DELETE"),
