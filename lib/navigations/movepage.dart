@@ -44,4 +44,7 @@ static void goToHomenav(BuildContext context) {
     Navigator.push(context, MaterialPageRoute(builder: (context)=> Giftdetailsscreen())
      );
    }
+   static void gobackdetailspage(BuildContext context){
+    Navigator.pop(context);
+   }
 }

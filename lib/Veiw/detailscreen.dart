@@ -311,7 +311,7 @@ Padding(
           // Delete Button
           TextButton(
             onPressed: () {
-              Navigator.pop(context);
+            Movepage.goToHomenav(context);
             },
             child:  Text(
               "Delete",
