@@ -50,6 +50,41 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
           gradient: AppColour.backgroundGradient,
         ),
 
+        child: Column(
+          children: [
+
+            SizedBox(height: 20,),
+
+
+            // Gift Image
+
+            Container(
+              width: 110,
+              height: 110,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                image:  DecorationImage(
+                  image: AssetImage("assets/images/gift_image.png"),
+                  fit: BoxFit.cover,
+                ),
+              ),
+
+          
+            ),
+            SizedBox(height: 8,),
+
+            Text(
+              "Gift Name",
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+              ),
+            )
+
+          ],
+        ),
+
       ),
 
     );
