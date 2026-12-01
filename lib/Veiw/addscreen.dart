@@ -325,7 +325,7 @@ SizedBox(
   height: 45,
   child: ElevatedButton(
     onPressed: (){
-      Movepage.goToHomenav(context);
+      Movepage.goToHome1(context);
     },
       style: ElevatedButton.styleFrom(
       backgroundColor: MainColour.purple,
