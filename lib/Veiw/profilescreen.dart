@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/appcolour.dart';
+import 'package:gift_list_app/navigations/movepage.dart';
 
 
 class Profilescreen extends StatefulWidget {
@@ -15,6 +16,18 @@ class _ProfilescreenState extends State<Profilescreen> {
     return Scaffold(
          appBar: AppBar(
         backgroundColor: MainColour.purple,
+
+          leading: IconButton(
+          onPressed: () {
+            Movepage.goToHome1(context);
+          },
+          icon:  Icon(
+            Icons.arrow_back,
+            color: Colors.white,
+            size: 28,
+          ),
+        ),
+
        
           title: Text(
         "PROFILE",
@@ -40,8 +53,22 @@ class _ProfilescreenState extends State<Profilescreen> {
         decoration: BoxDecoration(
           gradient:AppColour.backgroundGradient,
         ),
+        child: Column(
+          children: [
+
+            SizedBox(height: 20,),
+            Icon(
+              Icons.person,
+              size: 85,
+              color: MainColour.purple,
+            )
+            
+
+            
+          ],
+        ),
     
-  )
+  ),
     );
   }
 }
