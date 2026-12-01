@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Veiw/addscreen.dart';
+import 'package:gift_list_app/Veiw/detailscreen.dart';
 import 'package:gift_list_app/Veiw/homescreen.dart';
 import 'package:gift_list_app/Veiw/loginscreen.dart';
 import 'package:gift_list_app/Veiw/signupscreen.dart';
@@ -36,6 +37,11 @@ static void goToHomenav(BuildContext context) {
 }
    static void goToHome1(BuildContext context){
     Navigator.pop(context, MaterialPageRoute(builder: (context)=> BottomNavigation())
+     );
+   }
+
+    static void goTodetailspage(BuildContext context){
+    Navigator.push(context, MaterialPageRoute(builder: (context)=> Giftdetailsscreen())
      );
    }
 }

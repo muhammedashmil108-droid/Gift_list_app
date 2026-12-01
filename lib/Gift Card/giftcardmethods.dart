@@ -6,9 +6,16 @@ Widget giftCard(
   String person,
   String price,
   String status,
-  Color statusColor,
+  Color statusColor,{
+      required VoidCallback onTap,
+  }
+  
 ) {
-  return Card(
+  return InkWell(
+    onTap: onTap,
+    child:
+  
+   Card(
     color: Colors.white,
     elevation: 2,
     margin:  EdgeInsets.only(bottom: 22),
@@ -110,5 +117,6 @@ Widget giftCard(
         ),
       ),
     ),
+   ),
   );
 }

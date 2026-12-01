@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/appcolour.dart';
 import 'package:gift_list_app/Gift%20Card/giftcardmethods.dart';
 
+import 'package:gift_list_app/navigations/movepage.dart';
+
 
 class Homescreen extends StatefulWidget {
   const Homescreen({super.key});
@@ -123,6 +125,9 @@ class _HomescreenState extends State<Homescreen> {
                   '₹1500',
                   'Purchased',
                   Colors.green,
+                  onTap: () {
+                   Movepage.goTodetailspage(context);
+                  },
                 ),
             
                 giftCard(
@@ -132,6 +137,9 @@ class _HomescreenState extends State<Homescreen> {
                   '₹2000',
                   'Pending',
                    Color.fromARGB(255, 255, 169, 9),
+                  onTap: () {
+                   Movepage.goTodetailspage(context);
+                  },
                 ),
             
                 giftCard(
@@ -141,6 +149,10 @@ class _HomescreenState extends State<Homescreen> {
                   '₹500',
                   'Pending',
                    Color.fromARGB(255, 255, 169, 9),
+                  onTap: () {
+                   Movepage.goTodetailspage(context);
+                  },
+
                 ),
             
                 giftCard(
@@ -150,6 +162,9 @@ class _HomescreenState extends State<Homescreen> {
                   '₹1200',
                   'Purchased',
                   Colors.green,
+                  onTap: () {
+                   Movepage.goTodetailspage(context);
+                  },
                 ),
               ],
             ),

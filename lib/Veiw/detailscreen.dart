@@ -64,7 +64,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 image:  DecorationImage(
-                  image: AssetImage("assets/images/gift_image.png"),
+                  image: AssetImage("assets/images/Giftcardbox.png"),
                   fit: BoxFit.cover,
                 ),
               ),
@@ -74,13 +74,238 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
             SizedBox(height: 8,),
 
             Text(
-              "Gift Name",
+              "Watch",
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: Colors.black,
               ),
-            )
+            ),
+
+            const SizedBox(height: 35),
+
+// Person Name Row
+Padding(
+  padding: const EdgeInsets.symmetric(horizontal: 20),
+  child: Row(
+    children: [
+
+      Icon(
+        Icons.person,
+        color: MainColour.purple,
+        size: 22,
+      ),
+
+      const SizedBox(width: 15),
+
+      const Text(
+        "For",
+        style: TextStyle(
+          fontSize: 15,
+          color: Colors.black,
+        ),
+      ),
+
+      const Spacer(),
+
+      const Text(
+        "Friend",
+        style: TextStyle(
+          fontSize: 15,
+          color: Colors.black,
+        ),
+      ),
+
+    ],
+  ),
+),
+
+ SizedBox(height: 25),
+
+// Price Row
+Padding(
+  padding:  EdgeInsets.symmetric(horizontal: 20),
+  child: Row(
+    children: [
+
+      Icon(
+        Icons.currency_rupee,
+        color: MainColour.purple,
+        size: 22,
+      ),
+
+       SizedBox(width: 15),
+
+       Text(
+        "Price",
+        style: TextStyle(
+          fontSize: 15,
+          color: Colors.black,
+        ),
+      ),
+
+       Spacer(),
+
+       Text(
+        "₹1500",
+        style: TextStyle(
+          fontSize: 15,
+          color: Colors.black,
+        ),
+      ),
+
+    ],
+  ),
+),
+
+
+ SizedBox(height: 25),
+
+// Status Row
+Padding(
+  padding:  EdgeInsets.symmetric(horizontal: 20),
+  child: Row(
+    children: [
+
+      Icon(
+        Icons.circle,
+        color: MainColour.purple,
+        size: 20,
+      ),
+
+       SizedBox(width: 15),
+
+       Text(
+        "Status",
+        style: TextStyle(
+          fontSize: 15,
+          color: Colors.black,
+        ),
+      ),
+
+       Spacer(),
+
+      Container(
+        padding:  EdgeInsets.symmetric(
+          horizontal: 10,
+          vertical: 5,
+        ),
+        decoration: BoxDecoration(
+          color: Colors.greenAccent,
+          borderRadius: BorderRadius.circular(10),
+        ),
+
+        child:  Text(
+          "Purchased",
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+          ),
+        ),
+      ),
+
+    ],
+  ),
+),
+const SizedBox(height: 25),
+
+// Description Section
+Padding(
+  padding: const EdgeInsets.symmetric(horizontal: 20),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+
+      Row(
+        children: [
+
+          Icon(
+            Icons.description,
+            color: MainColour.purple,
+            size: 22,
+          ),
+
+           SizedBox(width: 15),
+
+           Text(
+            "Description",
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
+          ),
+
+        ],
+      ),
+
+       SizedBox(height: 12),
+
+       Text(
+        "A beautiful watch purchased as a special gift for my friend.",
+        style: TextStyle(
+          fontSize: 14,
+          color: Colors.black87,
+          height: 1.5,
+        ),
+      ),
+
+    ],
+  ),
+),
+
+ SizedBox(height: 35),
+
+// edit and delete buttons
+Padding(
+  padding:  EdgeInsets.symmetric(horizontal: 20),
+  child: Row(
+    children: [
+
+      // Edit Button
+      Expanded(
+        child: ElevatedButton.icon(
+          onPressed: () {
+            
+          },
+          icon:  Icon(Icons.edit),
+          label:  Text("EDIT"),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: MainColour.purple,
+            foregroundColor: Colors.white,
+            padding:  EdgeInsets.symmetric(vertical: 12),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+        ),
+      ),
+
+       SizedBox(width: 15),
+
+      // Delete Button
+      Expanded(
+        child: ElevatedButton.icon(
+          onPressed: () {
+            
+          },
+          icon: Icon(Icons.delete),
+          label:  Text("DELETE"),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.red,
+            foregroundColor: Colors.white,
+            padding:  EdgeInsets.symmetric(vertical: 12),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+        ),
+      ),
+
+    ],
+  ),
+),
 
           ],
         ),
