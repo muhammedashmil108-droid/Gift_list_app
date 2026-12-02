@@ -1,16 +1,16 @@
-import 'package:flutter/material.dart';
-import 'package:gift_list_app/Colors/appcolour.dart';
-import 'package:gift_list_app/navigations/movepage.dart';
+ import 'package:flutter/material.dart';
+ import 'package:gift_list_app/Colors/appcolour.dart';
+ import 'package:gift_list_app/navigations/movepage.dart';
 
-class Giftdetailsscreen extends StatefulWidget {
+ class Giftdetailsscreen extends StatefulWidget {
   const Giftdetailsscreen({super.key});
 
   @override
   State<Giftdetailsscreen> createState() =>
       _GiftdetailsscreenState();
-}
+ }
 
-class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
+ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
 
   @override
   Widget build(BuildContext context) {
@@ -84,8 +84,8 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
 
              SizedBox(height: 55),
 
-// Person Name Row
-Padding(
+ // Person Name Row
+ Padding(
   padding:  EdgeInsets.symmetric(horizontal: 20),
   child: Row(
     children: [
@@ -118,12 +118,12 @@ Padding(
 
     ],
   ),
-),
+ ),
 
  SizedBox(height: 30),
 
-// Price Row
-Padding(
+ // Price Row
+ Padding(
   padding:  EdgeInsets.symmetric(horizontal: 20),
   child: Row(
     children: [
@@ -156,13 +156,13 @@ Padding(
 
     ],
   ),
-),
+ ),
 
 
  SizedBox(height: 30),
 
-// Status Row
-Padding(
+ // Status Row
+ Padding(
   padding:  EdgeInsets.symmetric(horizontal: 20),
   child: Row(
     children: [
@@ -186,32 +186,33 @@ Padding(
        Spacer(),
 
       Container(
-        padding:  EdgeInsets.symmetric(
+         padding:  EdgeInsets.symmetric(
           horizontal: 10,
           vertical: 5,
-        ),
-        decoration: BoxDecoration(
+         ),
+         decoration: BoxDecoration(
           color: Colors.greenAccent,
           borderRadius: BorderRadius.circular(10),
-        ),
+         ),
 
-        child:  Text(
+         child:  Text(
           "Purchased",
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.bold,
             color: Colors.black,
           ),
-        ),
-      ),
+         ),
+         ),
+         ],
+         ),
+         ),
 
-    ],
-  ),
-),
- SizedBox(height: 30),
 
-// Description Section
-Padding(
+         SizedBox(height: 30),
+
+ // Description Section
+ Padding(
   padding:  EdgeInsets.symmetric(horizontal: 20),
   child: Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -236,7 +237,6 @@ Padding(
               color: Colors.black,
             ),
           ),
-
         ],
       ),
 
@@ -257,14 +257,14 @@ Padding(
 
  SizedBox(height: 80),
 
-// edit and delete buttons
-Padding(
+ // edit and delete buttons
+ Padding(
   padding:  EdgeInsets.symmetric(horizontal: 20),
-  child: Row(
+   child: Row(
     children: [
 
       // Edit Button
-      Expanded(
+       Expanded(
         child: ElevatedButton.icon(
           onPressed: () {
             Movepage.goToLoginaddpage(context);
@@ -296,9 +296,9 @@ Padding(
 
         content:  Text(
           "Are you sure you want to delete this gift?",
-        ),
+         ),
 
-        actions: [
+         actions: [
 
           // Cancel Button
           TextButton(
@@ -319,13 +319,12 @@ Padding(
                 color: Colors.red,
               ),
             ),
-          ),
-
-        ],
+           ),
+         ],
+        );
+       },
       );
     },
-  );
-          },
           icon: Icon(Icons.delete),
           label:  Text("DELETE"),
           style: ElevatedButton.styleFrom(
@@ -334,20 +333,16 @@ Padding(
             padding:  EdgeInsets.symmetric(vertical: 12),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
-            ),
+                 ),
+                ),
+               ),
+             ),
+            ],
+           ),
           ),
+         ],
         ),
       ),
-
-    ],
-  ),
-),
-
-          ],
-        ),
-
-      ),
-
     );
   }
 }

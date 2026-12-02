@@ -61,7 +61,30 @@ class _ProfilescreenState extends State<Profilescreen> {
               Icons.person,
               size: 85,
               color: MainColour.purple,
-            )
+            ),
+
+            SizedBox(height: 10,),
+
+            Text(
+              "John Doe",
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Colors.white
+              ),
+            ),
+
+            SizedBox(height: 5,),
+
+            Text(
+              "john.doe@example.com",
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.black,
+              ),
+            ),
+
+            
             
 
             
