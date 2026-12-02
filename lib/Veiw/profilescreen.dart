@@ -124,77 +124,81 @@ class _ProfilescreenState extends State<Profilescreen> {
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
                         ),
-                      ),
-                      const SizedBox(height: 30),
-
-// App info
-TextButton.icon(
-  onPressed: () {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title:  Text(
-            "About Gift List App",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-
-          content:  Text(
-            "Gift List App helps you manage your gifts easily.\n\n"
-            "You can add, view, edit and delete your gift details.\n\n"
-            "Keep track of your gifts and their status in one place!",
-          ),
-
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child:  Text(
-                "OK",
-                style: TextStyle(
-                  color: Colors.purple,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  },
-
-  icon: Icon(
-    Icons.info_outline,
-    color: MainColour.purple,
-  ),
-
-  label:  Text(
-    "App Info",
-    style: TextStyle(
-      color: Colors.black,
-      fontSize: 14,
-      fontWeight: FontWeight.bold,
-    ),
-  ),
-),
+                      )
                     ],
                   )
                 ],
               ),
 
             ),
+             SizedBox(height: 50),
 
-            
-            
-
-            
-          ],
-        ),
-    
+// App info
+Align(
+  alignment: Alignment.centerLeft,
+  child: TextButton.icon(
+    onPressed: () {
+      showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title:  Text("About Gift List App"),
+            content:  Text(
+              "Gift List App helps you manage your gifts easily.\n\n"
+              "You can add, view, edit and delete your gift details.\n\n"
+              "Keep track of your gifts and their status in one place!",
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child:  Text("OK"),
+              ),
+            ],
+          );
+        },
+      );
+    },
+    icon: Icon(Icons.info_outline, color: MainColour.purple,size: 24,),
+    label:  Text(
+      "App Info",
+      style: TextStyle(
+        color: Colors.black,
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
+      ),
+    ),
   ),
+),
+
+ SizedBox(height: 25),
+
+Align(
+  alignment: Alignment.centerLeft,
+  child: TextButton.icon(
+    onPressed: () {
+      // Logout action will be added later
+    },
+    icon:  Icon(
+      Icons.logout,
+      color: MainColour.purple,
+      size: 24,
+    ),
+    label:  Text(
+      "Logout",
+      style: TextStyle(
+        color:Colors.red,
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
+      ),
+    ),
+  ),
+),
+          ],
+  ),
+
+        ),
     );
   }
 }
