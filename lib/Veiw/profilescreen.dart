@@ -121,7 +121,7 @@ class _ProfilescreenState extends State<Profilescreen> {
                       Text(
                         "4",
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: 22,
                           fontWeight: FontWeight.bold,
                         ),
                       )
