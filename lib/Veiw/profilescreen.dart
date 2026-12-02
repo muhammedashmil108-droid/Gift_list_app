@@ -70,7 +70,7 @@ class _ProfilescreenState extends State<Profilescreen> {
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Colors.white
+                color: Colors.black,
               ),
             ),
 
@@ -82,6 +82,54 @@ class _ProfilescreenState extends State<Profilescreen> {
                 fontSize: 14,
                 color: Colors.black,
               ),
+            ),
+
+            SizedBox(height: 25,),
+
+            //one gift total card
+            Container(
+              width: 210,
+              height: 80,
+
+              padding: EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                color: Colors.pink.shade300,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                children: [
+
+
+                  Icon(
+                    Icons.card_giftcard,
+                    color: MainColour.purple,
+                    size: 50,
+                  ),
+
+                  SizedBox(width: 10),
+
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "total Gifts : ",
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                      Text(
+                        "4",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      )
+                    ],
+                  )
+                ],
+              ),
+
             ),
 
             
