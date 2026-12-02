@@ -191,7 +191,7 @@
           vertical: 5,
          ),
          decoration: BoxDecoration(
-          color: Colors.greenAccent,
+          color:  Colors.green,
           borderRadius: BorderRadius.circular(10),
          ),
 
@@ -200,7 +200,7 @@
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.bold,
-            color: Colors.black,
+            color: Colors.white,
           ),
          ),
          ),

@@ -172,8 +172,10 @@ Align(
   ),
 ),
 
- SizedBox(height: 25),
+ SizedBox(height: 35),
 
+
+// Logout button
 Align(
   alignment: Alignment.centerLeft,
   child: TextButton.icon(
