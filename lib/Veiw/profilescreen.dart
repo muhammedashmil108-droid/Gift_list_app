@@ -178,7 +178,33 @@ Align(
   alignment: Alignment.centerLeft,
   child: TextButton.icon(
     onPressed: () {
-      // Logout action will be added later
+      showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title:  Text("Logout"),
+            content:  Text("Are you sure you want to logout?"),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child:  Text("Cancel"),
+              ),
+              TextButton(
+                onPressed: () {
+          
+             Movepage.logout(context);
+                },
+                child:  Text(
+                  "Logout",
+                  style: TextStyle(color: Colors.red),
+                ),
+              ),
+            ],
+          );
+        },
+      );
     },
     icon:  Icon(
       Icons.logout,
