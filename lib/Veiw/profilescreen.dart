@@ -133,7 +133,9 @@ class _ProfilescreenState extends State<Profilescreen> {
             ),
              SizedBox(height: 50),
 
-// App info
+           // App info
+
+           
 Align(
   alignment: Alignment.centerLeft,
   child: TextButton.icon(

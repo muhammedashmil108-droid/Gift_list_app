@@ -47,12 +47,8 @@ static void goToHomenav(BuildContext context) {
    static void gobackdetailspage(BuildContext context){
     Navigator.pop(context);
    }
-   static void logout(BuildContext context) {
-  Navigator.pushAndRemoveUntil(
-    context,
-    MaterialPageRoute(
-      builder: (context) =>  Loginscreen(),
-    ),
+   static void logout(BuildContext context) { 
+    Navigator.pushAndRemoveUntil( context, MaterialPageRoute(  builder: (context) =>  Loginscreen(), ),
     (route) => false,
   );
 }

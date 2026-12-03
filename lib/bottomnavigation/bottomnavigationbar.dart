@@ -55,7 +55,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
 
         child: BottomAppBar(
           color: Colors.white,
-          shape: const CircularNotchedRectangle(),
+          shape:  CircularNotchedRectangle(),
           notchMargin: 6,
 
           child: SizedBox(
@@ -86,7 +86,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
                         size: 22,
                       ),
                       padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
+                      constraints:  BoxConstraints(),
                     ),
 
                     Text(
@@ -101,7 +101,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
                   ],
                 ),
 
-                const SizedBox(width: 50),
+                 SizedBox(width: 50),
 
                 // Profile Button
                 Column(
@@ -124,7 +124,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
                         size: 22,
                       ),
                       padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
+                      constraints:  BoxConstraints(),
                     ),
 
                     Text(

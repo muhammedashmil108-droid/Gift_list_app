@@ -223,24 +223,28 @@ style: TextStyle(
               SizedBox(height: 12,),
 
               // Status Label
- Text(
-  "Status",
-  style: TextStyle(
-    fontSize: 14,
-    fontWeight: FontWeight.bold,
-  ),
-),
 
- SizedBox(height: 4),
 
-// Status Dropdown
-Row(
-  children: [
-    Icon(
-      Icons.circle,
-      color: MainColour.purple,
-      size: 18,
-    ),
+               Text(
+                "Status",
+                 style: TextStyle(
+                fontSize: 14,
+               fontWeight: FontWeight.bold,
+             ),
+            ),
+
+          SizedBox(height: 4),
+
+    // Status Dropdown
+
+
+            Row(
+          children: [
+          Icon(
+          Icons.circle,
+          color: MainColour.purple,
+          size: 18,
+         ),
 
      SizedBox(width: 8),
 
@@ -277,23 +281,30 @@ Row(
   ],
 ),
 
- SizedBox(height: 12),
- // Description Label
-const Text(
-  "Description",
-  style: TextStyle(
-    fontSize: 14,
-    fontWeight: FontWeight.bold,
+         SizedBox(height: 12),
+
+
+      // Description Label
+
+
+
+        Text(
+       "Description",
+        style: TextStyle(
+       fontSize: 14,
+       fontWeight: FontWeight.bold,
   ),
 ),
 
- SizedBox(height: 4),
+     SizedBox(height: 4),
 
-// Description TextFormField
-Row(
-  crossAxisAlignment: CrossAxisAlignment.start,
-  children: [
-    Icon(
+      // Description TextFormField
+
+
+         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+         Icon(
       Icons.description,
       color: MainColour.purple,
       size: 20,

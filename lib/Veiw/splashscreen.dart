@@ -13,8 +13,7 @@ class Splashscreen extends StatefulWidget {
 class _SplashscreenState extends State<Splashscreen> {
 
   @override
-  void initState()
-{
+  void initState(){
   super.initState();
 
 Future.delayed(Duration(seconds: 4),(){

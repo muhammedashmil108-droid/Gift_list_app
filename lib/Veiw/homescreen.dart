@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/appcolour.dart';
 import 'package:gift_list_app/Gift%20Card/giftcardmethods.dart';
-
 import 'package:gift_list_app/navigations/movepage.dart';
 
 
@@ -10,9 +9,9 @@ class Homescreen extends StatefulWidget {
 
   @override
   State<Homescreen> createState() => _HomescreenState();
-}
+ }
 
-class _HomescreenState extends State<Homescreen> {
+ class _HomescreenState extends State<Homescreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -152,7 +151,6 @@ class _HomescreenState extends State<Homescreen> {
                   onTap: () {
                    Movepage.goTodetailspage(context);
                   },
-
                 ),
             
                 giftCard(
@@ -164,21 +162,15 @@ class _HomescreenState extends State<Homescreen> {
                   Colors.green,
                   onTap: () {
                    Movepage.goTodetailspage(context);
-                  },
-                ),
-              ],
-            ),
-          ),
-          
-        
-      ],
+                   },
+                 ),
+               ],
+             ),
+           ), 
+         ],
+       ),
+     ),
     ),
-  ),
-),
-
-
-  
-);
-  
-  }
+  ); 
+ }
 }
