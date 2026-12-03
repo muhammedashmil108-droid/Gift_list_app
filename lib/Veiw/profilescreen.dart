@@ -17,17 +17,7 @@ class _ProfilescreenState extends State<Profilescreen> {
          appBar: AppBar(
         backgroundColor: MainColour.purple,
 
-          leading: IconButton(
-          onPressed: () {
-            Movepage.goToHome1(context);
-          },
-          icon:  Icon(
-            Icons.arrow_back,
-            color: Colors.white,
-            size: 28,
-          ),
-        ),
-
+        
        
           title: Text(
         "PROFILE",

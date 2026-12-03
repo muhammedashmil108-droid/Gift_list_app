@@ -16,6 +16,11 @@ class _LoginscreenState extends State<Loginscreen> {
   final usernameController = TextEditingController();
   final passwordController = TextEditingController();
 
+final _resetFormKey = GlobalKey<FormState>();
+
+final newPasswordController = TextEditingController();
+final confirmPasswordController = TextEditingController();
+
   // LOGIN FUNCTION
   void login(){
     if(_formkey.currentState!.validate()){
@@ -30,10 +35,84 @@ class _LoginscreenState extends State<Loginscreen> {
       }
     }
   }
+
+ // Forget pass function
+ void forgetPassword() {
+  showDialog(
+    context: context,
+    builder: (context) {
+      return AlertDialog(
+        title:  Text("Reset Password"),
+        content: Form(
+          key: _resetFormKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // New Password
+              TextFormField(
+                controller: newPasswordController,
+                obscureText: true,
+                decoration:  InputDecoration(
+                  hintText: "New Password",
+                  prefixIcon: Icon(Icons.lock_outline),
+                ),
+                validator: (value) {
+  if (value == null || value.isEmpty) {
+    return "Please enter new password";
+  } else if (value.length < 4) {
+    return "Password must contain at least 4 characters";
+  }
+  return null;
+},
+              ),
+
+               SizedBox(height: 15),
+
+              // Confirm Password
+              TextFormField(
+                controller: confirmPasswordController,
+                obscureText: true,
+                decoration:  InputDecoration(
+                  hintText: "Confirm Password",
+                  prefixIcon: Icon(Icons.lock_outline),
+                ),
+                validator: (value) {
+  if (value == null || value.isEmpty) {
+    return "Please confirm your password";
+  }
+  return null;
+},
+              ),
+            ],
+          ),
+        ),
+        actions: [
+  TextButton(
+    onPressed: () {
+      Navigator.pop(context);
+    },
+    child:  Text("Cancel"),
+  ),
+
+  ElevatedButton(
+    onPressed: () {
+      Navigator.pop(context);
+    },
+    child:  Text("Save"),
+  ),
+],
+      );
+    },
+  );
+}
+
   @override
 void dispose() {
   usernameController.dispose();
   passwordController.dispose();
+  newPasswordController.dispose();
+  confirmPasswordController.dispose();
+
   super.dispose();
 }
   @override
@@ -142,7 +221,9 @@ void dispose() {
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                onPressed: (){},
+                onPressed: (){
+                  forgetPassword();
+                },
                  child: Text(
                   "Forget password?",
                   style: TextStyle(
