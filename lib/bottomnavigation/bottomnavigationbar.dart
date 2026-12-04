@@ -59,7 +59,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
           notchMargin: 6,
 
           child: SizedBox(
-            height: 45,
+            height: 55,
 
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
