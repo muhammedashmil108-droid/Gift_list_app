@@ -37,187 +37,189 @@ class _ProfilescreenState extends State<Profilescreen> {
       ),
 
       
-        body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: BoxDecoration(
-          gradient:AppColour.backgroundGradient,
-        ),
-        child: Column(
-          children: [
-
-            SizedBox(height: 20,),
-            Icon(
-              Icons.person,
-              size: 85,
-              color: MainColour.purple,
-            ),
-
-            SizedBox(height: 10,),
-
-            Text(
-              "John Doe",
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
-            ),
-
-            SizedBox(height: 5,),
-
-            Text(
-              "john.doe@example.com",
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.black,
-              ),
-            ),
-
-            SizedBox(height: 25,),
-
-            //one gift total card
-            Container(
-              width: 210,
-              height: 80,
-
-              padding: EdgeInsets.symmetric(horizontal: 12),
-              decoration: BoxDecoration(
-                color: Colors.pink.shade300,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Row(
-                children: [
-
-
-                  Icon(
-                    Icons.card_giftcard,
-                    color: MainColour.purple,
-                    size: 50,
-                  ),
-
-                  SizedBox(width: 10),
-
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        "total Gifts : ",
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontStyle: FontStyle.italic,
-                        ),
-                      ),
-                      Text(
-                        "4",
-                        style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      )
-                    ],
-                  )
-                ],
-              ),
-
-            ),
-             SizedBox(height: 50),
-
-           // App info
-
-           
-Align(
-  alignment: Alignment.centerLeft,
-  child: TextButton.icon(
-    onPressed: () {
-      showDialog(
-        context: context,
-        builder: (context) {
-          return AlertDialog(
-            title:  Text("About Gift List App"),
-            content:  Text(
-              "Gift List App helps you manage your gifts easily.\n\n"
-              "You can add, view, edit and delete your gift details.\n\n"
-              "Keep track of your gifts and their status in one place!",
-            ),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                child:  Text("OK"),
-              ),
-            ],
-          );
-        },
-      );
-    },
-    icon: Icon(Icons.info_outline, color: MainColour.purple,size: 24,),
-    label:  Text(
-      "App Info",
-      style: TextStyle(
-        color: Colors.black,
-        fontSize: 20,
-        fontWeight: FontWeight.bold,
-      ),
-    ),
-  ),
-),
-
- SizedBox(height: 35),
-
-
-// Logout button
-Align(
-  alignment: Alignment.centerLeft,
-  child: TextButton.icon(
-    onPressed: () {
-      showDialog(
-        context: context,
-        builder: (context) {
-          return AlertDialog(
-            title:  Text("Logout"),
-            content:  Text("Are you sure you want to logout?"),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                child:  Text("Cancel"),
-              ),
-              TextButton(
-                onPressed: () {
+        body: SafeArea(
+          child: Container(
+          width: double.infinity,
+          height: double.infinity,
+          decoration: BoxDecoration(
+            gradient:AppColour.backgroundGradient,
+          ),
+          child: Column(
+            children: [
           
-             Movepage.logout(context);
-                },
-                child:  Text(
-                  "Logout",
-                  style: TextStyle(color: Colors.red),
+              SizedBox(height: 20,),
+              Icon(
+                Icons.person,
+                size: 85,
+                color: MainColour.purple,
+              ),
+          
+              SizedBox(height: 10,),
+          
+              Text(
+                "John Doe",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
                 ),
               ),
+          
+              SizedBox(height: 5,),
+          
+              Text(
+                "john.doe@example.com",
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.black,
+                ),
+              ),
+          
+              SizedBox(height: 25,),
+          
+              //one gift total card
+              Container(
+                width: 210,
+                height: 80,
+          
+                padding: EdgeInsets.symmetric(horizontal: 12),
+                decoration: BoxDecoration(
+                  color: Colors.white70,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  children: [
+          
+          
+                    Icon(
+                      Icons.card_giftcard,
+                      color: MainColour.purple,
+                      size: 50,
+                    ),
+          
+                    SizedBox(width: 10),
+          
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "total Gifts : ",
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontStyle: FontStyle.italic,
+                          ),
+                        ),
+                        Text(
+                          "4",
+                          style: TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        )
+                      ],
+                    )
+                  ],
+                ),
+          
+              ),
+               SizedBox(height: 50),
+          
+             // App info
+          
+             
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () {
+                showDialog(
+          context: context,
+          builder: (context) {
+            return AlertDialog(
+              title:  Text("About Gift List App"),
+              content:  Text(
+                "Gift List App helps you manage your gifts easily.\n\n"
+                "You can add, view, edit and delete your gift details.\n\n"
+                "Keep track of your gifts and their status in one place!",
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child:  Text("OK"),
+                ),
+              ],
+            );
+          },
+                );
+              },
+              icon: Icon(Icons.info_outline, color: MainColour.purple,size: 24,),
+              label:  Text(
+                "App Info",
+                style: TextStyle(
+          color: Colors.black,
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+          
+           SizedBox(height: 20),
+          
+          
+          // Logout button
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () {
+                showDialog(
+          context: context,
+          builder: (context) {
+            return AlertDialog(
+              title:  Text("Logout"),
+              content:  Text("Are you sure you want to logout?"),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child:  Text("Cancel"),
+                ),
+                TextButton(
+                  onPressed: () {
+            
+               Movepage.logout(context);
+                  },
+                  child:  Text(
+                    "Logout",
+                    style: TextStyle(color: Colors.red,fontSize: 18,fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
+            );
+          },
+                );
+              },
+              icon:  Icon(
+                Icons.logout,
+                color: MainColour.purple,
+                size: 24,
+              ),
+              label:  Text(
+                "Logout",
+                style: TextStyle(
+          color:Colors.red,
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
             ],
-          );
-        },
-      );
-    },
-    icon:  Icon(
-      Icons.logout,
-      color: MainColour.purple,
-      size: 24,
-    ),
-    label:  Text(
-      "Logout",
-      style: TextStyle(
-        color:Colors.red,
-        fontSize: 20,
-        fontWeight: FontWeight.bold,
-      ),
-    ),
-  ),
-),
-          ],
-  ),
-
+            ),
+          
+          ),
         ),
     );
   }

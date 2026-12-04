@@ -33,144 +33,146 @@ class Homescreen extends StatefulWidget {
     ),
   ),
       ),
-  body: Container(
-  width: double.infinity,
-  height: double.infinity,
-  decoration: BoxDecoration(
-    gradient: AppColour.backgroundGradient,
-  ),
-
-  child: Padding(
-    padding:  EdgeInsets.all(12),
-
-    child: Column(
-      children: [
-
-        // Category Filters
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-
-            // All
-            Container(
-              padding:  EdgeInsets.symmetric(
-                horizontal: 15,
-                vertical: 5,
-              ),
-              decoration: BoxDecoration(
-                color: MainColour.purple,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child:  Text(
-                'All',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-
-            // Pending
-            Container(
-              padding:  EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 5,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child:  Text(
-                'Pending',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-
-            // Purchased
-            Container(
-              padding:  EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 5,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child:  Text(
-                'Purchased',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
-        ),
-
-         SizedBox(height: 60),
-
-        // Gift Cards ListView
-        Expanded(
-         
-            child: ListView(
-              padding: EdgeInsets.zero,
-              children: [
-            
-                giftCard(
-                  'assets/images/Giftcardbox.png',
-                  'Watch',
-                  'For: Friend',
-                  '₹1500',
-                  'Purchased',
-                  Colors.green,
-                  onTap: () {
-                   Movepage.goTodetailspage(context);
-                  },
-                ),
-            
-                giftCard(
-                  'assets/images/headphone.png',
-                  'HeadPhones',
-                  'For: Brother',
-                  '₹2000',
-                  'Pending',
-                   Color.fromARGB(255, 255, 169, 9),
-                  onTap: () {
-                   Movepage.goTodetailspage(context);
-                  },
-                ),
-            
-                giftCard(
-                  'assets/images/book.png',
-                  'Book',
-                  'For: Sister',
-                  '₹500',
-                  'Pending',
-                   Color.fromARGB(255, 255, 169, 9),
-                  onTap: () {
-                   Movepage.goTodetailspage(context);
-                  },
-                ),
-            
-                giftCard(
-                  'assets/images/perfume.png',
-                  'Perfume',
-                  'For: Mom',
-                  '₹1200',
-                  'Purchased',
-                  Colors.green,
-                  onTap: () {
-                   Movepage.goTodetailspage(context);
-                   },
-                 ),
-               ],
-             ),
-           ), 
-         ],
-       ),
-     ),
+  body: SafeArea(
+    child: Container(
+    width: double.infinity,
+    height: double.infinity,
+    decoration: BoxDecoration(
+      gradient: AppColour.backgroundGradient,
     ),
+    
+    child: Padding(
+      padding:  EdgeInsets.all(12),
+    
+      child: Column(
+        children: [
+    
+          // Category Filters
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+    
+              // All
+              Container(
+                padding:  EdgeInsets.symmetric(
+                  horizontal: 15,
+                  vertical: 5,
+                ),
+                decoration: BoxDecoration(
+                  color: MainColour.purple,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child:  Text(
+                  'All',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+    
+              // Pending
+              Container(
+                padding:  EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 5,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child:  Text(
+                  'Pending',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+    
+              // Purchased
+              Container(
+                padding:  EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 5,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child:  Text(
+                  'Purchased',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+    
+           SizedBox(height: 60),
+    
+          // Gift Cards ListView
+          Expanded(
+           
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+              
+                  giftCard(
+                    'assets/images/Giftcardbox.png',
+                    'Watch',
+                    'For: Friend',
+                    '₹1500',
+                    'Purchased',
+                    Colors.green,
+                    onTap: () {
+                     Movepage.goTodetailspage(context);
+                    },
+                  ),
+              
+                  giftCard(
+                    'assets/images/headphone.png',
+                    'HeadPhones',
+                    'For: Brother',
+                    '₹2000',
+                    'Pending',
+                     Color.fromARGB(255, 255, 169, 9),
+                    onTap: () {
+                     Movepage.goTodetailspage(context);
+                    },
+                  ),
+              
+                  giftCard(
+                    'assets/images/book.png',
+                    'Book',
+                    'For: Sister',
+                    '₹500',
+                    'Pending',
+                     Color.fromARGB(255, 255, 169, 9),
+                    onTap: () {
+                     Movepage.goTodetailspage(context);
+                    },
+                  ),
+              
+                  giftCard(
+                    'assets/images/perfume.png',
+                    'Perfume',
+                    'For: Mom',
+                    '₹1200',
+                    'Purchased',
+                    Colors.green,
+                    onTap: () {
+                     Movepage.goTodetailspage(context);
+                     },
+                   ),
+                 ],
+               ),
+             ), 
+           ],
+         ),
+       ),
+      ),
+  ),
   ); 
  }
 }
