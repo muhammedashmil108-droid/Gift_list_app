@@ -20,7 +20,8 @@ Future.delayed(Duration(seconds: 4),(){
 if(!mounted)return;
 
 Movepage.goToLogin(context);
-});
+}
+);
 
 } 
  @override
@@ -57,7 +58,11 @@ Movepage.goToLogin(context);
                 color: Colors.deepPurple
               ),
             ),
+
+
             SizedBox(height: 12,),
+
+
             // Tagline
             Text(
               'Save gift ideas for your\nloved ones.',
@@ -70,8 +75,7 @@ Movepage.goToLogin(context);
             ),
           ],
         ),
-      ),
-      
+      ), 
     );
   }
 }
