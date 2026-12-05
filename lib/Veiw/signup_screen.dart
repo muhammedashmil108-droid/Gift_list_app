@@ -18,6 +18,16 @@ final emailController = TextEditingController();
 final passwordController = TextEditingController();
 final confirmPasswordController = TextEditingController();
 
+
+@override
+void dispose() {
+  usernameController.dispose();
+  emailController.dispose();
+  passwordController.dispose();
+  confirmPasswordController.dispose();
+  super.dispose();
+}
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -248,9 +258,11 @@ final confirmPasswordController = TextEditingController();
                 ),
                 SizedBox(height: 1,),
                 TextButton(
-                  onPressed: (){
-                    Movepage.goToLogin(context);
-                  },
+                 onPressed: () {
+  if (_formKey.currentState!.validate()) {
+    Movepage.goToLogin(context);
+  }
+},
                    child: Text(
                     "Sign In",
                     style: TextStyle(
