@@ -17,7 +17,8 @@ final usernameController = TextEditingController();
 final emailController = TextEditingController();
 final passwordController = TextEditingController();
 final confirmPasswordController = TextEditingController();
-
+bool isPasswordVisible = false;
+bool isConfirmPasswordVisible = false;
 
 @override
 void dispose() {
@@ -188,52 +189,84 @@ void signup() {
               
                     SizedBox(height: 6,),
               
-                    TextFormField(
-                    controller: passwordController,
-                      obscureText: true,
-                      decoration: InputDecoration(
-              hintText:"Enter your password",
-                prefixIcon: Icon(Icons.lock_outline),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
-                      ),
-                        validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return "Please enter your password";
-                  } else if (!RegExp(r'^[0-9]{4}$').hasMatch(value)) {
-                    return "Password must contain exactly 4 digits";
-                  }
-                  return null;
-                },
-                    ),
-              
-                      SizedBox(height: 12,),
-                      Text(
-                      "Confirm Password*",
-                      style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-                      ),
-                    ),
-               SizedBox(height: 6,),
-              
-                    TextFormField(
-                      controller: confirmPasswordController,
-                      obscureText: true,
-                      decoration: InputDecoration(
-              hintText:"Confirm your password",
-                prefixIcon: Icon(Icons.lock_outline),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
-                      ),
-                        validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return "Please confirm your password";
-                  } else if (value != passwordController.text) {
-                    return "Password does not match";
-                  }
-                  return null;
-                },
-                    ),
-              
+                 
+TextFormField(
+  controller: passwordController,
+  obscureText: !isPasswordVisible,
+  decoration: InputDecoration(
+    hintText: "Enter your password",
+    prefixIcon: Icon(Icons.lock_outline),
+    suffixIcon: IconButton(
+      icon: Icon(
+        isPasswordVisible
+            ? Icons.visibility
+            : Icons.visibility_off,
+      ),
+      onPressed: () {
+        setState(() {
+          isPasswordVisible = !isPasswordVisible;
+        });
+      },
+    ),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+    ),
+  ),
+  validator: (value) {
+    if (value == null || value.isEmpty) {
+      return "Please enter your password";
+    } else if (!RegExp(r'^[0-9]{4}$').hasMatch(value)) {
+      return "Password must contain exactly 4 digits";
+    }
+    return null;
+  },
+),
+
+SizedBox(height: 12),
+
+Text(
+  "Confirm Password*",
+  style: TextStyle(
+    fontSize: 15,
+    fontWeight: FontWeight.bold,
+  ),
+),
+
+SizedBox(height: 6),
+
+TextFormField(
+  controller: confirmPasswordController,
+  obscureText: !isConfirmPasswordVisible,
+  decoration: InputDecoration(
+    hintText: "Confirm your password",
+    prefixIcon: Icon(Icons.lock_outline),
+    suffixIcon: IconButton(
+      icon: Icon(
+        isConfirmPasswordVisible
+            ? Icons.visibility
+            : Icons.visibility_off,
+      ),
+      onPressed: () {
+        setState(() {
+          isConfirmPasswordVisible =
+              !isConfirmPasswordVisible;
+        });
+      },
+    ),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+    ),
+  ),
+  validator: (value) {
+    if (value == null || value.isEmpty) {
+      return "Please confirm your password";
+    } else if (value != passwordController.text) {
+      return "Password does not match";
+    }
+    return null;
+  },
+),
+
                     SizedBox(height: 45,),
               
                     // Register Account Button

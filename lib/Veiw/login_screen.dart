@@ -20,90 +20,170 @@ final _resetFormKey = GlobalKey<FormState>();
 final newPasswordController = TextEditingController();
 final confirmPasswordController = TextEditingController();
 
+bool isPasswordVisible = false;
+bool isResetPasswordVisible = false;
+
+
   // LOGIN FUNCTION
   void login(){
     if(_formkey.currentState!.validate()){
-      if(usernameController.text == 'ashmil' &&
+      if(usernameController.text == 'Ashmil' &&
       passwordController.text == '1234'){
 
      Movepage.goToHomenav(context);
-      }else{
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Invalid user or password"))
-        );
+      }else {
+      showDialog(
+        context: context,
+        builder: (dialogContext) {
+          return AlertDialog(
+            title: Text("Account Not Found"),
+            content: Text(
+              "You don't have an account. Please sign up first! \n"
+              "                                        or                        \n"
+              "Your username or password is incorrect. Please try again.",
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(dialogContext);
+                },
+                child: Text("Cancel"),
+              ),
+
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(dialogContext);
+                  Movepage.goToSignup(context);
+                },
+                child: Text("Sign Up"),
+              ),
+            ],
+          );
+        },
+      );
       }
-    }
+      }
   }
 
- // Forget pass function
- void forgetPassword() {
+// Forget pass function
+void forgetPassword() {
   showDialog(
     context: context,
     builder: (context) {
-      return AlertDialog(
-        title:  Text("Reset Password"),
-        content: Form(
-          key: _resetFormKey,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // New Password
-              TextFormField(
-                controller: newPasswordController,
-                obscureText: true,
-                decoration:  InputDecoration(
-                  hintText: "New Password",
-                  prefixIcon: Icon(Icons.lock_outline),
-                ),
-                validator: (value) {
-  if (value == null || value.isEmpty) {
-    return "Please enter new password";
-  } else if (value.length < 4) {
-    return "Password must contain at least 4 characters";
-  }
-  return null;
-},
+      return StatefulBuilder(
+        builder: (context, setDialogState) {
+          return AlertDialog(
+            title: Text("Reset Password"),
+            content: Form(
+              key: _resetFormKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Username
+                  TextFormField(
+                    controller: usernameController,
+                    decoration: InputDecoration(
+                      hintText: "Enter your username",
+                      prefixIcon: Icon(Icons.person_outline),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Please enter username";
+                      } else if (value != 'Ashmil') {
+                        return "Username not found";
+                      }
+                      return null;
+                    },
+                  ),
+
+                  SizedBox(height: 15),
+
+                  // New Password
+                  TextFormField(
+                    controller: newPasswordController,
+                    obscureText: !isResetPasswordVisible,
+                    decoration: InputDecoration(
+                      hintText: "New Password",
+                      prefixIcon: Icon(Icons.lock_outline),
+                       suffixIcon: IconButton(
+                        icon: Icon(
+                          isResetPasswordVisible
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                        ),
+                        onPressed: () {
+                          setDialogState(() {
+                            isResetPasswordVisible =
+                                !isResetPasswordVisible;
+                          });
+                        },
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Please enter new password";
+                      } else if (value.length < 4) {
+                        return "Password must contain at least 4 characters";
+                      }
+                      return null;
+                    },
+                  ),
+
+                  SizedBox(height: 15),
+
+                  // Confirm Password
+                  TextFormField(
+                    controller: confirmPasswordController,
+                    obscureText: !isResetPasswordVisible,
+                    decoration: InputDecoration(
+                      hintText: "Confirm Password",
+                      prefixIcon: Icon(Icons.lock_outline),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          isResetPasswordVisible
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                        ),
+                        onPressed: () {
+                          setDialogState(() {
+                            isResetPasswordVisible =
+                                !isResetPasswordVisible;
+                          });
+                        },
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Please confirm your password";
+                      }
+                      return null;
+                    },
+                  ),
+                ],
               ),
-
-               SizedBox(height: 15),
-
-              // Confirm Password
-              TextFormField(
-                controller: confirmPasswordController,
-                obscureText: true,
-                decoration:  InputDecoration(
-                  hintText: "Confirm Password",
-                  prefixIcon: Icon(Icons.lock_outline),
-                ),
-                validator: (value) {
-  if (value == null || value.isEmpty) {
-    return "Please confirm your password";
-  }
-  return null;
-},
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: Text("Cancel"),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: Text("Save"),
               ),
             ],
-          ),
-        ),
-        actions: [
-  TextButton(
-    onPressed: () {
-      Navigator.pop(context);
-    },
-    child:  Text("Cancel"),
-  ),
-
-  ElevatedButton(
-    onPressed: () {
-      Navigator.pop(context);
-    },
-    child:  Text("Save"),
-  ),
-],
+          );
+        },
       );
     },
   );
 }
+
+
 
   @override
 void dispose() {
@@ -174,7 +254,7 @@ void dispose() {
                child : Column(
                 children: [
               
-               // Email TextFormFeild
+               // username TextFormFeild
                TextFormField(
                 controller: usernameController,
                decoration: InputDecoration(
@@ -198,12 +278,26 @@ void dispose() {
               
               TextFormField(
                 controller: passwordController,
-                obscureText: true,
-                decoration: InputDecoration(
-                  hintText: "Enter your password",
-                  prefixIcon: Icon(Icons.lock_outline),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
-                ),
+             obscureText: !isPasswordVisible,
+decoration: InputDecoration(
+  hintText: "Enter your password",
+  prefixIcon: Icon(Icons.lock_outline),
+  suffixIcon: IconButton(
+    icon: Icon(
+      isPasswordVisible
+          ? Icons.visibility
+          : Icons.visibility_off,
+    ),
+    onPressed: () {
+      setState(() {
+        isPasswordVisible = !isPasswordVisible;
+      });
+    },
+  ),
+  border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(10),
+  ),
+),
                 validator: (value) {
                   if(value == null || value.isEmpty){
                     return 'Please enter password';

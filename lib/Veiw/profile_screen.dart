@@ -15,6 +15,7 @@ class _ProfilescreenState extends State<Profilescreen> {
   Widget build(BuildContext context) {
     return Scaffold(
          appBar: AppBar(
+          automaticallyImplyLeading: false,
         backgroundColor: MainColour.purple,
 
         
