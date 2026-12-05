@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:gift_list_app/Colors/appcolour.dart';
-import 'package:gift_list_app/navigations/movepage.dart';
+import 'package:gift_list_app/Colors/app_color.dart';
+import 'package:gift_list_app/navigations/move_page.dart';
 
 class Loginscreen extends StatefulWidget {
   const Loginscreen({super.key});
@@ -8,7 +8,6 @@ class Loginscreen extends StatefulWidget {
   @override
   State<Loginscreen> createState() => _LoginscreenState();
 }
-
 class _LoginscreenState extends State<Loginscreen> {
 
   final _formkey = GlobalKey<FormState>();
@@ -135,29 +134,29 @@ void dispose() {
                 child: Column(
                   children: [
               
-              SizedBox(height: 25,),
+               SizedBox(height: 25,),
               
-              // Gift image
+               // Gift image
               
-              Image.asset(
+               Image.asset(
                 'assets/images/giftbox.png',
                 height: 140,
                 width: 140,
                 fit: BoxFit.contain,
-              ),
+               ),
               
-              SizedBox(height: 20,),
+                SizedBox(height: 20,),
               
-              // Welcome Text
+               // Welcome Text
               
-              Text(
+               Text(
                 "Welcome Back!",
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
                 ),
-              ),
+               ),
               
                SizedBox(height: 12,),
               
@@ -169,28 +168,28 @@ void dispose() {
                 ),
                ),
               
-               SizedBox(height: 60,),
-              Form(
-              key: _formkey,
-              child : Column(
+                SizedBox(height: 60,),
+               Form(
+               key: _formkey,
+               child : Column(
                 children: [
               
-              // Email TextFormFeild
+               // Email TextFormFeild
                TextFormField(
                 controller: usernameController,
-              decoration: InputDecoration(
-                hintText: "Enter your email",
-                prefixIcon: Icon(Icons.email_outlined),
+               decoration: InputDecoration(
+                hintText: "Enter your username",
+                prefixIcon: Icon(Icons.person_outline),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
-              ),
-              validator: (value) {
+               ),
+               validator: (value) {
                 if(value == null || value.isEmpty){
                   return 'Please enter username';
                 } else if(!RegExp(r'^[a-zA-Z]+$').hasMatch(value)) {
                   return "username must contain only letter";
                 }
                 return null;
-              },
+               },
                ),
               
                SizedBox(height: 10,),
@@ -287,7 +286,7 @@ void dispose() {
                        Text(
               'Sign up',
               style: TextStyle(
-                fontSize: 10,
+                fontSize: 15,
                 color: MainColour.purple,
                 fontWeight: FontWeight.bold,
                 decoration: TextDecoration.underline,
@@ -297,12 +296,10 @@ void dispose() {
                   ),
                 ),
               ),
-                  
-                
                   ],
                 ),
                 ),
-            )
+            ),
             ),
         ),
       ),

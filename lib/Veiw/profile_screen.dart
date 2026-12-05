@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:gift_list_app/Colors/appcolour.dart';
-import 'package:gift_list_app/navigations/movepage.dart';
+import 'package:gift_list_app/Colors/app_color.dart';
+import 'package:gift_list_app/navigations/move_page.dart';
 
 
 class Profilescreen extends StatefulWidget {

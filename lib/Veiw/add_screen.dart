@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:gift_list_app/Colors/appcolour.dart';
-import 'package:gift_list_app/navigations/movepage.dart';
+import 'package:gift_list_app/Colors/app_color.dart';
+import 'package:gift_list_app/navigations/move_page.dart';
 
 class Addscreen extends StatefulWidget {
   const Addscreen({super.key});
@@ -15,6 +15,7 @@ class _AddscreenState extends State<Addscreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: MainColour.purple,
         leading: IconButton(
           onPressed: (){

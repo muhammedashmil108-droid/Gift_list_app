@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:gift_list_app/Colors/appcolour.dart';
-import 'package:gift_list_app/Veiw/homescreen.dart';
-import 'package:gift_list_app/Veiw/profilescreen.dart';
-import 'package:gift_list_app/navigations/movepage.dart';
+import 'package:gift_list_app/Colors/app_color.dart';
+import 'package:gift_list_app/Veiw/home_screen.dart';
+import 'package:gift_list_app/Veiw/profile_screen.dart';
+import 'package:gift_list_app/navigations/move_page.dart';
 
 
 

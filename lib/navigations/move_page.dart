@@ -1,11 +1,11 @@
 
 
 import 'package:flutter/material.dart';
-import 'package:gift_list_app/Veiw/addscreen.dart';
-import 'package:gift_list_app/Veiw/detailscreen.dart';
-import 'package:gift_list_app/Veiw/homescreen.dart';
-import 'package:gift_list_app/Veiw/loginscreen.dart';
-import 'package:gift_list_app/Veiw/signupscreen.dart';
+import 'package:gift_list_app/Veiw/add_screen.dart';
+import 'package:gift_list_app/Veiw/details_screen.dart';
+import 'package:gift_list_app/Veiw/home_screen.dart';
+import 'package:gift_list_app/Veiw/login_screen.dart';
+import 'package:gift_list_app/Veiw/signup_screen.dart';
 import 'package:gift_list_app/bottomnavigation/bottomnavigationbar.dart';
 
 class Movepage {

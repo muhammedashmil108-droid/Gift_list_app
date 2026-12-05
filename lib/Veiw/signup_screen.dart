@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:gift_list_app/Colors/appcolour.dart';
-import 'package:gift_list_app/navigations/movepage.dart';
+import 'package:gift_list_app/Colors/app_color.dart';
+import 'package:gift_list_app/navigations/move_page.dart';
 
 class Signupscreen extends StatefulWidget {
   const Signupscreen({super.key});
@@ -10,6 +10,14 @@ class Signupscreen extends StatefulWidget {
 }
 
 class _SignupscreenState extends State<Signupscreen> {
+
+final _formKey = GlobalKey<FormState>();
+
+final usernameController = TextEditingController();
+final emailController = TextEditingController();
+final passwordController = TextEditingController();
+final confirmPasswordController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -75,7 +83,7 @@ class _SignupscreenState extends State<Signupscreen> {
                   // Full Name text feild
             
                   Text(
-                    "FULL NAME*",
+                    "Username*",
                     style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.bold,
@@ -85,19 +93,29 @@ class _SignupscreenState extends State<Signupscreen> {
                   SizedBox(height: 6,),
             
                   TextFormField(
+                    controller: usernameController,
                     decoration: InputDecoration(
-            hintText:"Enter your name",
+            hintText:"Enter your username",
               prefixIcon: Icon(Icons.person_2_outlined),
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
                     ),
-                  ),
+                      validator: (value) {
+    if (value == null || value.isEmpty) {
+      return "Please enter your username";
+    } else if (!RegExp(r'^[a-zA-Z]+$').hasMatch(value)) {
+      return "Username must contain only letters";
+    }
+    return null;
+  },
+),
+                  
             
                   SizedBox(height: 12,),
             
                 // Email Textformfeild
             
              Text(
-                    "EMAIL ADDRESS*",
+                    "Email address*",
                     style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.bold,
@@ -107,11 +125,22 @@ class _SignupscreenState extends State<Signupscreen> {
                   SizedBox(height: 6,),
             
                   TextFormField(
+                    controller: emailController,
                     decoration: InputDecoration(
             hintText:"Enter your email",
               prefixIcon: Icon(Icons.email_outlined),
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
                     ),
+                     validator: (value) {
+    if (value == null || value.isEmpty) {
+      return "Please enter your email";
+    } else if (!RegExp(
+      r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+    ).hasMatch(value)) {
+ return "Please enter a valid email address";
+    }
+    return null;
+  },
                   ),
             
                   SizedBox(height: 12,),
@@ -119,7 +148,7 @@ class _SignupscreenState extends State<Signupscreen> {
                   // Password textformfeild
             
                    Text(
-                    "PASSWORD*",
+                    "Password*",
                     style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.bold,
@@ -129,12 +158,41 @@ class _SignupscreenState extends State<Signupscreen> {
                   SizedBox(height: 6,),
             
                   TextFormField(
+                  controller: passwordController,
                     obscureText: true,
                     decoration: InputDecoration(
-            hintText:"Enter your name",
+            hintText:"Enter your password",
               prefixIcon: Icon(Icons.lock_outline),
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
                     ),
+                      validator: (value) {
+    if (value == null || value.isEmpty) {
+      return "Please enter your password";
+    } else if (!RegExp(r'^[0-9]{4}$').hasMatch(value)) {
+      return "Password must contain exactly 4 digits";
+    }
+    return null;
+  },
+                  ),
+
+                    SizedBox(height: 6,),
+            
+                  TextFormField(
+                    controller: confirmPasswordController,
+                    obscureText: true,
+                    decoration: InputDecoration(
+            hintText:"Confirm your password",
+              prefixIcon: Icon(Icons.lock_outline),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
+                    ),
+                      validator: (value) {
+    if (value == null || value.isEmpty) {
+      return "Please confirm your password";
+    } else if (value != passwordController.text) {
+      return "Password does not match";
+    }
+    return null;
+  },
                   ),
             
                   SizedBox(height: 45,),

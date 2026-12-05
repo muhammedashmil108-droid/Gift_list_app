@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gift_list_app/Veiw/splashscreen.dart';
+import 'package:gift_list_app/Veiw/splash_screen.dart';
 
 
 void main(){
