@@ -27,6 +27,25 @@ void dispose() {
   confirmPasswordController.dispose();
   super.dispose();
 }
+// SIGNUP FUNCTION
+void signup() {
+  if (_formKey.currentState!.validate()) {
+    if (usernameController.text == 'Ashmil' &&
+        emailController.text == 'ashmil@gmail.com' &&
+        passwordController.text == '1234' &&
+        confirmPasswordController.text == '1234') {
+
+      Movepage.goToHomenav(context);
+
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("Invalid username, email or password"),
+        ),
+      );
+    }
+  }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -224,7 +243,7 @@ void dispose() {
                       height: 45,
                       child: ElevatedButton(
               onPressed: (){
-                Movepage.goToLogin(context);
+                signup();
               }, 
               style: ElevatedButton.styleFrom(
                 backgroundColor: MainColour.purple,
@@ -259,9 +278,9 @@ void dispose() {
                 SizedBox(height: 1,),
                 TextButton(
                  onPressed: () {
-  if (_formKey.currentState!.validate()) {
+  
     Movepage.goToLogin(context);
-  }
+  
 },
                    child: Text(
                     "Sign In",
