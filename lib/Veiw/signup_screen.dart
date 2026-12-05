@@ -33,231 +33,242 @@ final confirmPasswordController = TextEditingController();
               padding: EdgeInsets.all(15),
             
             
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-            
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
               
-            
-                // Back Button
-                IconButton(onPressed: (){
-                  Movepage.goToLoginpageback(context);
-                },
-                 icon: Icon(
-                  Icons.arrow_back,
-                  size: 28,
-                  color: Colors.black,
-                  ),
-              padding: EdgeInsets.zero,
-                      alignment: Alignment.centerLeft,
-                 ),
-            
-                 SizedBox(height: 15,),
-            
-                //  Heading
-            
-                Text(
-                  "Create Account",
-                  style: TextStyle(
-                    fontSize: 25,
-                    fontWeight: FontWeight.bold,
+                
+              
+                  // Back Button
+                  IconButton(onPressed: (){
+                    Movepage.goToLoginpageback(context);
+                  },
+                   icon: Icon(
+                    Icons.arrow_back,
+                    size: 28,
                     color: Colors.black,
-                  ),
-                  ),
-            
-                  SizedBox(height: 10,),
-            
-                  // Subtitle
-            
-                  Text(
-                    "Join Gift List App to manage  gift ideas",
-                    style: TextStyle(
-            fontSize: 15,
-             fontWeight: FontWeight.w600,
-                        color: Colors.black54,
                     ),
-                  ),
-            
-                  SizedBox(height: 50,),
-            
-                  // Full Name text feild
-            
-                  Text(
-                    "Username*",
-                    style: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.bold,
-                    ),
-                  ),
-            
-                  SizedBox(height: 6,),
-            
-                  TextFormField(
-                    controller: usernameController,
-                    decoration: InputDecoration(
-            hintText:"Enter your username",
-              prefixIcon: Icon(Icons.person_2_outlined),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
-                    ),
-                      validator: (value) {
-    if (value == null || value.isEmpty) {
-      return "Please enter your username";
-    } else if (!RegExp(r'^[a-zA-Z]+$').hasMatch(value)) {
-      return "Username must contain only letters";
-    }
-    return null;
-  },
-),
-                  
-            
-                  SizedBox(height: 12,),
-            
-                // Email Textformfeild
-            
-             Text(
-                    "Email address*",
-                    style: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.bold,
-                    ),
-                  ),
-            
-                  SizedBox(height: 6,),
-            
-                  TextFormField(
-                    controller: emailController,
-                    decoration: InputDecoration(
-            hintText:"Enter your email",
-              prefixIcon: Icon(Icons.email_outlined),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
-                    ),
-                     validator: (value) {
-    if (value == null || value.isEmpty) {
-      return "Please enter your email";
-    } else if (!RegExp(
-      r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-    ).hasMatch(value)) {
- return "Please enter a valid email address";
-    }
-    return null;
-  },
-                  ),
-            
-                  SizedBox(height: 12,),
-            
-                  // Password textformfeild
-            
-                   Text(
-                    "Password*",
-                    style: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.bold,
-                    ),
-                  ),
-            
-                  SizedBox(height: 6,),
-            
-                  TextFormField(
-                  controller: passwordController,
-                    obscureText: true,
-                    decoration: InputDecoration(
-            hintText:"Enter your password",
-              prefixIcon: Icon(Icons.lock_outline),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
-                    ),
-                      validator: (value) {
-    if (value == null || value.isEmpty) {
-      return "Please enter your password";
-    } else if (!RegExp(r'^[0-9]{4}$').hasMatch(value)) {
-      return "Password must contain exactly 4 digits";
-    }
-    return null;
-  },
-                  ),
-
-                    SizedBox(height: 6,),
-            
-                  TextFormField(
-                    controller: confirmPasswordController,
-                    obscureText: true,
-                    decoration: InputDecoration(
-            hintText:"Confirm your password",
-              prefixIcon: Icon(Icons.lock_outline),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
-                    ),
-                      validator: (value) {
-    if (value == null || value.isEmpty) {
-      return "Please confirm your password";
-    } else if (value != passwordController.text) {
-      return "Password does not match";
-    }
-    return null;
-  },
-                  ),
-            
-                  SizedBox(height: 45,),
-            
-                  // Register Account Button
-            
-                  SizedBox(
-                    width: double.infinity,
-                    height: 45,
-                    child: ElevatedButton(
-            onPressed: (){
-              Movepage.goToLogin(context);
-            }, 
-            style: ElevatedButton.styleFrom(
-              backgroundColor: MainColour.purple,
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadiusGeometry.circular(10)
-              )
-            ),
-            child: Text(
-              "Register Account",
-              style: TextStyle(
-                fontSize: 16,
-              ),
-              )
-            ),
-                  ),
-            
-                  SizedBox(height: 20,),
-            
-                  // Already have an account
-                  Center(
-                    child: Column(
-            children: [
-              Text(
-                "Already have an account?",
-                   style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                            ),
-              ),
-              SizedBox(height: 1,),
-              TextButton(
-                onPressed: (){
-                  Movepage.goToLogin(context);
-                },
-                 child: Text(
-                  "Sign In",
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: MainColour.purple
-                    ),
-                    ),
-                    ),
-            ],
-                    ),
-                  )
-            
-            
-            
+                padding: EdgeInsets.zero,
+                        alignment: Alignment.centerLeft,
+                   ),
               
+                   SizedBox(height: 15,),
+              
+                  //  Heading
+              
+                  Text(
+                    "Create Account",
+                    style: TextStyle(
+                      fontSize: 25,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                    ),
+              
+                    SizedBox(height: 10,),
+              
+                    // Subtitle
+              
+                    Text(
+                      "Join Gift List App to manage  gift ideas",
+                      style: TextStyle(
+              fontSize: 15,
+               fontWeight: FontWeight.w600,
+                          color: Colors.black54,
+                      ),
+                    ),
+              
+                    SizedBox(height: 50,),
+              
+                    // Full Name text feild
+              
+                    Text(
+                      "Username*",
+                      style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+                      ),
+                    ),
+              
+                    SizedBox(height: 6,),
+              
+                    TextFormField(
+                      controller: usernameController,
+                      decoration: InputDecoration(
+              hintText:"Enter your username",
+                prefixIcon: Icon(Icons.person_2_outlined),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
+                      ),
+                        validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "Please enter your username";
+                  } else if (!RegExp(r'^[a-zA-Z]+$').hasMatch(value)) {
+                    return "Username must contain only letters";
+                  }
+                  return null;
+                },
+              ),
+                    
+              
+                    SizedBox(height: 12,),
+              
+                  // Email Textformfeild
+              
+               Text(
+                      "Email address*",
+                      style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+                      ),
+                    ),
+              
+                    SizedBox(height: 6,),
+              
+                    TextFormField(
+                      controller: emailController,
+                      decoration: InputDecoration(
+              hintText:"Enter your email",
+                prefixIcon: Icon(Icons.email_outlined),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
+                      ),
+                       validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "Please enter your email";
+                  } else if (!RegExp(
+                    r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                  ).hasMatch(value)) {
+               return "Please enter a valid email address";
+                  }
+                  return null;
+                },
+                    ),
+              
+                    SizedBox(height: 12,),
+              
+                    // Password textformfeild
+              
+                     Text(
+                      "Password*",
+                      style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+                      ),
+                    ),
+              
+                    SizedBox(height: 6,),
+              
+                    TextFormField(
+                    controller: passwordController,
+                      obscureText: true,
+                      decoration: InputDecoration(
+              hintText:"Enter your password",
+                prefixIcon: Icon(Icons.lock_outline),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
+                      ),
+                        validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "Please enter your password";
+                  } else if (!RegExp(r'^[0-9]{4}$').hasMatch(value)) {
+                    return "Password must contain exactly 4 digits";
+                  }
+                  return null;
+                },
+                    ),
+              
+                      SizedBox(height: 6,),
+                      Text(
+                      "Confirm Password*",
+                      style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+                      ),
+                    ),
+              
+              
+                    TextFormField(
+                      controller: confirmPasswordController,
+                      obscureText: true,
+                      decoration: InputDecoration(
+              hintText:"Confirm your password",
+                prefixIcon: Icon(Icons.lock_outline),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10))
+                      ),
+                        validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "Please confirm your password";
+                  } else if (value != passwordController.text) {
+                    return "Password does not match";
+                  }
+                  return null;
+                },
+                    ),
+              
+                    SizedBox(height: 45,),
+              
+                    // Register Account Button
+              
+                    SizedBox(
+                      width: double.infinity,
+                      height: 45,
+                      child: ElevatedButton(
+              onPressed: (){
+                Movepage.goToLogin(context);
+              }, 
+              style: ElevatedButton.styleFrom(
+                backgroundColor: MainColour.purple,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadiusGeometry.circular(10)
+                )
+              ),
+              child: Text(
+                "Register Account",
+                style: TextStyle(
+                  fontSize: 16,
+                ),
+                )
+              ),
+                    ),
+              
+                    SizedBox(height: 20,),
+              
+                    // Already have an account
+                    Center(
+                      child: Column(
+              children: [
+                Text(
+                  "Already have an account?",
+                     style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black87,
+                              ),
+                ),
+                SizedBox(height: 1,),
+                TextButton(
+                  onPressed: (){
+                    Movepage.goToLogin(context);
+                  },
+                   child: Text(
+                    "Sign In",
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: MainColour.purple
+                      ),
+                      ),
+                      ),
               ],
+                      ),
+                    )
+              
+              
+              
+                
+                ],
+              ),
             ),
             ),
           )
