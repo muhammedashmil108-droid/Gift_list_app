@@ -177,7 +177,7 @@ final confirmPasswordController = TextEditingController();
                 },
                     ),
               
-                      SizedBox(height: 6,),
+                      SizedBox(height: 12,),
                       Text(
                       "Confirm Password*",
                       style: TextStyle(
@@ -185,7 +185,7 @@ final confirmPasswordController = TextEditingController();
               fontWeight: FontWeight.bold,
                       ),
                     ),
-              
+               SizedBox(height: 6,),
               
                     TextFormField(
                       controller: confirmPasswordController,
