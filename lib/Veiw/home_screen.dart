@@ -119,49 +119,49 @@ class Homescreen extends StatefulWidget {
                 padding: EdgeInsets.zero,
                 children: [
               
-                  giftCard(
-                    'assets/images/Giftcardbox.png',
-                    'Watch',
-                    'For: Friend',
-                    '₹1500',
-                    'Purchased',
-                    Colors.green,
+                  GiftCard(
+                    image: 'assets/images/Giftcardbox.png',
+                    name: 'Watch',
+                    person: 'For: Friend',
+                    price: '₹1500',
+                    status: 'Purchased',
+                    statusColor: Colors.green,
                     onTap: () {
                      Movepage.goTodetailspage(context);
                     },
                   ),
               
-                  giftCard(
-                    'assets/images/headphone.png',
-                    'HeadPhones',
-                    'For: Brother',
-                    '₹2000',
-                    'Pending',
-                     Color.fromARGB(255, 255, 169, 9),
+                  GiftCard(
+                    image: 'assets/images/headphone.png',
+                    name: 'HeadPhones',
+                    person: 'For: Brother',
+                    price: '₹2000',
+                    status: 'Pending',
+                    statusColor: Color.fromARGB(255, 255, 169, 9),
                     onTap: () {
                      Movepage.goTodetailspage(context);
                     },
                   ),
               
-                  giftCard(
-                    'assets/images/book.png',
-                    'Book',
-                    'For: Sister',
-                    '₹500',
-                    'Pending',
-                     Color.fromARGB(255, 255, 169, 9),
+                  GiftCard(
+                    image: 'assets/images/book.png',
+                    name:'Book',
+                    person: 'For: Sister',
+                    price: '₹500',
+                    status: 'Pending',
+                    statusColor: Color.fromARGB(255, 255, 169, 9),
                     onTap: () {
                      Movepage.goTodetailspage(context);
                     },
                   ),
               
-                  giftCard(
-                    'assets/images/perfume.png',
-                    'Perfume',
-                    'For: Mom',
-                    '₹1200',
-                    'Purchased',
-                    Colors.green,
+                  GiftCard(
+                    image: 'assets/images/perfume.png',
+                    name: 'Perfume',
+                    person: 'For: Mom',
+                    price: '₹1200',
+                    status: 'Purchased',
+                    statusColor: Colors.green,
                     onTap: () {
                      Movepage.goTodetailspage(context);
                      },
