@@ -1,120 +1,128 @@
 import 'package:flutter/material.dart';
 
-Widget giftCard(
-  String image,
-  String name,
-  String person,
-  String price,
-  String status,
-  Color statusColor,{
-      required VoidCallback onTap,
-  }
-  
-) {
-  return InkWell(
-    onTap: onTap,
-    child:Card(
-    color: Colors.white,
-    elevation: 2,
-    margin:  EdgeInsets.only(bottom: 22),
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(10),
-    ),
+class GiftCard extends StatelessWidget {
+  final String image;
+  final String name;
+  final String person;
+  final String price;
+  final String status;
+  final Color statusColor;
+  final VoidCallback onTap;
 
-    child: SizedBox(
-      height: 68,
+  const GiftCard({
+    super.key,
+    required this.image,
+    required this.name,
+    required this.person,
+    required this.price,
+    required this.status,
+    required this.statusColor,
+    required this.onTap,
+  });
 
-      child: ListTile(
-        contentPadding:  EdgeInsets.symmetric(horizontal: 5),
-        minLeadingWidth: 58,
-        horizontalTitleGap: 8,
-       
-
-        // Leading Image
-        leading: ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: Image.asset(
-            image,
-            height: 56,
-            width: 58,
-            fit: BoxFit.contain,
-          ),
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Card(
+        color: Colors.white,
+        elevation: 2,
+        margin: EdgeInsets.only(bottom: 22),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
         ),
 
-        // Gift Details
-        title: SizedBox(
-          height: 58,
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 8),
 
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          child: ListTile(
+            contentPadding: EdgeInsets.symmetric(horizontal: 5),
+            minLeadingWidth: 58,
+            horizontalTitleGap: 8,
 
-            children: [
-
-              // Gift Name
-              Text(
-                name,
-                style:  TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                ),
+            // Gift Image
+            leading: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.asset(
+                image,
+                height: 56,
+                width: 58,
+                fit: BoxFit.contain,
               ),
+            ),
 
-              // Person Name
-              Text(
-                person,
-                style:  TextStyle(
-                  fontSize: 11,
-                  color: Colors.black,
-                ),
-              ),
+            // Gift Details
+            title: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
 
-              // Price and Status
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-
-                  // Price
-                  Text(
-                    price,
-                    style:  TextStyle(
-                      fontSize: 10,
-                      color: Colors.green,
-                      fontWeight: FontWeight.bold,
-                    ),
+                // Gift Name
+                Text(
+                  name,
+                  softWrap: true,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
                   ),
+                ),
 
-                  // Status
-                  Container(
-                    padding:  EdgeInsets.symmetric(
-                      horizontal: 7,
-                      vertical: 4,
-                    ),
+                SizedBox(height: 5),
 
-                    decoration: BoxDecoration(
-                      color: statusColor,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
+                // Person Name
+                Text(
+                  person,
+                  softWrap: true,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: Colors.black,
+                  ),
+                ),
 
-                    child: Text(
-                      status,
-                      style:  TextStyle(
-                        color: Colors.white,
-                        fontSize: 9,
+                SizedBox(height: 5),
+
+                // Price and Status
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+
+                    // Price
+                    Text(
+                      price,
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: Colors.green,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                  ),
 
-                ],
-              ),
-
-            ],
+                    // Status
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: statusColor,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        status,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 9,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
-    ),
-   ),
-  );
+    );
+  }
 }
