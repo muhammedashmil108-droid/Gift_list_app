@@ -121,7 +121,7 @@ class Homescreen extends StatefulWidget {
               
                   GiftCard(
                     image: 'assets/images/Giftcardbox.png',
-                    name: 'Watch',
+                    name: 'Watch deijdjd jedejdjeidj djieddhueh hedhedheidhediedhed ehdeihdehdehehd uidhehdedhueidh eidheihdeidheh iedjeijejd eijihdeidhe udhehiuhrui ejheidh fjrufhrfhirufh hhui3h3hi4 uirh3ih3re euhduiedhwiuehdwe uihiuhdei iehuiheuihe e3iuehi3he iuh4uih4ih',
                     person: 'For: Friend',
                     price: '₹1500',
                     status: 'Purchased',
