@@ -13,9 +13,7 @@ Widget giftCard(
 ) {
   return InkWell(
     onTap: onTap,
-    child:
-  
-   Card(
+    child:Card(
     color: Colors.white,
     elevation: 2,
     margin:  EdgeInsets.only(bottom: 22),

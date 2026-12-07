@@ -11,14 +11,16 @@ class Signupscreen extends StatefulWidget {
 
 class _SignupscreenState extends State<Signupscreen> {
 
+  bool isPasswordVisible = false;
+bool isConfirmPasswordVisible = false;
+
 final _formKey = GlobalKey<FormState>();
 
 final usernameController = TextEditingController();
 final emailController = TextEditingController();
 final passwordController = TextEditingController();
 final confirmPasswordController = TextEditingController();
-bool isPasswordVisible = false;
-bool isConfirmPasswordVisible = false;
+
 
 @override
 void dispose() {
