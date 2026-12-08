@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/navigations/move_page.dart';
-
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Profilescreen extends StatefulWidget {
   const Profilescreen({super.key});
@@ -11,52 +11,65 @@ class Profilescreen extends StatefulWidget {
 }
 
 class _ProfilescreenState extends State<Profilescreen> {
+
+  // LOGOUT FUNCTION
+  Future<void> logout() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    await prefs.setBool('isLoggedIn', false);
+    await prefs.remove('loggedInUser');
+
+    if (!mounted) return;
+
+    Navigator.pop(context);
+
+    Movepage.logout(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-         appBar: AppBar(
-          automaticallyImplyLeading: false,
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: MainColour.purple,
 
-        
-       
-          title: Text(
-        "PROFILE",
-        style: TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.bold,
-          color: Colors.white
+        title: Text(
+          "PROFILE",
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
         ),
-       ),
-       centerTitle: true,
-         shape: RoundedRectangleBorder(
-    borderRadius: BorderRadius.only(
-      bottomLeft: Radius.circular(15),
-      bottomRight: Radius.circular(15),
-    ),
-  ),
+        centerTitle: true,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            bottomLeft: Radius.circular(15),
+            bottomRight: Radius.circular(15),
+          ),
+        ),
       ),
 
-      
-        body: SafeArea(
-          child: Container(
+      body: SafeArea(
+        child: Container(
           width: double.infinity,
           height: double.infinity,
           decoration: BoxDecoration(
-            gradient:AppColour.backgroundGradient,
+            gradient: AppColour.backgroundGradient,
           ),
           child: Column(
             children: [
-          
-              SizedBox(height: 20,),
+
+              SizedBox(height: 20),
+
               Icon(
                 Icons.person,
                 size: 85,
                 color: MainColour.purple,
               ),
-          
-              SizedBox(height: 10,),
-          
+
+              SizedBox(height: 10),
+
               Text(
                 "John Doe",
                 style: TextStyle(
@@ -65,9 +78,9 @@ class _ProfilescreenState extends State<Profilescreen> {
                   color: Colors.black,
                 ),
               ),
-          
-              SizedBox(height: 5,),
-          
+
+              SizedBox(height: 5),
+
               Text(
                 "john.doe@example.com",
                 style: TextStyle(
@@ -75,14 +88,13 @@ class _ProfilescreenState extends State<Profilescreen> {
                   color: Colors.black,
                 ),
               ),
-          
-              SizedBox(height: 25,),
-          
-              //one gift total card
+
+              SizedBox(height: 25),
+
+              // One gift total card
               Container(
                 width: 210,
                 height: 80,
-          
                 padding: EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
                   color: Colors.white70,
@@ -90,16 +102,15 @@ class _ProfilescreenState extends State<Profilescreen> {
                 ),
                 child: Row(
                   children: [
-          
-          
+
                     Icon(
                       Icons.card_giftcard,
                       color: MainColour.purple,
                       size: 50,
                     ),
-          
+
                     SizedBox(width: 10),
-          
+
                     Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -121,107 +132,113 @@ class _ProfilescreenState extends State<Profilescreen> {
                     )
                   ],
                 ),
-          
               ),
-               SizedBox(height: 50),
-          
-             // App info
-          
-             
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              onPressed: () {
-                showDialog(
-          context: context,
-          builder: (context) {
-            return AlertDialog(
-              title:  Text("About Gift List App"),
-              content:  Text(
-                "Gift List App helps you manage your gifts easily.\n"
-                "You can add, view, edit and delete your gift details.\n"
-                "Keep track of your gifts and their status in one place!",
-              ),
-              actions: [
-                TextButton(
+
+              SizedBox(height: 50),
+
+              // App info
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
                   onPressed: () {
-                    Navigator.pop(context);
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return AlertDialog(
+                          title: Text("About Gift List App"),
+                          content: Text(
+                            "Gift List App helps you manage your gifts easily.\n"
+                            "You can add, view, edit and delete your gift details.\n"
+                            "Keep track of your gifts and their status in one place!",
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.pop(context);
+                              },
+                              child: Text("OK"),
+                            ),
+                          ],
+                        );
+                      },
+                    );
                   },
-                  child:  Text("OK"),
-                ),
-              ],
-            );
-          },
-                );
-              },
-              icon: Icon(Icons.info_outline, color: MainColour.purple,size: 24,),
-              label:  Text(
-                "App Info",
-                style: TextStyle(
-          color: Colors.black,
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ),
-          
-           SizedBox(height: 20),
-          
-          
-          // Logout button
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              onPressed: () {
-                showDialog(
-          context: context,
-          builder: (context) {
-            return AlertDialog(
-              title:  Text("Logout"),
-              content:  Text("Are you sure you want to logout?"),
-              actions: [
-                TextButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child:  Text("Cancel"),
-                ),
-                TextButton(
-                  onPressed: () {
-            
-               Movepage.logout(context);
-                  },
-                  child:  Text(
-                    "Logout",
-                    style: TextStyle(color: Colors.red,fontSize: 18,fontWeight: FontWeight.bold),
+                  icon: Icon(
+                    Icons.info_outline,
+                    color: MainColour.purple,
+                    size: 24,
+                  ),
+                  label: Text(
+                    "App Info",
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-              ],
-            );
-          },
-                );
-              },
-              icon:  Icon(
-                Icons.logout,
-                color: MainColour.purple,
-                size: 24,
               ),
-              label:  Text(
-                "Logout",
-                style: TextStyle(
-          color:Colors.red,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
+
+              SizedBox(height: 20),
+
+              // Logout button
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return AlertDialog(
+                          title: Text("Logout"),
+                          content: Text(
+                            "Are you sure you want to logout?",
+                          ),
+                          actions: [
+
+                            TextButton(
+                              onPressed: () {
+                                Navigator.pop(context);
+                              },
+                              child: Text("Cancel"),
+                            ),
+
+                            TextButton(
+                              onPressed: logout,
+                              child: Text(
+                                "Logout",
+                                style: TextStyle(
+                                  color: Colors.red,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+
+                          ],
+                        );
+                      },
+                    );
+                  },
+                  icon: Icon(
+                    Icons.logout,
+                    color: MainColour.purple,
+                    size: 24,
+                  ),
+                  label: Text(
+                    "Logout",
+                    style: TextStyle(
+                      color: Colors.red,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
             ],
-            ),
-          
           ),
         ),
+      ),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/navigations/move_page.dart';
 import 'package:gift_list_app/Model/user_model.dart';
 import 'package:gift_list_app/service/user_servive.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Signupscreen extends StatefulWidget {
   const Signupscreen({super.key});
@@ -73,8 +74,14 @@ class _SignupscreenState extends State<Signupscreen> {
           password: passwordController.text,
         );
 
-        // Save user details using UserService
+        // Save user details using Hive
         await UserService.addUser(newUser);
+
+        // SAVE LOGIN STATUS USING SHAREDPREFERENCES
+        final prefs = await SharedPreferences.getInstance();
+
+        await prefs.setBool('isLoggedIn', true);
+        await prefs.setString('loggedInUser', newUser.name);
 
         if (!mounted) return;
 
@@ -86,7 +93,7 @@ class _SignupscreenState extends State<Signupscreen> {
           ),
         );
 
-        // Navigate to Login
+        // Navigate to Home
         Movepage.goToHomenav(context);
       }
 
@@ -199,6 +206,7 @@ class _SignupscreenState extends State<Signupscreen> {
                             .hasMatch(value.trim())) {
                           return "Username must contain only letters";
                         }
+
                         return null;
                       },
                     ),
@@ -234,6 +242,7 @@ class _SignupscreenState extends State<Signupscreen> {
                         ).hasMatch(value.trim())) {
                           return "Please enter a valid email address";
                         }
+
                         return null;
                       },
                     ),
@@ -280,6 +289,7 @@ class _SignupscreenState extends State<Signupscreen> {
                             .hasMatch(value)) {
                           return "Password must contain exactly 4 digits";
                         }
+
                         return null;
                       },
                     ),
@@ -326,6 +336,7 @@ class _SignupscreenState extends State<Signupscreen> {
                         } else if (value != passwordController.text) {
                           return "Password does not match";
                         }
+
                         return null;
                       },
                     ),

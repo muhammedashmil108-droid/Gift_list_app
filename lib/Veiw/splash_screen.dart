@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
-
 import 'package:gift_list_app/navigations/move_page.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Splashscreen extends StatefulWidget {
   const Splashscreen({super.key});
@@ -13,18 +13,31 @@ class Splashscreen extends StatefulWidget {
 class _SplashscreenState extends State<Splashscreen> {
 
   @override
-  void initState(){
-  super.initState();
+  void initState() {
+    super.initState();
 
-Future.delayed(Duration(seconds: 4),(){
-if(!mounted)return;
+    checkLoginStatus();
+  }
 
-Movepage.goToLogin(context);
-}
-);
+  // CHECK LOGIN STATUS
+  Future<void> checkLoginStatus() async {
 
-} 
- @override
+    await Future.delayed(const Duration(seconds: 4));
+
+    final prefs = await SharedPreferences.getInstance();
+
+    final isLoggedIn = prefs.getBool('isLoggedIn') ?? false;
+
+    if (!mounted) return;
+
+    if (isLoggedIn) {
+      Movepage.goToHomenav(context);
+    } else {
+      Movepage.goToLogin(context);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
@@ -37,8 +50,7 @@ Movepage.goToLogin(context);
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-        
-        
+
               // Giftbox Image
               Image.asset(
                 'assets/images/giftbox.png',
@@ -46,24 +58,21 @@ Movepage.goToLogin(context);
                 width: 230,
                 fit: BoxFit.contain,
               ),
-        
-        
+
               SizedBox(height: 22),
-        
+
               // App Name
               Text(
                 "Gift List App",
                 style: TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.bold,
-                  color: Colors.deepPurple
+                  color: Colors.deepPurple,
                 ),
               ),
-        
-        
-              SizedBox(height: 12,),
-        
-        
+
+              SizedBox(height: 12),
+
               // Tagline
               Text(
                 'Save gift ideas for your\nloved ones.',
@@ -77,7 +86,7 @@ Movepage.goToLogin(context);
             ],
           ),
         ),
-      ), 
+      ),
     );
   }
 }
