@@ -138,8 +138,8 @@ class _ProfilescreenState extends State<Profilescreen> {
             return AlertDialog(
               title:  Text("About Gift List App"),
               content:  Text(
-                "Gift List App helps you manage your gifts easily.\n\n"
-                "You can add, view, edit and delete your gift details.\n\n"
+                "Gift List App helps you manage your gifts easily.\n"
+                "You can add, view, edit and delete your gift details.\n"
                 "Keep track of your gifts and their status in one place!",
               ),
               actions: [

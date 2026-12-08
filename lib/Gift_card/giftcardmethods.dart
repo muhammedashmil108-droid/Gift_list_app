@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 
 class GiftCard extends StatelessWidget {
@@ -22,96 +23,118 @@ class GiftCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Widget giftImage;
+
+    if (image.isEmpty) {
+      giftImage = const Icon(
+        Icons.card_giftcard,
+        size: 35,
+        color: Colors.purple,
+      );
+    } else if (image.startsWith('base64:')) {
+      try {
+        giftImage = Image.memory(
+          base64Decode(image.substring(7)),
+          height: 56,
+          width: 58,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) {
+            return const Icon(
+              Icons.card_giftcard,
+              size: 35,
+              color: Colors.purple,
+            );
+          },
+        );
+      } catch (e) {
+        giftImage = const Icon(
+          Icons.card_giftcard,
+          size: 35,
+          color: Colors.purple,
+        );
+      }
+    } else {
+      giftImage = Image.asset(
+        image,
+        height: 56,
+        width: 58,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) {
+          return const Icon(
+            Icons.card_giftcard,
+            size: 35,
+            color: Colors.purple,
+          );
+        },
+      );
+    }
+
     return InkWell(
       onTap: onTap,
       child: Card(
         color: Colors.white,
         elevation: 2,
-        margin: EdgeInsets.only(bottom: 22),
+        margin: const EdgeInsets.only(bottom: 22),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),
-
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 8),
-
+          padding: const EdgeInsets.symmetric(vertical: 8),
           child: ListTile(
-            contentPadding: EdgeInsets.symmetric(horizontal: 5),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 5),
             minLeadingWidth: 58,
             horizontalTitleGap: 8,
-
-            // Gift Image
             leading: ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                image,
+              child: SizedBox(
                 height: 56,
                 width: 58,
-                fit: BoxFit.contain,
+                child: giftImage,
               ),
             ),
-
-            // Gift Details
             title: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
-                // Gift Name
                 Text(
                   name,
                   softWrap: true,
-                  style: TextStyle(
-                    fontSize: 12,
+                  style: const TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: Colors.black,
+                    fontSize: 15,
                   ),
                 ),
-
-                SizedBox(height: 5),
-
-                // Person Name
+                const SizedBox(height: 5),
                 Text(
                   person,
                   softWrap: true,
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: Colors.black,
-                  ),
+                  style: const TextStyle(fontSize: 13),
                 ),
-
-                SizedBox(height: 5),
-
-                // Price and Status
+                const SizedBox(height: 5),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-
-                    // Price
                     Text(
                       price,
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: Colors.green,
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
+                        fontSize: 13,
                       ),
                     ),
-
-                    // Status
                     Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 7,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
                         color: statusColor,
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
                         status,
                         style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 9,
+                          color: statusColor,
+                          fontSize: 11,
                           fontWeight: FontWeight.bold,
                         ),
                       ),

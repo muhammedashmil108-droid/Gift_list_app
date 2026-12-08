@@ -1,350 +1,445 @@
- import 'package:flutter/material.dart';
- import 'package:gift_list_app/Colors/app_color.dart';
- import 'package:gift_list_app/navigations/move_page.dart';
+import 'dart:convert';
+import 'package:flutter/material.dart';
+import 'package:gift_list_app/Colors/app_color.dart';
+import 'package:gift_list_app/Model/gift_model.dart';
+import 'package:gift_list_app/navigations/move_page.dart';
 
- class Giftdetailsscreen extends StatefulWidget {
-  const Giftdetailsscreen({super.key});
+class Giftdetailsscreen extends StatefulWidget {
+  final GiftModel? gift;
+
+  const Giftdetailsscreen({
+    super.key,
+    this.gift,
+  });
 
   @override
   State<Giftdetailsscreen> createState() =>
       _GiftdetailsscreenState();
- }
+}
 
- class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
+class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
 
-      appBar: AppBar(
-        backgroundColor: MainColour.purple,
+    final gift = widget.gift;
 
-        leading: IconButton(
-          onPressed: () {
-            Movepage.goToHome1(context);
+    final String giftName = gift?.name ?? 'Watch';
+    final String person = gift?.person ?? 'Friend';
+    final String price = gift?.price ?? '₹1500';
+    final String status = gift?.status ?? 'Purchased';
+
+    final Color statusColor = status == 'Purchased'
+        ? Colors.green
+        : Colors.orange;
+
+    // Gift Image
+    Widget giftImage;
+
+    if (gift == null || gift.image.isEmpty) {
+      giftImage = Icon(
+        Icons.card_giftcard,
+        size: 85,
+        color: MainColour.purple,
+      );
+    } else if (gift.image.startsWith('base64:')) {
+      try {
+        giftImage = Image.memory(
+          base64Decode(gift.image.substring(7)),
+          fit: BoxFit.contain,
+          errorBuilder: (context, error, stackTrace) {
+            return Icon(
+              Icons.card_giftcard,
+              size: 85,
+              color: MainColour.purple,
+            );
           },
-          icon:  Icon(
-            Icons.arrow_back,
-            color: Colors.white,
-            size: 28,
-          ),
-        ),
+        );
+      } catch (e) {
+        giftImage = Icon(
+          Icons.card_giftcard,
+          size: 85,
+          color: MainColour.purple,
+        );
+      }
+    } else {
+      giftImage = Image.asset(
+        gift.image,
+        fit: BoxFit.contain,
+        errorBuilder: (context, error, stackTrace) {
+          return Icon(
+            Icons.card_giftcard,
+            size: 85,
+            color: MainColour.purple,
+          );
+        },
+      );
+    }
 
-        title:  Text(
-          "Gift Details",
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'Gift Details',
           style: TextStyle(
+            color: Colors.white,
             fontSize: 22,
             fontWeight: FontWeight.bold,
+          ),
+        ),
+        centerTitle: true,
+        backgroundColor: MainColour.purple,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: const Icon(
+            Icons.arrow_back,
             color: Colors.white,
           ),
         ),
-
-        centerTitle: true,
       ),
 
-      body: SafeArea(
-        child: Container(
-          width: double.infinity,
-          height: double.infinity,
-        
-          decoration: BoxDecoration(
-            gradient: AppColour.backgroundGradient,
-          ),
-        
-          child: Column(
-            children: [
-        
-              SizedBox(height: 20,),
-        
-        
-              // Gift Image
-        
-              Container(
-                width: 110,
-                height: 110,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  image:  DecorationImage(
-                    image: AssetImage("assets/images/Giftcardbox.png"),
-                    fit: BoxFit.cover,
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(
+          gradient: AppColour.backgroundGradient,
+        ),
+
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(18),
+
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+
+                // Gift Image
+                Center(
+                  child: Container(
+                    height: 250,
+                    width: 230,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(18),
+                      child:SizedBox.expand(
+                        child: giftImage,
+                      ),
+                    ),
                   ),
                 ),
-        
-            
-              ),
-              SizedBox(height: 8,),
-        
-              Text(
-                "Watch",
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
+
+                const SizedBox(height: 28),
+
+                // Gift Name and Status
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+
+                    Expanded(
+                      child: Text(
+                        giftName,
+                        style: const TextStyle(
+                          fontSize: 23,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ),
+
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
+                        color: statusColor,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        status,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-        
-               SizedBox(height: 55),
-        
-         // Person Name Row
-         Padding(
-          padding:  EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            children: [
-        
-        Icon(
-          Icons.person,
-          color: MainColour.purple,
-          size: 22,
-        ),
-        
-         SizedBox(width: 15),
-        
-         Text(
-          "For",
-          style: TextStyle(
-            fontSize: 15,
-            color: Colors.black,
-          ),
-        ),
-        
-         Spacer(),
-        
-         Text(
-          "Friend",
-          style: TextStyle(
-            fontSize: 15,
-            color: Colors.black,
-          ),
-        ),
-        
-            ],
-          ),
-         ),
-        
-         SizedBox(height: 30),
-        
-         // Price Row
-         Padding(
-          padding:  EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            children: [
-        
-        Icon(
-          Icons.currency_rupee,
-          color: MainColour.purple,
-          size: 22,
-        ),
-        
-         SizedBox(width: 15),
-        
-         Text(
-          "Price",
-          style: TextStyle(
-            fontSize: 15,
-            color: Colors.black,
-          ),
-        ),
-        
-         Spacer(),
-        
-         Text(
-          "₹1500",
-          style: TextStyle(
-            fontSize: 15,
-            color: Colors.black,
-          ),
-        ),
-        
-            ],
-          ),
-         ),
-        
-        
-         SizedBox(height: 30),
-        
-         // Status Row
-         Padding(
-          padding:  EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            children: [
-        
-        Icon(
-          Icons.circle,
-          color: MainColour.purple,
-          size: 20,
-        ),
-        
-         SizedBox(width: 15),
-        
-         Text(
-          "Status",
-          style: TextStyle(
-            fontSize: 15,
-            color: Colors.black,
-          ),
-        ),
-        
-         Spacer(),
-        
-        Container(
-           padding:  EdgeInsets.symmetric(
-            horizontal: 10,
-            vertical: 5,
-           ),
-           decoration: BoxDecoration(
-            color:  Colors.green,
-            borderRadius: BorderRadius.circular(10),
-           ),
-        
-           child:  Text(
-            "Purchased",
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
-           ),
-           ),
-           ],
-           ),
-           ),
-        
-        
-           SizedBox(height: 30),
-        
-         // Description Section
-         Padding(
-          padding:  EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-        
-        Row(
-          children: [
-        
-            Icon(
-              Icons.description,
-              color: MainColour.purple,
-              size: 22,
-            ),
-        
-             SizedBox(width: 15),
-        
-             Text(
-              "Description",
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
-            ),
-          ],
-        ),
-        
-         SizedBox(height: 12),
-        
-         Text(
-          "A beautiful watch purchased as a special gift for my friend.",
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.black87,
-            height: 1.5,
-          ),
-        ),
-        
-            ],
-          ),
-        ),
-        
-         SizedBox(height: 80),
-        
-         // edit and delete buttons
-         Padding(
-          padding:  EdgeInsets.symmetric(horizontal: 20),
-           child: Row(
-            children: [
-        
-        // Edit Button
-         Expanded(
-          child: ElevatedButton.icon(
-            onPressed: () {
-              Movepage.goToLoginaddpage(context);
-            },
-            icon:  Icon(Icons.edit),
-            label:  Text("EDIT"),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: MainColour.purple,
-              foregroundColor: Colors.white,
-              padding:  EdgeInsets.symmetric(vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-          ),
-        ),
-        
-         SizedBox(width: 15),
-        
-        // Delete Button
-        Expanded(
-          child: ElevatedButton.icon(
-            onPressed: () {
-              showDialog(
-            context: context,
-            builder: (context) {
-        return AlertDialog(
-          title:  Text("Delete Gift?"),
-        
-          content:  Text(
-            "Are you sure you want to delete this gift?",
-           ),
-        
-           actions: [
-        
-            // Cancel Button
-            TextButton(
-              onPressed: () {
-               Movepage.gobackdetailspage(context);
-              },
-              child:  Text("Cancel"),
-            ),
-        
-            // Delete Button
-            TextButton(
-              onPressed: () {
-              Movepage.goToHomenav(context);
-              },
-              child:  Text(
-                "Delete",
-                style: TextStyle(
-                  color: Colors.red,
-                ),
-              ),
-             ),
-           ],
-          );
-         },
-        );
-            },
-            icon: Icon(Icons.delete),
-            label:  Text("DELETE"),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
-              foregroundColor: Colors.white,
-              padding:  EdgeInsets.symmetric(vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-                   ),
+
+                const SizedBox(height: 20),
+
+                // Gift Information Card
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(15),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.15),
+                        blurRadius: 8,
+                        offset: const Offset(0, 3),
+                      )
+                    ],
                   ),
-                 ),
-               ),
+
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+
+                      const Text(
+                        'Gift Information',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
+                        ),
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      detailRow(
+                        Icons.person_outline,
+                        'Gift For',
+                        person,
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      detailRow(
+                        Icons.currency_rupee,
+                        'Price',
+                        price,
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      detailRow(
+                        Icons.info_outline,
+                        'Status',
+                        status,
+                      ),
+
+                      if (gift?.giftDate != null) ...[
+                        const SizedBox(height: 18),
+
+                        detailRow(
+                          Icons.calendar_month,
+                          'Gift Date',
+                          '${gift!.giftDate!.day}/${gift.giftDate!.month}/${gift.giftDate!.year}',
+                        ),
+                      ],
+
+                      if (gift?.reminderTime != null) ...[
+                        const SizedBox(height: 18),
+
+                        detailRow(
+                          Icons.access_time,
+                          'Reminder Time',
+                          gift!.reminderTime!,
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                // Description Card
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+
+                      const Row(
+                        children: [
+                          Icon(
+                            Icons.description_outlined,
+                            color: Colors.purple,
+                          ),
+
+                          SizedBox(width: 8),
+
+                          Text(
+                            'Description',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 12),
+
+                      Text(
+                        gift?.description.isNotEmpty == true
+                            ? gift!.description
+                            : 'No description available.',
+                        style: const TextStyle(
+                          fontSize: 15,
+                          height: 1.5,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 28),
+
+                // Edit and Delete Buttons
+                Row(
+                  children: [
+
+                    Expanded(
+                      child: SizedBox(
+                        height: 48,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Movepage.goToLoginaddpage(context);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: MainColour.purple,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: const Text(
+                            'Edit',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(width: 15),
+
+                    Expanded(
+                      child: SizedBox(
+                        height: 48,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            showDialog(
+                              context: context,
+                              builder: (context) {
+                                return AlertDialog(
+                                  title: const Text('Delete Gift'),
+                                  content: const Text(
+                                    'Are you sure you want to delete this gift?',
+                                  ),
+                                  actions: [
+
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.pop(context);
+                                      },
+                                      child: const Text('Cancel'),
+                                    ),
+
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.pop(context);
+                                        Navigator.pop(context);
+                                      },
+                                      child: const Text(
+                                        'Delete',
+                                        style: TextStyle(
+                                          color: Colors.red,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
+                            );
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.red,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: const Text(
+                            'Delete',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 10),
               ],
-             ),
             ),
-           ],
           ),
         ),
       ),
+    );
+  }
+
+  // Detail Row
+  Widget detailRow(
+    IconData icon,
+    String title,
+    String value,
+  ) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+
+        Icon(
+          icon,
+          color: MainColour.purple,
+          size: 22,
+        ),
+
+        const SizedBox(width: 12),
+
+        SizedBox(
+          width: 105,
+          child: Text(
+            title,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: Colors.black87,
+            ),
+          ),
+        ),
+
+        Expanded(
+          child: Text(
+            value,
+            style: const TextStyle(
+              fontSize: 14,
+              color: Colors.black87,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
