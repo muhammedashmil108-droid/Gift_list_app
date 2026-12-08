@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/navigations/move_page.dart';
+import 'package:gift_list_app/Model/user_model.dart';
+import 'package:gift_list_app/service/user_servive.dart';
 
 class Signupscreen extends StatefulWidget {
   const Signupscreen({super.key});
@@ -37,37 +39,74 @@ class _SignupscreenState extends State<Signupscreen> {
   // SIGNUP FUNCTION
   Future<void> signup() async {
 
-    if (_formKey.currentState!.validate()) {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
 
-      // Start loading
-      setState(() {
-        isLoading = true;
-      });
+    setState(() {
+      isLoading = true;
+    });
 
-      // Temporary loading delay
-      await Future.delayed(Duration(seconds: 2));
+    try {
 
-      if (!mounted) return;
+      // Get entered email
+      final email = emailController.text.trim().toLowerCase();
 
-      // Stop loading
-      setState(() {
-        isLoading = false;
-      });
+      // Check whether email already exists
+      final existingUser = UserService.isEmailExists(email);
 
-      if (usernameController.text == 'Ashmil' &&
-          emailController.text == 'ashmil@gmail.com' &&
-          passwordController.text == '1234' &&
-          confirmPasswordController.text == '1234') {
+      if (existingUser) {
 
-        Movepage.goToHomenav(context);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Email already registered"),
+            backgroundColor: Colors.red,
+          ),
+        );
 
       } else {
 
+        // Create UserModel object
+        final newUser = UserModel(
+          name: usernameController.text.trim(),
+          email: email,
+          password: passwordController.text,
+        );
+
+        // Save user details using UserService
+        await UserService.addUser(newUser);
+
+        if (!mounted) return;
+
+        // Success message
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text("Invalid username, email or password"),
+          const SnackBar(
+            content: Text("Account created successfully!"),
+            backgroundColor: Colors.green,
           ),
         );
+
+        // Navigate to Login
+        Movepage.goToHomenav(context);
+      }
+
+    } catch (e) {
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("Registration failed: $e"),
+          backgroundColor: Colors.red,
+        ),
+      );
+
+    } finally {
+
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
       }
     }
   }
@@ -85,7 +124,7 @@ class _SignupscreenState extends State<Signupscreen> {
         child: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsets.all(15),
+              padding: const EdgeInsets.all(15),
 
               child: Form(
                 key: _formKey,
@@ -98,7 +137,7 @@ class _SignupscreenState extends State<Signupscreen> {
                       onPressed: () {
                         Movepage.goToLoginpageback(context);
                       },
-                      icon: Icon(
+                      icon: const Icon(
                         Icons.arrow_back,
                         size: 28,
                         color: Colors.black,
@@ -107,10 +146,10 @@ class _SignupscreenState extends State<Signupscreen> {
                       alignment: Alignment.centerLeft,
                     ),
 
-                    SizedBox(height: 15),
+                    const SizedBox(height: 15),
 
                     // Heading
-                    Text(
+                    const Text(
                       "Create Account",
                       style: TextStyle(
                         fontSize: 25,
@@ -119,11 +158,11 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
 
                     // Subtitle
-                    Text(
-                      "Join Gift List App to manage  gift ideas",
+                    const Text(
+                      "Join Gift List App to manage gift ideas",
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
@@ -131,10 +170,10 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                    SizedBox(height: 50),
+                    const SizedBox(height: 50),
 
                     // Username
-                    Text(
+                    const Text(
                       "Username*",
                       style: TextStyle(
                         fontSize: 15,
@@ -142,13 +181,13 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                    SizedBox(height: 6),
+                    const SizedBox(height: 6),
 
                     TextFormField(
                       controller: usernameController,
                       decoration: InputDecoration(
                         hintText: "Enter your username",
-                        prefixIcon: Icon(Icons.person_2_outlined),
+                        prefixIcon: const Icon(Icons.person_2_outlined),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -157,17 +196,17 @@ class _SignupscreenState extends State<Signupscreen> {
                         if (value == null || value.isEmpty) {
                           return "Please enter your username";
                         } else if (!RegExp(r'^[a-zA-Z]+$')
-                            .hasMatch(value)) {
+                            .hasMatch(value.trim())) {
                           return "Username must contain only letters";
                         }
                         return null;
                       },
                     ),
 
-                    SizedBox(height: 12),
+                    const SizedBox(height: 12),
 
                     // Email
-                    Text(
+                    const Text(
                       "Email address*",
                       style: TextStyle(
                         fontSize: 15,
@@ -175,13 +214,14 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                    SizedBox(height: 6),
+                    const SizedBox(height: 6),
 
                     TextFormField(
                       controller: emailController,
+                      keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
                         hintText: "Enter your email",
-                        prefixIcon: Icon(Icons.email_outlined),
+                        prefixIcon: const Icon(Icons.email_outlined),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -190,18 +230,18 @@ class _SignupscreenState extends State<Signupscreen> {
                         if (value == null || value.isEmpty) {
                           return "Please enter your email";
                         } else if (!RegExp(
-                          r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-                        ).hasMatch(value)) {
+                          r'^[\w.-]+@([\w-]+\.)+[\w-]{2,4}$',
+                        ).hasMatch(value.trim())) {
                           return "Please enter a valid email address";
                         }
                         return null;
                       },
                     ),
 
-                    SizedBox(height: 12),
+                    const SizedBox(height: 12),
 
                     // Password
-                    Text(
+                    const Text(
                       "Password*",
                       style: TextStyle(
                         fontSize: 15,
@@ -209,14 +249,14 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                    SizedBox(height: 6),
+                    const SizedBox(height: 6),
 
                     TextFormField(
                       controller: passwordController,
                       obscureText: !isPasswordVisible,
                       decoration: InputDecoration(
                         hintText: "Enter your password",
-                        prefixIcon: Icon(Icons.lock_outline),
+                        prefixIcon: const Icon(Icons.lock_outline),
                         suffixIcon: IconButton(
                           icon: Icon(
                             isPasswordVisible
@@ -244,10 +284,10 @@ class _SignupscreenState extends State<Signupscreen> {
                       },
                     ),
 
-                    SizedBox(height: 12),
+                    const SizedBox(height: 12),
 
                     // Confirm Password
-                    Text(
+                    const Text(
                       "Confirm Password*",
                       style: TextStyle(
                         fontSize: 15,
@@ -255,14 +295,14 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                    SizedBox(height: 6),
+                    const SizedBox(height: 6),
 
                     TextFormField(
                       controller: confirmPasswordController,
                       obscureText: !isConfirmPasswordVisible,
                       decoration: InputDecoration(
                         hintText: "Confirm your password",
-                        prefixIcon: Icon(Icons.lock_outline),
+                        prefixIcon: const Icon(Icons.lock_outline),
                         suffixIcon: IconButton(
                           icon: Icon(
                             isConfirmPasswordVisible
@@ -290,18 +330,14 @@ class _SignupscreenState extends State<Signupscreen> {
                       },
                     ),
 
-                    SizedBox(height: 45),
+                    const SizedBox(height: 45),
 
                     // Register Account Button
                     SizedBox(
                       width: double.infinity,
                       height: 45,
                       child: ElevatedButton(
-                        onPressed: isLoading
-                            ? null
-                            : () {
-                                signup();
-                              },
+                        onPressed: isLoading ? null : signup,
 
                         style: ElevatedButton.styleFrom(
                           backgroundColor: MainColour.purple,
@@ -313,7 +349,7 @@ class _SignupscreenState extends State<Signupscreen> {
 
                         // Loading Indicator
                         child: isLoading
-                            ? SizedBox(
+                            ? const SizedBox(
                                 height: 22,
                                 width: 22,
                                 child: CircularProgressIndicator(
@@ -321,7 +357,7 @@ class _SignupscreenState extends State<Signupscreen> {
                                   strokeWidth: 2,
                                 ),
                               )
-                            : Text(
+                            : const Text(
                                 "Register Account",
                                 style: TextStyle(
                                   fontSize: 16,
@@ -330,14 +366,14 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
                     // Already have an account
                     Center(
                       child: Column(
                         children: [
 
-                          Text(
+                          const Text(
                             "Already have an account?",
                             style: TextStyle(
                               fontSize: 12,
@@ -346,7 +382,7 @@ class _SignupscreenState extends State<Signupscreen> {
                             ),
                           ),
 
-                          SizedBox(height: 1),
+                          const SizedBox(height: 1),
 
                           TextButton(
                             onPressed: () {
