@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
-import 'package:gift_list_app/navigations/move_page.dart';
 import 'package:gift_list_app/Model/gift_model.dart';
 import 'package:gift_list_app/Controller/gift_controller.dart';
 

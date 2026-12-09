@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/Model/gift_model.dart';
 import 'package:gift_list_app/Controller/gift_controller.dart';
-import 'package:gift_list_app/navigations/move_page.dart';
+import 'package:gift_list_app/Veiw/add_screen.dart';
 
 class Giftdetailsscreen extends StatefulWidget {
   final GiftModel? gift;
@@ -20,10 +20,60 @@ class Giftdetailsscreen extends StatefulWidget {
 
 class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
 
+  // Store Current Gift Details
+  late GiftModel? currentGift;
+
+  @override
+  void initState() {
+    super.initState();
+    currentGift = widget.gift;
+  }
+
+  // Edit Gift
+  Future<void> editGift() async {
+    if (currentGift == null) return;
+
+    final updatedGift = await Navigator.push<GiftModel>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => Addscreen(
+          gift: currentGift,
+        ),
+      ),
+    );
+
+    if (!mounted) return;
+
+    if (updatedGift != null) {
+      setState(() {
+        currentGift = updatedGift;
+      });
+    }
+  }
+
+  // Delete Gift
+  Future<void> deleteGift() async {
+    if (currentGift == null) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+
+    await GiftController.deleteGift(currentGift!);
+
+    if (!mounted) return;
+
+    Navigator.pop(context);
+
+    messenger.showSnackBar(
+      const SnackBar(
+        content: Text('Gift deleted successfully!'),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
 
-    final gift = widget.gift;
+    final gift = currentGift;
 
     final String giftName = gift?.name ?? 'Watch';
     final String person = gift?.person ?? 'Friend';
@@ -310,9 +360,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                       child: SizedBox(
                         height: 48,
                         child: ElevatedButton(
-                          onPressed: () {
-                            Movepage.goToLoginaddpage(context);
-                          },
+                          onPressed: editGift,
                           style: ElevatedButton.styleFrom(
                             backgroundColor: MainColour.purple,
                             foregroundColor: Colors.white,
@@ -357,24 +405,9 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
 
                                     TextButton(
                                       onPressed: () async {
-
                                         Navigator.pop(dialogContext);
 
-                                        if (gift != null) {
-                                          await GiftController.deleteGift(gift);
-                                        }
-
-                                        if (!mounted) return;
-
-                                        Navigator.pop(context);
-
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          const SnackBar(
-                                            content: Text(
-                                              'Gift deleted successfully!',
-                                            ),
-                                          ),
-                                        );
+                                        await deleteGift();
                                       },
                                       child: const Text(
                                         'Delete',
