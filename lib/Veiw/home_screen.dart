@@ -6,7 +6,7 @@ import 'package:gift_list_app/Model/gift_model.dart';
 import 'package:gift_list_app/Veiw/details_screen.dart';
 
 class Homescreen extends StatefulWidget {
-  const Homescreen({super.key});
+   const Homescreen({super.key});
 
   @override
   State<Homescreen> createState() => _HomescreenState();
@@ -26,7 +26,7 @@ class _HomescreenState extends State<Homescreen> {
         });
       },
       child: Container(
-        padding: const EdgeInsets.symmetric(
+        padding:  EdgeInsets.symmetric(
           horizontal: 15,
           vertical: 7,
         ),
@@ -63,7 +63,7 @@ class _HomescreenState extends State<Homescreen> {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: MainColour.purple,
-        title: const Text(
+        title:  Text(
           "GIFT LIST",
           style: TextStyle(
             fontSize: 22,
@@ -72,7 +72,7 @@ class _HomescreenState extends State<Homescreen> {
           ),
         ),
         centerTitle: true,
-        shape: const RoundedRectangleBorder(
+        shape:  RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
             bottomLeft: Radius.circular(15),
             bottomRight: Radius.circular(15),
@@ -89,7 +89,7 @@ class _HomescreenState extends State<Homescreen> {
           ),
 
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding:  EdgeInsets.all(12),
 
             child: Column(
               children: [
@@ -104,7 +104,7 @@ class _HomescreenState extends State<Homescreen> {
                   ],
                 ),
 
-                const SizedBox(height: 30),
+                 SizedBox(height: 30),
 
                 // Gift Cards List
                 Expanded(
@@ -126,7 +126,7 @@ class _HomescreenState extends State<Homescreen> {
                             selectedCategory == 'All'
                                 ? 'No gifts added yet!'
                                 : 'No $selectedCategory gifts found!',
-                            style: const TextStyle(
+                            style:  TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                               color: Colors.black54,
@@ -149,7 +149,7 @@ class _HomescreenState extends State<Homescreen> {
 
                             statusColor: gift.status == 'Purchased'
                                 ? Colors.green
-                                : const Color.fromARGB(
+                                :  Color.fromARGB(
                                     255, 255, 169, 9,
                                   ),
 
