@@ -113,125 +113,52 @@ class _HomescreenState extends State<Homescreen> {
 
                     builder: (context, gifts, child) {
 
+                      // Filter gifts based on selected category
                       final filteredGifts = gifts.where((gift) {
                         return selectedCategory == 'All' ||
                             gift.status == selectedCategory;
                       }).toList();
 
+                      // Empty message
+                      if (filteredGifts.isEmpty) {
+                        return Center(
+                          child: Text(
+                            selectedCategory == 'All'
+                                ? 'No gifts added yet!'
+                                : 'No $selectedCategory gifts found!',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black54,
+                            ),
+                          ),
+                        );
+                      }
+
+                      // Display Hive Gifts
                       return ListView(
                         padding: EdgeInsets.zero,
-                        children: [
+                        children: filteredGifts.map((gift) {
 
-                          // Watch
-                          if (selectedCategory == 'All' ||
-                              selectedCategory == 'Purchased')
-                            GiftCard(
-                              image: 'assets/images/Giftcardbox.png',
-                              name: 'Watch',
-                              person: 'For: Friend',
-                              price: '₹1500',
-                              status: 'Purchased',
-                              statusColor: Colors.green,
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        const Giftdetailsscreen(),
+                          return GiftCard(
+                            image: gift.image,
+                            name: gift.name,
+                            person: 'For: ${gift.person}',
+                            price: gift.price,
+                            status: gift.status,
+
+                            statusColor: gift.status == 'Purchased'
+                                ? Colors.green
+                                : const Color.fromARGB(
+                                    255, 255, 169, 9,
                                   ),
-                                );
-                              },
-                            ),
 
-                          // HeadPhones
-                          if (selectedCategory == 'All' ||
-                              selectedCategory == 'Pending')
-                            GiftCard(
-                              image: 'assets/images/headphone.png',
-                              name: 'HeadPhones',
-                              person: 'For: Brother',
-                              price: '₹2000',
-                              status: 'Pending',
-                              statusColor: const Color.fromARGB(
-                                255, 255, 169, 9,
-                              ),
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        const Giftdetailsscreen(),
-                                  ),
-                                );
-                              },
-                            ),
+                            onTap: () {
+                              openDetails(gift);
+                            },
+                          );
 
-                          // Book
-                          if (selectedCategory == 'All' ||
-                              selectedCategory == 'Pending')
-                            GiftCard(
-                              image: 'assets/images/book.png',
-                              name: 'Book',
-                              person: 'For: Sister',
-                              price: '₹500',
-                              status: 'Pending',
-                              statusColor: const Color.fromARGB(
-                                255, 255, 169, 9,
-                              ),
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        const Giftdetailsscreen(),
-                                  ),
-                                );
-                              },
-                            ),
-
-                          // Perfume
-                          if (selectedCategory == 'All' ||
-                              selectedCategory == 'Purchased')
-                            GiftCard(
-                              image: 'assets/images/perfume.png',
-                              name: 'Perfume',
-                              person: 'For: Mom',
-                              price: '₹1200',
-                              status: 'Purchased',
-                              statusColor: Colors.green,
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        const Giftdetailsscreen(),
-                                  ),
-                                );
-                              },
-                            ),
-
-                          // Newly Added Gifts
-                          ...filteredGifts.map((gift) {
-
-                            return GiftCard(
-                              image: gift.image,
-                              name: gift.name,
-                              person: 'For: ${gift.person}',
-                              price: gift.price,
-                              status: gift.status,
-
-                              statusColor: gift.status == 'Purchased'
-                                  ? Colors.green
-                                  : const Color.fromARGB(
-                                      255, 255, 169, 9,
-                                    ),
-
-                              onTap: () {
-                                openDetails(gift);
-                              },
-                            );
-                          }),
-                        ],
+                        }).toList(),
                       );
                     },
                   ),
