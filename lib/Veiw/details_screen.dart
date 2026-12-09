@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/Model/gift_model.dart';
+import 'package:gift_list_app/Controller/gift_controller.dart';
 import 'package:gift_list_app/navigations/move_page.dart';
 
 class Giftdetailsscreen extends StatefulWidget {
@@ -125,7 +126,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(18),
-                      child:SizedBox.expand(
+                      child: SizedBox.expand(
                         child: giftImage,
                       ),
                     ),
@@ -339,7 +340,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                           onPressed: () {
                             showDialog(
                               context: context,
-                              builder: (context) {
+                              builder: (dialogContext) {
                                 return AlertDialog(
                                   title: const Text('Delete Gift'),
                                   content: const Text(
@@ -349,15 +350,31 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
 
                                     TextButton(
                                       onPressed: () {
-                                        Navigator.pop(context);
+                                        Navigator.pop(dialogContext);
                                       },
                                       child: const Text('Cancel'),
                                     ),
 
                                     TextButton(
-                                      onPressed: () {
+                                      onPressed: () async {
+
+                                        Navigator.pop(dialogContext);
+
+                                        if (gift != null) {
+                                          await GiftController.deleteGift(gift);
+                                        }
+
+                                        if (!mounted) return;
+
                                         Navigator.pop(context);
-                                        Navigator.pop(context);
+
+                                        ScaffoldMessenger.of(context).showSnackBar(
+                                          const SnackBar(
+                                            content: Text(
+                                              'Gift deleted successfully!',
+                                            ),
+                                          ),
+                                        );
                                       },
                                       child: const Text(
                                         'Delete',

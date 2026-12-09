@@ -7,7 +7,12 @@ import 'package:gift_list_app/Model/gift_model.dart';
 import 'package:gift_list_app/Controller/gift_controller.dart';
 
 class Addscreen extends StatefulWidget {
-  const Addscreen({super.key});
+  final GiftModel? gift;
+
+  const Addscreen({
+    super.key,
+    this.gift,
+  });
 
   @override
   State<Addscreen> createState() => _AddscreenState();
@@ -16,20 +21,38 @@ class Addscreen extends StatefulWidget {
 class _AddscreenState extends State<Addscreen> {
   String? selectedStatus;
 
-  // Selected Image
   String? selectedImageBase64;
 
   final ImagePicker picker = ImagePicker();
 
-  // Text Controllers
   final giftNameController = TextEditingController();
   final personNameController = TextEditingController();
   final priceController = TextEditingController();
   final descriptionController = TextEditingController();
 
-  // Gift Date and Reminder Time
   DateTime? selectedDate;
   TimeOfDay? selectedTime;
+
+  String? existingReminderTime;
+
+  // Load Existing Gift Details
+  @override
+  void initState() {
+    super.initState();
+
+    if (widget.gift != null) {
+      final gift = widget.gift!;
+
+      giftNameController.text = gift.name;
+      personNameController.text = gift.person;
+      priceController.text = gift.price.replaceFirst('₹', '');
+      descriptionController.text = gift.description;
+
+      selectedStatus = gift.status;
+      selectedDate = gift.giftDate;
+      existingReminderTime = gift.reminderTime;
+    }
+  }
 
   // Gallery Image Picker
   Future<void> pickImage() async {
@@ -62,8 +85,10 @@ class _AddscreenState extends State<Addscreen> {
   Future<void> selectGiftDate() async {
     DateTime? pickedDate = await showDatePicker(
       context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime.now(),
+      initialDate: selectedDate ?? DateTime.now(),
+      firstDate: DateTime.now().isBefore(selectedDate ?? DateTime.now())
+          ? DateTime.now()
+          : selectedDate!,
       lastDate: DateTime(2035),
     );
 
@@ -78,17 +103,18 @@ class _AddscreenState extends State<Addscreen> {
   Future<void> selectReminderTime() async {
     TimeOfDay? pickedTime = await showTimePicker(
       context: context,
-      initialTime: TimeOfDay.now(),
+      initialTime: selectedTime ?? TimeOfDay.now(),
     );
 
     if (pickedTime != null && mounted) {
       setState(() {
         selectedTime = pickedTime;
+        existingReminderTime = null;
       });
     }
   }
 
-  // Save Gift Function
+  // Save or Update Gift
   Future<void> saveGift() async {
     if (giftNameController.text.trim().isEmpty ||
         personNameController.text.trim().isEmpty ||
@@ -103,26 +129,40 @@ class _AddscreenState extends State<Addscreen> {
     }
 
     try {
-      await GiftController.addGift(
-        GiftModel(
-          image: selectedImageBase64 == null
-              ? ''
-              : 'base64:$selectedImageBase64',
-          name: giftNameController.text.trim(),
-          person: personNameController.text.trim(),
-          price: '₹${priceController.text.trim()}',
-          status: selectedStatus!,
-          giftDate: selectedDate,
-          reminderTime: selectedTime?.format(context),
-          description: descriptionController.text.trim(),
-        ),
+      final updatedGift = GiftModel(
+        image: selectedImageBase64 != null
+            ? 'base64:$selectedImageBase64'
+            : widget.gift?.image ?? '',
+        name: giftNameController.text.trim(),
+        person: personNameController.text.trim(),
+        price: '₹${priceController.text.trim()}',
+        status: selectedStatus!,
+        giftDate: selectedDate,
+        reminderTime: selectedTime?.format(context) ??
+            existingReminderTime,
+        description: descriptionController.text.trim(),
       );
+
+      if (widget.gift == null) {
+        // Add New Gift
+        await GiftController.addGift(updatedGift);
+      } else {
+        // Update Existing Gift
+        await GiftController.updateGift(
+          widget.gift!,
+          updatedGift,
+        );
+      }
 
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Gift added successfully!"),
+        SnackBar(
+          content: Text(
+            widget.gift == null
+                ? "Gift added successfully!"
+                : "Gift updated successfully!",
+          ),
         ),
       );
 
@@ -150,13 +190,75 @@ class _AddscreenState extends State<Addscreen> {
 
   @override
   Widget build(BuildContext context) {
+
+    // Existing Image or Newly Selected Image
+    Widget giftImage;
+
+    if (selectedImageBase64 != null) {
+      giftImage = Image.memory(
+        base64Decode(selectedImageBase64!),
+        width: 230,
+        height: 180,
+        fit: BoxFit.contain,
+      );
+    } else if (widget.gift?.image.startsWith('base64:') == true) {
+      try {
+        giftImage = Image.memory(
+          base64Decode(widget.gift!.image.substring(7)),
+          width: 230,
+          height: 180,
+          fit: BoxFit.contain,
+        );
+      } catch (e) {
+        giftImage = Icon(
+          Icons.add_photo_alternate,
+          color: MainColour.purple,
+          size: 35,
+        );
+      }
+    } else if (widget.gift != null &&
+        widget.gift!.image.isNotEmpty) {
+      giftImage = Image.asset(
+        widget.gift!.image,
+        width: 230,
+        height: 180,
+        fit: BoxFit.contain,
+        errorBuilder: (context, error, stackTrace) {
+          return Icon(
+            Icons.add_photo_alternate,
+            color: MainColour.purple,
+            size: 35,
+          );
+        },
+      );
+    } else {
+      giftImage = Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.add_photo_alternate,
+            color: MainColour.purple,
+            size: 35,
+          ),
+          const SizedBox(height: 5),
+          Text(
+            "Add Image",
+            style: TextStyle(
+              color: MainColour.purple,
+              fontSize: 13,
+            ),
+          ),
+        ],
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: MainColour.purple,
         leading: IconButton(
           onPressed: () {
-            Movepage.goToHome1(context);
+            Navigator.pop(context);
           },
           icon: const Icon(
             Icons.arrow_back,
@@ -164,9 +266,9 @@ class _AddscreenState extends State<Addscreen> {
             color: Colors.white,
           ),
         ),
-        title: const Text(
-          "ADD GIFT",
-          style: TextStyle(
+        title: Text(
+          widget.gift == null ? "ADD GIFT" : "EDIT GIFT",
+          style: const TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
             color: Colors.white,
@@ -206,34 +308,12 @@ class _AddscreenState extends State<Addscreen> {
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: selectedImageBase64 != null
-                          ? ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: Image.memory(
-                                base64Decode(selectedImageBase64!),
-                                width: 230,
-                                height: 180,
-                                fit: BoxFit.contain,
-                              ),
-                            )
-                          : Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.add_photo_alternate,
-                                  color: MainColour.purple,
-                                  size: 35,
-                                ),
-                                const SizedBox(height: 5),
-                                Text(
-                                  "Add Image",
-                                  style: TextStyle(
-                                    color: MainColour.purple,
-                                    fontSize: 13,
-                                  ),
-                                ),
-                              ],
-                            ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Center(
+                          child: giftImage,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -480,12 +560,13 @@ class _AddscreenState extends State<Addscreen> {
                             ),
                           ),
                           child: Text(
-                            selectedTime == null
-                                ? "Select reminder time"
-                                : selectedTime!.format(context),
+                            selectedTime?.format(context) ??
+                                existingReminderTime ??
+                                "Select reminder time",
                             style: TextStyle(
                               fontSize: 14,
-                              color: selectedTime == null
+                              color: selectedTime == null &&
+                                      existingReminderTime == null
                                   ? Colors.grey
                                   : Colors.black,
                             ),
@@ -548,9 +629,9 @@ class _AddscreenState extends State<Addscreen> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    child: const Text(
-                      "Save",
-                      style: TextStyle(
+                    child: Text(
+                      widget.gift == null ? "Save" : "Update",
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),

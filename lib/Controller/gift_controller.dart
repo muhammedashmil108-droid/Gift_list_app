@@ -1,26 +1,48 @@
 import 'package:flutter/material.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import 'package:gift_list_app/Model/gift_model.dart';
+import 'package:gift_list_app/service/gift_service.dart';
 
 class GiftController {
-  static Box<GiftModel> get _giftBox =>
-      Hive.box<GiftModel>('giftBox');
 
-  // Get all gifts from Hive
+  static final GiftService _giftService = GiftService();
+
+  // Gift List
   static ValueNotifier<List<GiftModel>> gifts =
       ValueNotifier<List<GiftModel>>(
-    Hive.box<GiftModel>('giftBox').values.toList(),
+    _giftService.getAllGifts(),
   );
 
-  // Add Gift
+  // CREATE
   static Future<void> addGift(GiftModel gift) async {
-    await _giftBox.add(gift);
-
-    gifts.value = _giftBox.values.toList();
+    await _giftService.addGift(gift);
+    refreshGifts();
   }
 
-  // Refresh Gift List
+  // READ
   static void refreshGifts() {
-    gifts.value = _giftBox.values.toList();
+    gifts.value = _giftService.getAllGifts();
+  }
+
+  // UPDATE
+  static Future<void> updateGift(
+    GiftModel oldGift,
+    GiftModel newGift,
+  ) async {
+    int index = gifts.value.indexOf(oldGift);
+
+    if (index != -1) {
+      await _giftService.updateGift(index, newGift);
+      refreshGifts();
+    }
+  }
+
+  // DELETE
+  static Future<void> deleteGift(GiftModel gift) async {
+    int index = gifts.value.indexOf(gift);
+
+    if (index != -1) {
+      await _giftService.deleteGift(index);
+      refreshGifts();
+    }
   }
 }
