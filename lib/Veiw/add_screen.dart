@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -19,7 +20,6 @@ class Addscreen extends StatefulWidget {
 
 class _AddscreenState extends State<Addscreen> {
   String? selectedStatus;
-
   String? selectedImageBase64;
 
   final ImagePicker picker = ImagePicker();
@@ -34,7 +34,6 @@ class _AddscreenState extends State<Addscreen> {
 
   String? existingReminderTime;
 
-  // Load Existing Gift Details
   @override
   void initState() {
     super.initState();
@@ -85,9 +84,7 @@ class _AddscreenState extends State<Addscreen> {
     DateTime? pickedDate = await showDatePicker(
       context: context,
       initialDate: selectedDate ?? DateTime.now(),
-      firstDate: DateTime.now().isBefore(selectedDate ?? DateTime.now())
-          ? DateTime.now()
-          : selectedDate!,
+      firstDate: DateTime(2000),
       lastDate: DateTime(2035),
     );
 
@@ -137,16 +134,14 @@ class _AddscreenState extends State<Addscreen> {
         price: '₹${priceController.text.trim()}',
         status: selectedStatus!,
         giftDate: selectedDate,
-        reminderTime: selectedTime?.format(context) ??
-            existingReminderTime,
+        reminderTime:
+            selectedTime?.format(context) ?? existingReminderTime,
         description: descriptionController.text.trim(),
       );
 
       if (widget.gift == null) {
-        // Add New Gift
         await GiftController.addGift(updatedGift);
       } else {
-        // Update Existing Gift
         await GiftController.updateGift(
           widget.gift!,
           updatedGift,
@@ -165,7 +160,8 @@ class _AddscreenState extends State<Addscreen> {
         ),
       );
 
-      Navigator.pop(context);
+      // Return updated gift to Details Screen
+      Navigator.pop(context, updatedGift);
     } catch (e) {
       if (!mounted) return;
 
@@ -177,7 +173,6 @@ class _AddscreenState extends State<Addscreen> {
     }
   }
 
-  // Dispose Controllers
   @override
   void dispose() {
     giftNameController.dispose();
@@ -189,8 +184,6 @@ class _AddscreenState extends State<Addscreen> {
 
   @override
   Widget build(BuildContext context) {
-
-    // Existing Image or Newly Selected Image
     Widget giftImage;
 
     if (selectedImageBase64 != null) {
@@ -215,8 +208,7 @@ class _AddscreenState extends State<Addscreen> {
           size: 35,
         );
       }
-    } else if (widget.gift != null &&
-        widget.gift!.image.isNotEmpty) {
+    } else if (widget.gift != null && widget.gift!.image.isNotEmpty) {
       giftImage = Image.asset(
         widget.gift!.image,
         width: 230,
@@ -281,7 +273,6 @@ class _AddscreenState extends State<Addscreen> {
           ),
         ),
       ),
-
       body: SafeArea(
         child: Container(
           width: double.infinity,
@@ -294,7 +285,6 @@ class _AddscreenState extends State<Addscreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 // Add Image
                 Center(
                   child: InkWell(
