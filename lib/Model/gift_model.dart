@@ -1,11 +1,31 @@
+import 'package:hive/hive.dart';
+
+part 'gift_model.g.dart';
+
+@HiveType(typeId: 2)
 class GiftModel {
+  @HiveField(0)
   final String image;
+
+  @HiveField(1)
   final String name;
+
+  @HiveField(2)
   final String person;
+
+  @HiveField(3)
   final String price;
+
+  @HiveField(4)
   final String status;
+
+  @HiveField(5)
   final DateTime? giftDate;
+
+  @HiveField(6)
   final String? reminderTime;
+
+  @HiveField(7)
   final String description;
 
   GiftModel({

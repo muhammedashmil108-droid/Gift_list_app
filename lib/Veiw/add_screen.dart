@@ -1,8 +1,6 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-
 import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/navigations/move_page.dart';
 import 'package:gift_list_app/Model/gift_model.dart';
@@ -91,7 +89,7 @@ class _AddscreenState extends State<Addscreen> {
   }
 
   // Save Gift Function
-  void saveGift() {
+  Future<void> saveGift() async {
     if (giftNameController.text.trim().isEmpty ||
         personNameController.text.trim().isEmpty ||
         priceController.text.trim().isEmpty ||
@@ -104,28 +102,40 @@ class _AddscreenState extends State<Addscreen> {
       return;
     }
 
-    GiftController.addGift(
-      GiftModel(
-        image: selectedImageBase64 == null
-            ? ''
-            : 'base64:$selectedImageBase64',
-        name: giftNameController.text.trim(),
-        person: personNameController.text.trim(),
-        price: '₹${priceController.text.trim()}',
-        status: selectedStatus!,
-        giftDate: selectedDate,
-        reminderTime: selectedTime?.format(context),
-        description: descriptionController.text.trim(),
-      ),
-    );
+    try {
+      await GiftController.addGift(
+        GiftModel(
+          image: selectedImageBase64 == null
+              ? ''
+              : 'base64:$selectedImageBase64',
+          name: giftNameController.text.trim(),
+          person: personNameController.text.trim(),
+          price: '₹${priceController.text.trim()}',
+          status: selectedStatus!,
+          giftDate: selectedDate,
+          reminderTime: selectedTime?.format(context),
+          description: descriptionController.text.trim(),
+        ),
+      );
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text("Gift added successfully!"),
-      ),
-    );
+      if (!mounted) return;
 
-    Navigator.pop(context);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Gift added successfully!"),
+        ),
+      );
+
+      Navigator.pop(context);
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("Unable to save gift: $e"),
+        ),
+      );
+    }
   }
 
   // Dispose Controllers
