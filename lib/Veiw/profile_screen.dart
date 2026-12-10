@@ -4,6 +4,7 @@ import 'package:gift_list_app/navigations/move_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:gift_list_app/Model/user_model.dart';
+import 'package:gift_list_app/Model/gift_model.dart';
 
 class Profilescreen extends StatefulWidget {
   const Profilescreen({super.key});
@@ -134,46 +135,54 @@ class _ProfilescreenState extends State<Profilescreen> {
               SizedBox(height: 25),
 
               // TOTAL GIFTS CARD
-              Container(
-                width: 210,
-                height: 80,
-                padding: EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  color: Colors.white70,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: [
+              ValueListenableBuilder<Box<GiftModel>>(
+                valueListenable:
+                    Hive.box<GiftModel>('giftBox').listenable(),
+                builder: (context, box, child) {
 
-                    Icon(
-                      Icons.card_giftcard,
-                      color: MainColour.purple,
-                      size: 50,
+                  return Container(
+                    width: 210,
+                    height: 80,
+                    padding: EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: Colors.white70,
+                      borderRadius: BorderRadius.circular(12),
                     ),
-
-                    SizedBox(width: 10),
-
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    child: Row(
                       children: [
-                        Text(
-                          "total Gifts : ",
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontStyle: FontStyle.italic,
-                          ),
+
+                        Icon(
+                          Icons.card_giftcard,
+                          color: MainColour.purple,
+                          size: 50,
                         ),
-                        Text(
-                          "4",
-                          style: TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                          ),
+
+                        SizedBox(width: 10),
+
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              "Total Gifts :",
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontStyle: FontStyle.italic,
+                              ),
+                            ),
+
+                            Text(
+                              "${box.length}",
+                              style: TextStyle(
+                                fontSize: 28,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            )
+                          ],
                         )
                       ],
-                    )
-                  ],
-                ),
+                    ),
+                  );
+                },
               ),
 
               SizedBox(height: 50),
