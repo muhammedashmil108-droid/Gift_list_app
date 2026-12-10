@@ -26,7 +26,7 @@ class GiftCard extends StatelessWidget {
     Widget giftImage;
 
     if (image.isEmpty) {
-      giftImage = const Icon(
+      giftImage =  Icon(
         Icons.card_giftcard,
         size: 35,
         color: Colors.purple,
@@ -39,7 +39,7 @@ class GiftCard extends StatelessWidget {
           width: 58,
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) {
-            return const Icon(
+            return  Icon(
               Icons.card_giftcard,
               size: 35,
               color: Colors.purple,
@@ -47,7 +47,7 @@ class GiftCard extends StatelessWidget {
           },
         );
       } catch (e) {
-        giftImage = const Icon(
+        giftImage =  Icon(
           Icons.card_giftcard,
           size: 35,
           color: Colors.purple,
@@ -60,7 +60,7 @@ class GiftCard extends StatelessWidget {
         width: 58,
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) {
-          return const Icon(
+          return  Icon(
             Icons.card_giftcard,
             size: 35,
             color: Colors.purple,
@@ -74,14 +74,14 @@ class GiftCard extends StatelessWidget {
       child: Card(
         color: Colors.white,
         elevation: 2,
-        margin: const EdgeInsets.only(bottom: 22),
+        margin:  EdgeInsets.only(bottom: 22),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding:  EdgeInsets.symmetric(vertical: 8),
           child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 5),
+            contentPadding:  EdgeInsets.symmetric(horizontal: 5),
             minLeadingWidth: 58,
             horizontalTitleGap: 8,
             leading: ClipRRect(
@@ -99,30 +99,30 @@ class GiftCard extends StatelessWidget {
                 Text(
                   name,
                   softWrap: true,
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 15,
                   ),
                 ),
-                const SizedBox(height: 5),
+                 SizedBox(height: 5),
                 Text(
                   person,
                   softWrap: true,
-                  style: const TextStyle(fontSize: 13),
+                  style:  TextStyle(fontSize: 13),
                 ),
-                const SizedBox(height: 5),
+                 SizedBox(height: 5),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       price,
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 13,
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(
+                      padding:  EdgeInsets.symmetric(
                         horizontal: 8,
                         vertical: 4,
                       ),

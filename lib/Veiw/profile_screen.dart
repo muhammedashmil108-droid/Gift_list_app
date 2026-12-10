@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/navigations/move_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:gift_list_app/Model/user_model.dart';
 
 class Profilescreen extends StatefulWidget {
   const Profilescreen({super.key});
@@ -11,6 +13,45 @@ class Profilescreen extends StatefulWidget {
 }
 
 class _ProfilescreenState extends State<Profilescreen> {
+
+  String username = "Loading...";
+  String email = "Loading...";
+
+  @override
+  void initState() {
+    super.initState();
+    loadUserDetails();
+  }
+
+  // LOAD LOGGED-IN USER DETAILS
+  Future<void> loadUserDetails() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    String? loggedInUser = prefs.getString('loggedInUser');
+
+    final userBox = Hive.box<UserModel>('userBox');
+
+    UserModel? currentUser;
+
+    for (var user in userBox.values) {
+      if (user.name == loggedInUser) {
+        currentUser = user;
+        break;
+      }
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      if (currentUser != null) {
+        username = currentUser.name;
+        email = currentUser.email;
+      } else {
+        username = "User not found";
+        email = "";
+      }
+    });
+  }
 
   // LOGOUT FUNCTION
   Future<void> logout() async {
@@ -32,7 +73,6 @@ class _ProfilescreenState extends State<Profilescreen> {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: MainColour.purple,
-
         title: Text(
           "PROFILE",
           style: TextStyle(
@@ -70,8 +110,9 @@ class _ProfilescreenState extends State<Profilescreen> {
 
               SizedBox(height: 10),
 
+              // DYNAMIC USERNAME
               Text(
-                "John Doe",
+                username,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -81,8 +122,9 @@ class _ProfilescreenState extends State<Profilescreen> {
 
               SizedBox(height: 5),
 
+              // DYNAMIC EMAIL
               Text(
-                "john.doe@example.com",
+                email,
                 style: TextStyle(
                   fontSize: 14,
                   color: Colors.black,
@@ -91,7 +133,7 @@ class _ProfilescreenState extends State<Profilescreen> {
 
               SizedBox(height: 25),
 
-              // One gift total card
+              // TOTAL GIFTS CARD
               Container(
                 width: 210,
                 height: 80,
@@ -136,7 +178,7 @@ class _ProfilescreenState extends State<Profilescreen> {
 
               SizedBox(height: 50),
 
-              // App info
+              // APP INFO
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
@@ -181,7 +223,7 @@ class _ProfilescreenState extends State<Profilescreen> {
 
               SizedBox(height: 20),
 
-              // Logout button
+              // LOGOUT BUTTON
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(

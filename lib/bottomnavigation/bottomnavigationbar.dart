@@ -34,8 +34,8 @@ class BottomNavigation extends StatefulWidget {
         },
         backgroundColor: MainColour.purple,
         foregroundColor: Colors.white,
-        shape: const CircleBorder(),
-        child: const Icon(Icons.add, size: 30),
+        shape:  CircleBorder(),
+        child:  Icon(Icons.add, size: 30),
       ),
 
       floatingActionButtonLocation:
@@ -45,7 +45,7 @@ class BottomNavigation extends StatefulWidget {
       bottomNavigationBar: SafeArea(
         top: false,
         child: ClipRRect(
-          borderRadius: const BorderRadius.only(
+          borderRadius:  BorderRadius.only(
             topLeft: Radius.circular(15),
             topRight: Radius.circular(15),
           ),

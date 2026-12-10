@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -251,7 +250,7 @@ class _AddscreenState extends State<Addscreen> {
           onPressed: () {
             Navigator.pop(context);
           },
-          icon: const Icon(
+          icon:  Icon(
             Icons.arrow_back,
             size: 28,
             color: Colors.white,
@@ -266,7 +265,7 @@ class _AddscreenState extends State<Addscreen> {
           ),
         ),
         centerTitle: true,
-        shape: const RoundedRectangleBorder(
+        shape:  RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
             bottomLeft: Radius.circular(15),
             bottomRight: Radius.circular(15),
@@ -281,7 +280,7 @@ class _AddscreenState extends State<Addscreen> {
             gradient: AppColour.backgroundGradient,
           ),
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(15),
+            padding:  EdgeInsets.all(15),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -307,10 +306,10 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                const SizedBox(height: 12),
+                 SizedBox(height: 12),
 
                 // Gift Name
-                const Text(
+                 Text(
                   "Gift Name",
                   style: TextStyle(
                     fontSize: 14,
@@ -318,7 +317,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                const SizedBox(height: 4),
+                 SizedBox(height: 4),
 
                 Row(
                   children: [
@@ -327,7 +326,7 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 20,
                     ),
-                    const SizedBox(width: 8),
+                     SizedBox(width: 8),
                     Expanded(
                       child: TextFormField(
                         controller: giftNameController,
@@ -342,10 +341,10 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                const SizedBox(height: 12),
+                 SizedBox(height: 12),
 
                 // Person Name
-                const Text(
+                 Text(
                   "Person Name",
                   style: TextStyle(
                     fontSize: 14,
@@ -353,7 +352,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                const SizedBox(height: 4),
+                 SizedBox(height: 4),
 
                 Row(
                   children: [
@@ -362,7 +361,7 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 20,
                     ),
-                    const SizedBox(width: 8),
+                     SizedBox(width: 8),
                     Expanded(
                       child: TextFormField(
                         controller: personNameController,
@@ -377,10 +376,10 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                const SizedBox(height: 12),
+                 SizedBox(height: 12),
 
                 // Price
-                const Text(
+                 Text(
                   "Price (₹)",
                   style: TextStyle(
                     fontSize: 14,
@@ -388,7 +387,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                const SizedBox(height: 4),
+                 SizedBox(height: 4),
 
                 Row(
                   children: [
@@ -397,7 +396,7 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 20,
                     ),
-                    const SizedBox(width: 8),
+                     SizedBox(width: 8),
                     Expanded(
                       child: TextFormField(
                         controller: priceController,
@@ -413,10 +412,10 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                const SizedBox(height: 12),
+                 SizedBox(height: 12),
 
                 // Status
-                const Text(
+                 Text(
                   "Status",
                   style: TextStyle(
                     fontSize: 14,
@@ -424,7 +423,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                const SizedBox(height: 4),
+                 SizedBox(height: 4),
 
                 Row(
                   children: [
@@ -433,17 +432,17 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 18,
                     ),
-                    const SizedBox(width: 8),
+                     SizedBox(width: 8),
                     Expanded(
                       child: DropdownButtonFormField<String>(
                         initialValue: selectedStatus,
-                        hint: const Text("Select status"),
+                        hint:  Text("Select status"),
                         decoration: InputDecoration(
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        items: const [
+                        items:  [
                           DropdownMenuItem(
                             value: "Pending",
                             child: Text("Pending"),
@@ -463,10 +462,10 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                const SizedBox(height: 12),
+                 SizedBox(height: 12),
 
                 // Gift Date
-                const Text(
+                 Text(
                   "Gift Date",
                   style: TextStyle(
                     fontSize: 14,
@@ -474,7 +473,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                const SizedBox(height: 4),
+                 SizedBox(height: 4),
 
                 Row(
                   children: [
@@ -483,7 +482,7 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 20,
                     ),
-                    const SizedBox(width: 8),
+                     SizedBox(width: 8),
                     Expanded(
                       child: InkWell(
                         onTap: selectGiftDate,
@@ -514,10 +513,10 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                const SizedBox(height: 12),
+                 SizedBox(height: 12),
 
                 // Reminder Time
-                const Text(
+                 Text(
                   "Reminder Time",
                   style: TextStyle(
                     fontSize: 14,
@@ -525,7 +524,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                const SizedBox(height: 4),
+                 SizedBox(height: 4),
 
                 Row(
                   children: [
@@ -534,7 +533,7 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 20,
                     ),
-                    const SizedBox(width: 8),
+                     SizedBox(width: 8),
                     Expanded(
                       child: InkWell(
                         onTap: selectReminderTime,
@@ -566,10 +565,10 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                const SizedBox(height: 12),
+                 SizedBox(height: 12),
 
                 // Description
-                const Text(
+                 Text(
                   "Description",
                   style: TextStyle(
                     fontSize: 14,
@@ -577,7 +576,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                const SizedBox(height: 4),
+                 SizedBox(height: 4),
 
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -587,7 +586,7 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 20,
                     ),
-                    const SizedBox(width: 8),
+                     SizedBox(width: 8),
                     Expanded(
                       child: TextFormField(
                         controller: descriptionController,
@@ -603,7 +602,7 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                const SizedBox(height: 15),
+                 SizedBox(height: 15),
 
                 // Save Button
                 SizedBox(
@@ -620,7 +619,7 @@ class _AddscreenState extends State<Addscreen> {
                     ),
                     child: Text(
                       widget.gift == null ? "Save" : "Update",
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),

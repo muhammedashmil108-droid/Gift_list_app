@@ -8,7 +8,7 @@ import 'package:gift_list_app/Veiw/add_screen.dart';
 class Giftdetailsscreen extends StatefulWidget {
   final GiftModel? gift;
 
-  const Giftdetailsscreen({
+   const Giftdetailsscreen({
     super.key,
     this.gift,
   });
@@ -64,7 +64,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
     Navigator.pop(context);
 
     messenger.showSnackBar(
-      const SnackBar(
+       SnackBar(
         content: Text('Gift deleted successfully!'),
       ),
     );
@@ -129,7 +129,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
+        title:  Text(
           'Gift Details',
           style: TextStyle(
             color: Colors.white,
@@ -143,7 +143,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
           onPressed: () {
             Navigator.pop(context);
           },
-          icon: const Icon(
+          icon:  Icon(
             Icons.arrow_back,
             color: Colors.white,
           ),
@@ -159,7 +159,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
 
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(18),
+            padding:  EdgeInsets.all(18),
 
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -183,7 +183,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                   ),
                 ),
 
-                const SizedBox(height: 28),
+                 SizedBox(height: 28),
 
                 // Gift Name and Status
                 Row(
@@ -193,7 +193,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                     Expanded(
                       child: Text(
                         giftName,
-                        style: const TextStyle(
+                        style:  TextStyle(
                           fontSize: 23,
                           fontWeight: FontWeight.bold,
                           color: Colors.black,
@@ -202,7 +202,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                     ),
 
                     Container(
-                      padding: const EdgeInsets.symmetric(
+                      padding:  EdgeInsets.symmetric(
                         horizontal: 12,
                         vertical: 7,
                       ),
@@ -212,7 +212,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                       ),
                       child: Text(
                         status,
-                        style: const TextStyle(
+                        style:  TextStyle(
                           color: Colors.white,
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
@@ -222,12 +222,12 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                   ],
                 ),
 
-                const SizedBox(height: 20),
+                 SizedBox(height: 20),
 
                 // Gift Information Card
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(18),
+                  padding:  EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(15),
@@ -235,7 +235,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                       BoxShadow(
                         color: Colors.black,
                         blurRadius: 8,
-                        offset: const Offset(0, 3),
+                        offset:  Offset(0, 3),
                       )
                     ],
                   ),
@@ -244,7 +244,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
 
-                      const Text(
+                       Text(
                         'Gift Information',
                         style: TextStyle(
                           fontSize: 18,
@@ -253,7 +253,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 20),
+                       SizedBox(height: 20),
 
                       detailRow(
                         Icons.person_outline,
@@ -261,7 +261,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                         person,
                       ),
 
-                      const SizedBox(height: 18),
+                       SizedBox(height: 18),
 
                       detailRow(
                         Icons.currency_rupee,
@@ -269,7 +269,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                         price,
                       ),
 
-                      const SizedBox(height: 18),
+                       SizedBox(height: 18),
 
                       detailRow(
                         Icons.info_outline,
@@ -278,7 +278,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                       ),
 
                       if (gift?.giftDate != null) ...[
-                        const SizedBox(height: 18),
+                         SizedBox(height: 18),
 
                         detailRow(
                           Icons.calendar_month,
@@ -288,7 +288,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                       ],
 
                       if (gift?.reminderTime != null) ...[
-                        const SizedBox(height: 18),
+                         SizedBox(height: 18),
 
                         detailRow(
                           Icons.access_time,
@@ -300,12 +300,12 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                 SizedBox(height: 20),
 
                 // Description Card
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(18),
+                  padding:  EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(15),
@@ -315,7 +315,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
 
-                      const Row(
+                       Row(
                         children: [
                           Icon(
                             Icons.description_outlined,
@@ -334,13 +334,13 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                         ],
                       ),
 
-                      const SizedBox(height: 12),
+                       SizedBox(height: 12),
 
                       Text(
                         gift?.description.isNotEmpty == true
                             ? gift!.description
                             : 'No description available.',
-                        style: const TextStyle(
+                        style:  TextStyle(
                           fontSize: 15,
                           height: 1.5,
                           color: Colors.black87,
@@ -350,7 +350,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                   ),
                 ),
 
-                const SizedBox(height: 28),
+                 SizedBox(height: 28),
 
                 // Edit and Delete Buttons
                 Row(
@@ -368,7 +368,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: const Text(
+                          child:  Text(
                             'Edit',
                             style: TextStyle(
                               fontSize: 16,
@@ -379,7 +379,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                       ),
                     ),
 
-                    const SizedBox(width: 15),
+                     SizedBox(width: 15),
 
                     Expanded(
                       child: SizedBox(
@@ -390,8 +390,8 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                               context: context,
                               builder: (dialogContext) {
                                 return AlertDialog(
-                                  title: const Text('Delete Gift'),
-                                  content: const Text(
+                                  title:  Text('Delete Gift'),
+                                  content:  Text(
                                     'Are you sure you want to delete this gift?',
                                   ),
                                   actions: [
@@ -400,7 +400,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                                       onPressed: () {
                                         Navigator.pop(dialogContext);
                                       },
-                                      child: const Text('Cancel'),
+                                      child:  Text('Cancel'),
                                     ),
 
                                     TextButton(
@@ -409,7 +409,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
 
                                         await deleteGift();
                                       },
-                                      child: const Text(
+                                      child:  Text(
                                         'Delete',
                                         style: TextStyle(
                                           color: Colors.red,
@@ -428,7 +428,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: const Text(
+                          child:  Text(
                             'Delete',
                             style: TextStyle(
                               fontSize: 16,
@@ -441,7 +441,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
                   ],
                 ),
 
-                const SizedBox(height: 10),
+                 SizedBox(height: 10),
               ],
             ),
           ),
@@ -466,13 +466,13 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
           size: 22,
         ),
 
-        const SizedBox(width: 12),
+         SizedBox(width: 12),
 
         SizedBox(
           width: 105,
           child: Text(
             title,
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: Colors.black87,
@@ -483,7 +483,7 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
         Expanded(
           child: Text(
             value,
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 14,
               color: Colors.black87,
             ),
