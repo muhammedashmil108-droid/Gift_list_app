@@ -42,6 +42,14 @@ class NotificationService {
         ?.requestNotificationsPermission();
   }
 
+  // Request Exact Alarm Permission
+  static Future<void> requestExactAlarmPermission() async {
+    await flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+        ?.requestExactAlarmsPermission();
+  }
+
   // Schedule Gift Reminder Notification
   static Future<void> scheduleNotification({
     required int id,
@@ -74,7 +82,12 @@ class NotificationService {
       body: body,
       scheduledDate: scheduledTime,
       notificationDetails: notificationDetails,
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode:
+          AndroidScheduleMode.exactAllowWhileIdle,
     );
   }
+
+ static Future<void> cancelNotification(int id) async {
+  await flutterLocalNotificationsPlugin.cancel(id: id);
+}
 }

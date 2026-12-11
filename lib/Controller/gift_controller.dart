@@ -1,34 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Model/gift_model.dart';
-import 'package:gift_list_app/service/gift_service.dart';
+import 'package:gift_list_app/Service/gift_service.dart';
 
 class GiftController {
-
   static final GiftService _giftService = GiftService();
 
-  // Gift List
   static ValueNotifier<List<GiftModel>> gifts =
       ValueNotifier<List<GiftModel>>(
     _giftService.getAllGifts(),
   );
 
-  // CREATE
-  static Future<void> addGift(GiftModel gift) async {
-    await _giftService.addGift(gift);
+  static Future<int> addGift(GiftModel gift) async {
+    final id = await _giftService.addGift(gift);
     refreshGifts();
+    return id;
   }
 
-  // READ
   static void refreshGifts() {
     gifts.value = _giftService.getAllGifts();
   }
 
-  // UPDATE
+  static int? getNotificationId(GiftModel gift) {
+    final index = gifts.value.indexOf(gift);
+
+    if (index == -1) return null;
+
+    return _giftService.getGiftKey(index);
+  }
+
   static Future<void> updateGift(
     GiftModel oldGift,
     GiftModel newGift,
   ) async {
-    int index = gifts.value.indexOf(oldGift);
+    final index = gifts.value.indexOf(oldGift);
 
     if (index != -1) {
       await _giftService.updateGift(index, newGift);
@@ -36,9 +40,8 @@ class GiftController {
     }
   }
 
-  // DELETE
   static Future<void> deleteGift(GiftModel gift) async {
-    int index = gifts.value.indexOf(gift);
+    final index = gifts.value.indexOf(gift);
 
     if (index != -1) {
       await _giftService.deleteGift(index);

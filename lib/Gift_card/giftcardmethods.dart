@@ -26,7 +26,7 @@ class GiftCard extends StatelessWidget {
     Widget giftImage;
 
     if (image.isEmpty) {
-      giftImage =  Icon(
+      giftImage = Icon(
         Icons.card_giftcard,
         size: 35,
         color: Colors.purple,
@@ -39,7 +39,7 @@ class GiftCard extends StatelessWidget {
           width: 58,
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) {
-            return  Icon(
+            return Icon(
               Icons.card_giftcard,
               size: 35,
               color: Colors.purple,
@@ -47,7 +47,7 @@ class GiftCard extends StatelessWidget {
           },
         );
       } catch (e) {
-        giftImage =  Icon(
+        giftImage = Icon(
           Icons.card_giftcard,
           size: 35,
           color: Colors.purple,
@@ -60,7 +60,7 @@ class GiftCard extends StatelessWidget {
         width: 58,
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) {
-          return  Icon(
+          return Icon(
             Icons.card_giftcard,
             size: 35,
             color: Colors.purple,
@@ -74,16 +74,17 @@ class GiftCard extends StatelessWidget {
       child: Card(
         color: Colors.white,
         elevation: 2,
-        margin:  EdgeInsets.only(bottom: 22),
+        margin: EdgeInsets.only(bottom: 22),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),
         child: Padding(
-          padding:  EdgeInsets.symmetric(vertical: 8),
+          padding: EdgeInsets.symmetric(vertical: 8),
           child: ListTile(
-            contentPadding:  EdgeInsets.symmetric(horizontal: 5),
+            contentPadding: EdgeInsets.symmetric(horizontal: 5),
             minLeadingWidth: 58,
             horizontalTitleGap: 8,
+
             leading: ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: SizedBox(
@@ -92,6 +93,7 @@ class GiftCard extends StatelessWidget {
                 child: giftImage,
               ),
             ),
+
             title: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,30 +101,35 @@ class GiftCard extends StatelessWidget {
                 Text(
                   name,
                   softWrap: true,
-                  style:  TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 15,
                   ),
                 ),
-                 SizedBox(height: 5),
-                Text(
+
+                SizedBox(height: 5),
+
+                 Text(
                   person,
                   softWrap: true,
-                  style:  TextStyle(fontSize: 13),
-                ),
-                 SizedBox(height: 5),
+                  style: TextStyle(fontSize: 13),
+                 ),
+
+                SizedBox(height: 5),
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       price,
-                      style:  TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 13,
                       ),
                     ),
+
                     Container(
-                      padding:  EdgeInsets.symmetric(
+                      padding: EdgeInsets.symmetric(
                         horizontal: 8,
                         vertical: 4,
                       ),
@@ -133,7 +140,7 @@ class GiftCard extends StatelessWidget {
                       child: Text(
                         status,
                         style: TextStyle(
-                          color: statusColor,
+                          color: Colors.white, // Fixed text visibility
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
                         ),

@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/Model/gift_model.dart';
 import 'package:gift_list_app/Controller/gift_controller.dart';
+import 'package:gift_list_app/Service/notification_service.dart';
 
 class Addscreen extends StatefulWidget {
   final GiftModel? gift;
@@ -109,6 +110,70 @@ class _AddscreenState extends State<Addscreen> {
     }
   }
 
+  // Convert Existing Reminder Time into TimeOfDay
+  TimeOfDay? getReminderTime() {
+    if (selectedTime != null) {
+      return selectedTime;
+    }
+
+    if (existingReminderTime == null) {
+      return null;
+    }
+
+    try {
+      final time = existingReminderTime!.trim();
+
+      final regex = RegExp(
+        r'^(\d{1,2}):(\d{2})\s*(AM|PM)$',
+        caseSensitive: false,
+      );
+
+      final match = regex.firstMatch(time);
+
+      if (match == null) {
+        return null;
+      }
+
+      int hour = int.parse(match.group(1)!);
+      final minute = int.parse(match.group(2)!);
+      final period = match.group(3)!.toUpperCase();
+
+      if (period == 'PM' && hour != 12) {
+        hour += 12;
+      } else if (period == 'AM' && hour == 12) {
+        hour = 0;
+      }
+
+      return TimeOfDay(
+        hour: hour,
+        minute: minute,
+      );
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Create Scheduled Date and Time
+  DateTime? getScheduledDateTime() {
+    if (selectedDate == null) {
+      return null;
+    }
+
+    final reminderTime = getReminderTime();
+
+    if (reminderTime == null) {
+      return null;
+    }
+
+    return DateTime(
+      selectedDate!.year,
+      selectedDate!.month,
+      selectedDate!.day,
+      reminderTime.hour,
+      reminderTime.minute,
+    );
+  }
+
   // Save or Update Gift
   Future<void> saveGift() async {
     if (giftNameController.text.trim().isEmpty ||
@@ -138,13 +203,47 @@ class _AddscreenState extends State<Addscreen> {
         description: descriptionController.text.trim(),
       );
 
+      int notificationId;
+
+      // Add New Gift
       if (widget.gift == null) {
-        await GiftController.addGift(updatedGift);
+        notificationId = await GiftController.addGift(updatedGift);
       } else {
+        // Get Existing Notification ID Before Updating
+        notificationId =
+            GiftController.getNotificationId(widget.gift!) ?? -1;
+
         await GiftController.updateGift(
           widget.gift!,
           updatedGift,
         );
+      }
+
+      // Cancel Previous Notification When Editing
+      if (widget.gift != null && notificationId != -1) {
+        await NotificationService.cancelNotification(
+          notificationId,
+        );
+      }
+
+      // Get Scheduled Date and Time
+      final scheduledDateTime = getScheduledDateTime();
+
+      // Schedule Notification
+      if (scheduledDateTime != null &&
+          scheduledDateTime.isAfter(DateTime.now())) {
+        try {
+          await NotificationService.requestExactAlarmPermission();
+
+          await NotificationService.scheduleNotification(
+            id: notificationId,
+            title: 'Gift Reminder',
+            body: 'Reminder for ${updatedGift.name}',
+            scheduledDate: scheduledDateTime,
+          );
+        } catch (e) {
+          debugPrint('Notification scheduling failed: $e');
+        }
       }
 
       if (!mounted) return;
@@ -159,7 +258,7 @@ class _AddscreenState extends State<Addscreen> {
         ),
       );
 
-      // Return updated gift to Details Screen
+      // Return Updated Gift to Details Screen
       Navigator.pop(context, updatedGift);
     } catch (e) {
       if (!mounted) return;
@@ -250,7 +349,7 @@ class _AddscreenState extends State<Addscreen> {
           onPressed: () {
             Navigator.pop(context);
           },
-          icon:  Icon(
+          icon: Icon(
             Icons.arrow_back,
             size: 28,
             color: Colors.white,
@@ -265,7 +364,7 @@ class _AddscreenState extends State<Addscreen> {
           ),
         ),
         centerTitle: true,
-        shape:  RoundedRectangleBorder(
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
             bottomLeft: Radius.circular(15),
             bottomRight: Radius.circular(15),
@@ -280,7 +379,7 @@ class _AddscreenState extends State<Addscreen> {
             gradient: AppColour.backgroundGradient,
           ),
           child: SingleChildScrollView(
-            padding:  EdgeInsets.all(15),
+            padding: EdgeInsets.all(15),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -306,10 +405,10 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                 SizedBox(height: 12),
+                SizedBox(height: 12),
 
                 // Gift Name
-                 Text(
+                Text(
                   "Gift Name",
                   style: TextStyle(
                     fontSize: 14,
@@ -317,7 +416,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                 SizedBox(height: 4),
+                SizedBox(height: 4),
 
                 Row(
                   children: [
@@ -326,7 +425,7 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 20,
                     ),
-                     SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Expanded(
                       child: TextFormField(
                         controller: giftNameController,
@@ -341,10 +440,10 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                 SizedBox(height: 12),
+                SizedBox(height: 12),
 
                 // Person Name
-                 Text(
+                Text(
                   "Person Name",
                   style: TextStyle(
                     fontSize: 14,
@@ -352,7 +451,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                 SizedBox(height: 4),
+                SizedBox(height: 4),
 
                 Row(
                   children: [
@@ -361,7 +460,7 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 20,
                     ),
-                     SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Expanded(
                       child: TextFormField(
                         controller: personNameController,
@@ -376,10 +475,10 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                 SizedBox(height: 12),
+                SizedBox(height: 12),
 
                 // Price
-                 Text(
+                Text(
                   "Price (₹)",
                   style: TextStyle(
                     fontSize: 14,
@@ -387,7 +486,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                 SizedBox(height: 4),
+                SizedBox(height: 4),
 
                 Row(
                   children: [
@@ -396,7 +495,7 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 20,
                     ),
-                     SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Expanded(
                       child: TextFormField(
                         controller: priceController,
@@ -412,10 +511,10 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                 SizedBox(height: 12),
+                SizedBox(height: 12),
 
                 // Status
-                 Text(
+                Text(
                   "Status",
                   style: TextStyle(
                     fontSize: 14,
@@ -423,7 +522,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                 SizedBox(height: 4),
+                SizedBox(height: 4),
 
                 Row(
                   children: [
@@ -432,17 +531,17 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 18,
                     ),
-                     SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Expanded(
                       child: DropdownButtonFormField<String>(
                         initialValue: selectedStatus,
-                        hint:  Text("Select status"),
+                        hint: Text("Select status"),
                         decoration: InputDecoration(
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        items:  [
+                        items: [
                           DropdownMenuItem(
                             value: "Pending",
                             child: Text("Pending"),
@@ -462,10 +561,10 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                 SizedBox(height: 12),
+                SizedBox(height: 12),
 
                 // Gift Date
-                 Text(
+                Text(
                   "Gift Date",
                   style: TextStyle(
                     fontSize: 14,
@@ -473,7 +572,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                 SizedBox(height: 4),
+                SizedBox(height: 4),
 
                 Row(
                   children: [
@@ -482,7 +581,7 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 20,
                     ),
-                     SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Expanded(
                       child: InkWell(
                         onTap: selectGiftDate,
@@ -513,10 +612,10 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                 SizedBox(height: 12),
+                SizedBox(height: 12),
 
                 // Reminder Time
-                 Text(
+                Text(
                   "Reminder Time",
                   style: TextStyle(
                     fontSize: 14,
@@ -524,7 +623,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                 SizedBox(height: 4),
+                SizedBox(height: 4),
 
                 Row(
                   children: [
@@ -533,7 +632,7 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 20,
                     ),
-                     SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Expanded(
                       child: InkWell(
                         onTap: selectReminderTime,
@@ -565,10 +664,10 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                 SizedBox(height: 12),
+                SizedBox(height: 12),
 
                 // Description
-                 Text(
+                Text(
                   "Description",
                   style: TextStyle(
                     fontSize: 14,
@@ -576,7 +675,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
                 ),
 
-                 SizedBox(height: 4),
+                SizedBox(height: 4),
 
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -586,7 +685,7 @@ class _AddscreenState extends State<Addscreen> {
                       color: MainColour.purple,
                       size: 20,
                     ),
-                     SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Expanded(
                       child: TextFormField(
                         controller: descriptionController,
@@ -602,7 +701,7 @@ class _AddscreenState extends State<Addscreen> {
                   ],
                 ),
 
-                 SizedBox(height: 15),
+                SizedBox(height: 15),
 
                 // Save Button
                 SizedBox(
@@ -619,7 +718,7 @@ class _AddscreenState extends State<Addscreen> {
                     ),
                     child: Text(
                       widget.gift == null ? "Save" : "Update",
-                      style:  TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
