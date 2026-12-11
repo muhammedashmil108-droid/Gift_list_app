@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:gift_list_app/Model/user_model.dart';
 import 'package:gift_list_app/Model/gift_model.dart';
+import 'package:gift_list_app/Controller/gift_controller.dart';
 
 class Profilescreen extends StatefulWidget {
   const Profilescreen({super.key});
@@ -17,6 +18,7 @@ class _ProfilescreenState extends State<Profilescreen> {
 
   String username = "Loading...";
   String email = "Loading...";
+  int? currentUserId;
 
   @override
   void initState() {
@@ -28,22 +30,21 @@ class _ProfilescreenState extends State<Profilescreen> {
   Future<void> loadUserDetails() async {
     final prefs = await SharedPreferences.getInstance();
 
-    String? loggedInUser = prefs.getString('loggedInUser');
+    final userId = prefs.getInt('loggedInUserId');
 
     final userBox = Hive.box<UserModel>('userBox');
 
     UserModel? currentUser;
 
-    for (var user in userBox.values) {
-      if (user.name == loggedInUser) {
-        currentUser = user;
-        break;
-      }
+    if (userId != null) {
+      currentUser = userBox.get(userId);
     }
 
     if (!mounted) return;
 
     setState(() {
+      currentUserId = userId;
+
       if (currentUser != null) {
         username = currentUser.name;
         email = currentUser.email;
@@ -60,11 +61,18 @@ class _ProfilescreenState extends State<Profilescreen> {
 
     await prefs.setBool('isLoggedIn', false);
     await prefs.remove('loggedInUser');
+    await prefs.remove('loggedInUserId');
+
+    // CLEAR ONLY IN-MEMORY USER GIFTS
+    // Hive saved gifts will NOT be deleted.
+    GiftController.clearUserGifts();
 
     if (!mounted) return;
 
+    // CLOSE LOGOUT DIALOG
     Navigator.pop(context);
 
+    // NAVIGATE TO LOGIN SCREEN
     Movepage.logout(context);
   }
 
@@ -140,6 +148,13 @@ class _ProfilescreenState extends State<Profilescreen> {
                     Hive.box<GiftModel>('giftBox').listenable(),
                 builder: (context, box, child) {
 
+                  final totalGifts = currentUserId == null
+                      ? 0
+                      : box.values
+                          .where((gift) =>
+                              gift.userId == currentUserId)
+                          .length;
+
                   return Container(
                     width: 210,
                     height: 80,
@@ -171,7 +186,7 @@ class _ProfilescreenState extends State<Profilescreen> {
                             ),
 
                             Text(
-                              "${box.length}",
+                              "$totalGifts",
                               style: TextStyle(
                                 fontSize: 28,
                                 fontWeight: FontWeight.bold,

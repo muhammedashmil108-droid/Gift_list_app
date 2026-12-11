@@ -189,6 +189,20 @@ class _AddscreenState extends State<Addscreen> {
     }
 
     try {
+      // GET CURRENT LOGGED-IN USER ID
+      final userId = GiftController.currentUserId;
+
+      if (userId == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Please login again"),
+            backgroundColor: Colors.red,
+          ),
+        );
+        return;
+      }
+
+      // CREATE UPDATED GIFT
       final updatedGift = GiftModel(
         image: selectedImageBase64 != null
             ? 'base64:$selectedImageBase64'
@@ -201,15 +215,23 @@ class _AddscreenState extends State<Addscreen> {
         reminderTime:
             selectedTime?.format(context) ?? existingReminderTime,
         description: descriptionController.text.trim(),
+
+        // SAVE USER ID
+        userId: widget.gift?.userId ?? userId,
       );
 
       int notificationId;
 
-      // Add New Gift
+      // ADD NEW GIFT
       if (widget.gift == null) {
         notificationId = await GiftController.addGift(updatedGift);
       } else {
-        // Get Existing Notification ID Before Updating
+        // CHECK GIFT OWNER
+        if (widget.gift!.userId != userId) {
+          throw Exception('You cannot edit another user gift');
+        }
+
+        // GET EXISTING NOTIFICATION ID
         notificationId =
             GiftController.getNotificationId(widget.gift!) ?? -1;
 
@@ -219,17 +241,17 @@ class _AddscreenState extends State<Addscreen> {
         );
       }
 
-      // Cancel Previous Notification When Editing
+      // CANCEL PREVIOUS NOTIFICATION WHEN EDITING
       if (widget.gift != null && notificationId != -1) {
         await NotificationService.cancelNotification(
           notificationId,
         );
       }
 
-      // Get Scheduled Date and Time
+      // GET SCHEDULED DATE AND TIME
       final scheduledDateTime = getScheduledDateTime();
 
-      // Schedule Notification
+      // SCHEDULE NOTIFICATION
       if (scheduledDateTime != null &&
           scheduledDateTime.isAfter(DateTime.now())) {
         try {
@@ -258,7 +280,7 @@ class _AddscreenState extends State<Addscreen> {
         ),
       );
 
-      // Return Updated Gift to Details Screen
+      // RETURN UPDATED GIFT TO DETAILS SCREEN
       Navigator.pop(context, updatedGift);
     } catch (e) {
       if (!mounted) return;
