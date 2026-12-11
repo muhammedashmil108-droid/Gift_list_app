@@ -28,6 +28,10 @@ class GiftModel {
   @HiveField(7)
   final String description;
 
+  // Unique ID of the user who owns this gift
+  @HiveField(8)
+  final int? userId;
+
   GiftModel({
     required this.image,
     required this.name,
@@ -37,5 +41,6 @@ class GiftModel {
     this.giftDate,
     this.reminderTime,
     required this.description,
+    this.userId,
   });
 }

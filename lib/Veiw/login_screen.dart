@@ -6,7 +6,7 @@ import 'package:gift_list_app/navigations/move_page.dart';
 import 'package:gift_list_app/Model/user_model.dart';
 
 class Loginscreen extends StatefulWidget {
-   const Loginscreen({super.key});
+  const Loginscreen({super.key});
 
   @override
   State<Loginscreen> createState() => _LoginscreenState();
@@ -59,8 +59,30 @@ class _LoginscreenState extends State<Loginscreen> {
       // SAVE LOGIN STATUS
       final prefs = await SharedPreferences.getInstance();
 
+      final userId = loggedInUser.key;
+
+      if (userId is! int) {
+        if (!mounted) return;
+
+        setState(() {
+          isLoading = false;
+        });
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Unable to identify user. Please try again.'),
+            backgroundColor: Colors.red,
+          ),
+        );
+
+        return;
+      }
+
       await prefs.setBool('isLoggedIn', true);
       await prefs.setString('loggedInUser', loggedInUser.name);
+
+      // SAVE UNIQUE USER ID
+      await prefs.setInt('loggedInUserId', userId);
 
       if (!mounted) return;
 
@@ -76,18 +98,18 @@ class _LoginscreenState extends State<Loginscreen> {
         isLoading = false;
       });
 
-      // ORIGINAL ERROR POPUP
+      // LOGIN ERROR POPUP
       showDialog(
         context: context,
         builder: (dialogContext) {
           return AlertDialog(
-            title:  Text(
+            title: const Text(
               'Login Failed',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
               ),
             ),
-            content:  Text(
+            content: const Text(
               'Invalid username or password.\nPlease sign up to create an account.',
             ),
             actions: [
@@ -95,15 +117,14 @@ class _LoginscreenState extends State<Loginscreen> {
                 onPressed: () {
                   Navigator.pop(dialogContext);
                 },
-                child:  Text('OK'),
+                child: const Text('OK'),
               ),
-
               ElevatedButton(
                 onPressed: () {
                   Navigator.pop(dialogContext);
                   Movepage.goToSignup(context);
                 },
-                child:  Text('Sign Up'),
+                child: const Text('Sign Up'),
               ),
             ],
           );
@@ -122,7 +143,7 @@ class _LoginscreenState extends State<Loginscreen> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title:  Text(
+          title: const Text(
             'Reset Password',
             textAlign: TextAlign.center,
           ),
@@ -133,7 +154,7 @@ class _LoginscreenState extends State<Loginscreen> {
               children: [
                 TextFormField(
                   controller: resetUsernameController,
-                  decoration:  InputDecoration(
+                  decoration: const InputDecoration(
                     labelText: 'Username',
                     prefixIcon: Icon(Icons.person),
                   ),
@@ -145,7 +166,7 @@ class _LoginscreenState extends State<Loginscreen> {
                   },
                 ),
 
-                 SizedBox(height: 15),
+                const SizedBox(height: 15),
 
                 TextFormField(
                   controller: newPasswordController,
@@ -153,7 +174,7 @@ class _LoginscreenState extends State<Loginscreen> {
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     labelText: 'New Password',
-                    prefixIcon:  Icon(Icons.lock),
+                    prefixIcon: const Icon(Icons.lock),
                     suffixIcon: IconButton(
                       icon: Icon(
                         isNewPasswordVisible
@@ -181,7 +202,7 @@ class _LoginscreenState extends State<Loginscreen> {
                   },
                 ),
 
-                 SizedBox(height: 15),
+                const SizedBox(height: 15),
 
                 TextFormField(
                   controller: confirmPasswordController,
@@ -189,7 +210,7 @@ class _LoginscreenState extends State<Loginscreen> {
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     labelText: 'Confirm Password',
-                    prefixIcon:  Icon(Icons.lock_outline),
+                    prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
                       icon: Icon(
                         isConfirmPasswordVisible
@@ -222,9 +243,9 @@ class _LoginscreenState extends State<Loginscreen> {
           actions: [
             TextButton(
               onPressed: () {
-                Navigator.pop(dialogContext);
+                Navigator.pop(context);
               },
-              child:  Text('Cancel'),
+              child: const Text('Cancel'),
             ),
 
             ElevatedButton(
@@ -250,7 +271,7 @@ class _LoginscreenState extends State<Loginscreen> {
 
                 if (existingUser == null) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                     SnackBar(
+                    const SnackBar(
                       content: Text('Username not found'),
                       backgroundColor: Colors.red,
                     ),
@@ -277,19 +298,17 @@ class _LoginscreenState extends State<Loginscreen> {
 
                 if (!mounted) return;
 
-                
-                Navigator.pop(context); 
+                Navigator.pop(context);
 
                 ScaffoldMessenger.of(context).showSnackBar(
-                   SnackBar(
+                  const SnackBar(
                     content: Text(
                       'Password changed successfully',
                     ),
-               
                   ),
                 );
               },
-              child:  Text('Save'),
+              child: const Text('Save'),
             ),
           ],
         );
@@ -319,21 +338,21 @@ class _LoginscreenState extends State<Loginscreen> {
         ),
         child: SafeArea(
           child: SingleChildScrollView(
-            padding:  EdgeInsets.all(25),
+            padding: const EdgeInsets.all(25),
             child: Form(
               key: _formkey,
               child: Column(
                 children: [
-                   SizedBox(height: 45),
+                  const SizedBox(height: 45),
 
                   Image.asset(
                     'assets/images/giftbox.png',
                     height: 130,
                   ),
 
-                   SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
-                   Text(
+                  const Text(
                     'Welcome Back!',
                     style: TextStyle(
                       fontSize: 28,
@@ -342,9 +361,9 @@ class _LoginscreenState extends State<Loginscreen> {
                     ),
                   ),
 
-                   SizedBox(height: 8),
+                  const SizedBox(height: 8),
 
-                   Text(
+                  const Text(
                     'Login to your Gift List Account',
                     style: TextStyle(
                       fontSize: 15,
@@ -352,13 +371,13 @@ class _LoginscreenState extends State<Loginscreen> {
                     ),
                   ),
 
-                   SizedBox(height: 45),
+                  const SizedBox(height: 45),
 
                   TextFormField(
                     controller: usernameController,
                     decoration: InputDecoration(
                       hintText: 'Username',
-                      prefixIcon:  Icon(Icons.person),
+                      prefixIcon: const Icon(Icons.person),
                       filled: true,
                       fillColor: Colors.white,
                       border: OutlineInputBorder(
@@ -374,7 +393,7 @@ class _LoginscreenState extends State<Loginscreen> {
                     },
                   ),
 
-                   SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
                   TextFormField(
                     controller: passwordController,
@@ -382,7 +401,7 @@ class _LoginscreenState extends State<Loginscreen> {
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
                       hintText: 'Password',
-                      prefixIcon:  Icon(Icons.lock),
+                      prefixIcon: const Icon(Icons.lock),
                       suffixIcon: IconButton(
                         icon: Icon(
                           isPasswordVisible
@@ -411,13 +430,13 @@ class _LoginscreenState extends State<Loginscreen> {
                     },
                   ),
 
-                   SizedBox(height: 10),
+                  const SizedBox(height: 10),
 
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
                       onPressed: forgetPassword,
-                      child:  Text(
+                      child: const Text(
                         'Forgot Password?',
                         style: TextStyle(
                           color: Colors.blue,
@@ -427,7 +446,7 @@ class _LoginscreenState extends State<Loginscreen> {
                     ),
                   ),
 
-                   SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
                   SizedBox(
                     width: double.infinity,
@@ -442,8 +461,8 @@ class _LoginscreenState extends State<Loginscreen> {
                         ),
                       ),
                       child: isLoading
-                          ?  CircularProgressIndicator()
-                          :  Text(
+                          ? const CircularProgressIndicator()
+                          : const Text(
                               'LOGIN',
                               style: TextStyle(
                                 fontSize: 17,
@@ -453,12 +472,12 @@ class _LoginscreenState extends State<Loginscreen> {
                     ),
                   ),
 
-                   SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                       Text(
+                      const Text(
                         "Don't have an account? ",
                         style: TextStyle(
                           color: Colors.black,
@@ -468,7 +487,7 @@ class _LoginscreenState extends State<Loginscreen> {
                         onPressed: () {
                           Movepage.goToSignup(context);
                         },
-                        child:  Text(
+                        child: const Text(
                           'Sign Up',
                           style: TextStyle(
                             color: MainColour.purple,
