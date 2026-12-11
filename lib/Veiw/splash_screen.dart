@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/navigations/move_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:gift_list_app/Controller/gift_controller.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:gift_list_app/Model/user_model.dart';
 
 class Splashscreen extends StatefulWidget {
   const Splashscreen({super.key});
@@ -27,12 +30,46 @@ class _SplashscreenState extends State<Splashscreen> {
     final prefs = await SharedPreferences.getInstance();
 
     final isLoggedIn = prefs.getBool('isLoggedIn') ?? false;
+    final userId = prefs.getInt('loggedInUserId');
 
     if (!mounted) return;
 
-    if (isLoggedIn) {
-      Movepage.goToHomenav(context);
+    if (isLoggedIn && userId != null) {
+
+      // CHECK WHETHER USER EXISTS
+      final userBox = Hive.box<UserModel>('userBox');
+
+      final currentUser = userBox.get(userId);
+
+      if (currentUser != null) {
+
+        // LOAD GIFTS OF LOGGED-IN USER
+        GiftController.loadUserGifts(userId);
+
+        // NAVIGATE TO HOME
+        Movepage.goToHomenav(context);
+
+      } else {
+
+        // INVALID USER SESSION
+        await prefs.setBool('isLoggedIn', false);
+        await prefs.remove('loggedInUser');
+        await prefs.remove('loggedInUserId');
+
+        if (!mounted) return;
+
+        Movepage.goToLogin(context);
+      }
+
     } else {
+
+      // NO VALID LOGIN SESSION
+      await prefs.setBool('isLoggedIn', false);
+      await prefs.remove('loggedInUser');
+      await prefs.remove('loggedInUserId');
+
+      if (!mounted) return;
+
       Movepage.goToLogin(context);
     }
   }
