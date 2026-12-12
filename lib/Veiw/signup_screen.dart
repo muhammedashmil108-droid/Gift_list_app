@@ -14,11 +14,9 @@ class Signupscreen extends StatefulWidget {
 }
 
 class _SignupscreenState extends State<Signupscreen> {
-
   bool isPasswordVisible = false;
   bool isConfirmPasswordVisible = false;
 
-  // Loading variable
   bool isLoading = false;
 
   final _formKey = GlobalKey<FormState>();
@@ -27,6 +25,10 @@ class _SignupscreenState extends State<Signupscreen> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
+
+  // PASSWORD REGEX
+  final String passwordPattern =
+      r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$';
 
   @override
   void dispose() {
@@ -38,9 +40,8 @@ class _SignupscreenState extends State<Signupscreen> {
     super.dispose();
   }
 
-  //signup function
+  // SIGNUP FUNCTION
   Future<void> signup() async {
-
     if (!_formKey.currentState!.validate()) {
       return;
     }
@@ -50,50 +51,36 @@ class _SignupscreenState extends State<Signupscreen> {
     });
 
     try {
-
-      //get entered email
       final email = emailController.text.trim().toLowerCase();
 
-      // CHECK WHETHER EMAIL ALREADY EXISTS
       final existingUser = UserService.isEmailExists(email);
 
       if (existingUser) {
-
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text("Email already registered"),
             backgroundColor: Colors.red,
           ),
         );
-
       } else {
-
-        // create  user model
         final newUser = UserModel(
           name: usernameController.text.trim(),
           email: email,
           password: passwordController.text,
         );
 
-        // save user in hive
-        // GET UNIQUE USER ID
         final userId = await UserService.addUser(newUser);
 
-        // save login status in shared preferences
         final prefs = await SharedPreferences.getInstance();
 
         await prefs.setBool('isLoggedIn', true);
         await prefs.setString('loggedInUser', newUser.name);
-
-        // save unique user id
         await prefs.setInt('loggedInUserId', userId);
 
-        // LOAD GIFTS OF THE NEW USER
         GiftController.loadUserGifts(userId);
 
         if (!mounted) return;
 
-        // SUCCESS MESSAGE
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text("Account created successfully!"),
@@ -101,12 +88,9 @@ class _SignupscreenState extends State<Signupscreen> {
           ),
         );
 
-        // NAVIGATE TO HOME
         Movepage.goToHomenav(context);
       }
-
     } catch (e) {
-
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -115,9 +99,7 @@ class _SignupscreenState extends State<Signupscreen> {
           backgroundColor: Colors.red,
         ),
       );
-
     } finally {
-
       if (mounted) {
         setState(() {
           isLoading = false;
@@ -135,18 +117,15 @@ class _SignupscreenState extends State<Signupscreen> {
         decoration: BoxDecoration(
           gradient: AppColour.backgroundGradient,
         ),
-
         child: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
               padding: EdgeInsets.all(15),
-
               child: Form(
                 key: _formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
                     // BACK BUTTON
                     IconButton(
                       onPressed: () {
@@ -271,6 +250,7 @@ class _SignupscreenState extends State<Signupscreen> {
                     TextFormField(
                       controller: passwordController,
                       obscureText: !isPasswordVisible,
+                      keyboardType: TextInputType.visiblePassword,
                       decoration: InputDecoration(
                         hintText: "Enter your password",
                         prefixIcon: Icon(Icons.lock_outline),
@@ -293,9 +273,9 @@ class _SignupscreenState extends State<Signupscreen> {
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return "Please enter your password";
-                        } else if (!RegExp(r'^[0-9]{4}$')
+                        } else if (!RegExp(passwordPattern)
                             .hasMatch(value)) {
-                          return "Password must contain exactly 4 digits";
+                          return "Password must contain 8 characters, uppercase, lowercase, number and special character";
                         }
 
                         return null;
@@ -318,6 +298,7 @@ class _SignupscreenState extends State<Signupscreen> {
                     TextFormField(
                       controller: confirmPasswordController,
                       obscureText: !isConfirmPasswordVisible,
+                      keyboardType: TextInputType.visiblePassword,
                       decoration: InputDecoration(
                         hintText: "Confirm your password",
                         prefixIcon: Icon(Icons.lock_outline),
@@ -341,6 +322,9 @@ class _SignupscreenState extends State<Signupscreen> {
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return "Please confirm your password";
+                        } else if (!RegExp(passwordPattern)
+                            .hasMatch(value)) {
+                          return "Enter a valid password";
                         } else if (value != passwordController.text) {
                           return "Password does not match";
                         }
@@ -357,7 +341,6 @@ class _SignupscreenState extends State<Signupscreen> {
                       height: 45,
                       child: ElevatedButton(
                         onPressed: isLoading ? null : signup,
-
                         style: ElevatedButton.styleFrom(
                           backgroundColor: MainColour.purple,
                           foregroundColor: Colors.white,
@@ -391,7 +374,6 @@ class _SignupscreenState extends State<Signupscreen> {
                     Center(
                       child: Column(
                         children: [
-
                           Text(
                             "Already have an account?",
                             style: TextStyle(
