@@ -23,13 +23,16 @@ class _LoginscreenState extends State<Loginscreen> {
   final newPasswordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
 
-  // Separate controller for forgot password
   final resetUsernameController = TextEditingController();
 
   bool isPasswordVisible = false;
   bool isNewPasswordVisible = false;
   bool isConfirmPasswordVisible = false;
   bool isLoading = false;
+
+  // PASSWORD REGEX
+  final String passwordPattern =
+      r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$';
 
   // LOGIN FUNCTION
   Future<void> login() async {
@@ -57,7 +60,6 @@ class _LoginscreenState extends State<Loginscreen> {
     }
 
     if (loggedInUser != null) {
-      // SAVE LOGIN STATUS
       final prefs = await SharedPreferences.getInstance();
 
       final userId = loggedInUser.key;
@@ -81,11 +83,8 @@ class _LoginscreenState extends State<Loginscreen> {
 
       await prefs.setBool('isLoggedIn', true);
       await prefs.setString('loggedInUser', loggedInUser.name);
-
-      // SAVE UNIQUE USER ID
       await prefs.setInt('loggedInUserId', userId);
 
-      // LOAD GIFTS OF THE LOGGED-IN USER
       GiftController.loadUserGifts(userId);
 
       if (!mounted) return;
@@ -102,7 +101,6 @@ class _LoginscreenState extends State<Loginscreen> {
         isLoading = false;
       });
 
-      // LOGIN ERROR POPUP
       showDialog(
         context: context,
         builder: (dialogContext) {
@@ -172,10 +170,11 @@ class _LoginscreenState extends State<Loginscreen> {
 
                 const SizedBox(height: 15),
 
+                // NEW PASSWORD FIELD
                 TextFormField(
                   controller: newPasswordController,
                   obscureText: !isNewPasswordVisible,
-                  keyboardType: TextInputType.number,
+                  keyboardType: TextInputType.visiblePassword,
                   decoration: InputDecoration(
                     labelText: 'New Password',
                     prefixIcon: const Icon(Icons.lock),
@@ -194,12 +193,12 @@ class _LoginscreenState extends State<Loginscreen> {
                     ),
                   ),
                   validator: (value) {
-                    if (value == null || value.length != 4) {
-                      return 'Password must contain 4 digits';
+                    if (value == null || value.isEmpty) {
+                      return 'Enter new password';
                     }
 
-                    if (!RegExp(r'^[0-9]{4}$').hasMatch(value)) {
-                      return 'Enter only 4 digits';
+                    if (!RegExp(passwordPattern).hasMatch(value)) {
+                      return 'Password must contain 8 characters, uppercase, lowercase, number and special character';
                     }
 
                     return null;
@@ -208,10 +207,11 @@ class _LoginscreenState extends State<Loginscreen> {
 
                 const SizedBox(height: 15),
 
+                // CONFIRM PASSWORD FIELD
                 TextFormField(
                   controller: confirmPasswordController,
                   obscureText: !isConfirmPasswordVisible,
-                  keyboardType: TextInputType.number,
+                  keyboardType: TextInputType.visiblePassword,
                   decoration: InputDecoration(
                     labelText: 'Confirm Password',
                     prefixIcon: const Icon(Icons.lock_outline),
@@ -232,6 +232,10 @@ class _LoginscreenState extends State<Loginscreen> {
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Confirm your password';
+                    }
+
+                    if (!RegExp(passwordPattern).hasMatch(value)) {
+                      return 'Enter a valid password';
                     }
 
                     if (value != newPasswordController.text) {
@@ -399,10 +403,11 @@ class _LoginscreenState extends State<Loginscreen> {
 
                   const SizedBox(height: 20),
 
+                  // LOGIN PASSWORD FIELD
                   TextFormField(
                     controller: passwordController,
                     obscureText: !isPasswordVisible,
-                    keyboardType: TextInputType.number,
+                    keyboardType: TextInputType.visiblePassword,
                     decoration: InputDecoration(
                       hintText: 'Password',
                       prefixIcon: const Icon(Icons.lock),
