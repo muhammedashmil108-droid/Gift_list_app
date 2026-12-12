@@ -4,9 +4,10 @@ import 'package:gift_list_app/navigations/move_page.dart';
 import 'package:gift_list_app/Model/user_model.dart';
 import 'package:gift_list_app/Service/user_servive.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:gift_list_app/Controller/gift_controller.dart';
 
 class Signupscreen extends StatefulWidget {
-   const Signupscreen({super.key});
+  const Signupscreen({super.key});
 
   @override
   State<Signupscreen> createState() => _SignupscreenState();
@@ -37,7 +38,7 @@ class _SignupscreenState extends State<Signupscreen> {
     super.dispose();
   }
 
-  // SIGNUP FUNCTION
+  //signup function
   Future<void> signup() async {
 
     if (!_formKey.currentState!.validate()) {
@@ -50,16 +51,16 @@ class _SignupscreenState extends State<Signupscreen> {
 
     try {
 
-      // Get entered email
+      //get entered email
       final email = emailController.text.trim().toLowerCase();
 
-      // Check whether email already exists
+      // CHECK WHETHER EMAIL ALREADY EXISTS
       final existingUser = UserService.isEmailExists(email);
 
       if (existingUser) {
 
         ScaffoldMessenger.of(context).showSnackBar(
-           SnackBar(
+          SnackBar(
             content: Text("Email already registered"),
             backgroundColor: Colors.red,
           ),
@@ -67,33 +68,40 @@ class _SignupscreenState extends State<Signupscreen> {
 
       } else {
 
-        // Create UserModel object
+        // create  user model
         final newUser = UserModel(
           name: usernameController.text.trim(),
           email: email,
           password: passwordController.text,
         );
 
-        // Save user details using Hive
-        await UserService.addUser(newUser);
+        // save user in hive
+        // GET UNIQUE USER ID
+        final userId = await UserService.addUser(newUser);
 
-        // SAVE LOGIN STATUS USING SHAREDPREFERENCES
+        // save login status in shared preferences
         final prefs = await SharedPreferences.getInstance();
 
         await prefs.setBool('isLoggedIn', true);
         await prefs.setString('loggedInUser', newUser.name);
 
+        // save unique user id
+        await prefs.setInt('loggedInUserId', userId);
+
+        // LOAD GIFTS OF THE NEW USER
+        GiftController.loadUserGifts(userId);
+
         if (!mounted) return;
 
-        // Success message
+        // SUCCESS MESSAGE
         ScaffoldMessenger.of(context).showSnackBar(
-           SnackBar(
+          SnackBar(
             content: Text("Account created successfully!"),
             backgroundColor: Colors.green,
           ),
         );
 
-        // Navigate to Home
+        // NAVIGATE TO HOME
         Movepage.goToHomenav(context);
       }
 
@@ -131,7 +139,7 @@ class _SignupscreenState extends State<Signupscreen> {
         child: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
-              padding:  EdgeInsets.all(15),
+              padding: EdgeInsets.all(15),
 
               child: Form(
                 key: _formKey,
@@ -139,12 +147,12 @@ class _SignupscreenState extends State<Signupscreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
 
-                    // Back Button
+                    // BACK BUTTON
                     IconButton(
                       onPressed: () {
                         Movepage.goToLoginpageback(context);
                       },
-                      icon:  Icon(
+                      icon: Icon(
                         Icons.arrow_back,
                         size: 28,
                         color: Colors.black,
@@ -153,10 +161,10 @@ class _SignupscreenState extends State<Signupscreen> {
                       alignment: Alignment.centerLeft,
                     ),
 
-                     SizedBox(height: 15),
+                    SizedBox(height: 15),
 
-                    // Heading
-                     Text(
+                    // HEADING
+                    Text(
                       "Create Account",
                       style: TextStyle(
                         fontSize: 25,
@@ -165,10 +173,10 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                     SizedBox(height: 10),
+                    SizedBox(height: 10),
 
-                    // Subtitle
-                     Text(
+                    // SUBTITLE
+                    Text(
                       "Join Gift List App to manage gift ideas",
                       style: TextStyle(
                         fontSize: 15,
@@ -177,10 +185,10 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                     SizedBox(height: 50),
+                    SizedBox(height: 50),
 
-                    // Username
-                     Text(
+                    // USERNAME
+                    Text(
                       "Username*",
                       style: TextStyle(
                         fontSize: 15,
@@ -188,13 +196,13 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                     SizedBox(height: 6),
+                    SizedBox(height: 6),
 
                     TextFormField(
                       controller: usernameController,
                       decoration: InputDecoration(
                         hintText: "Enter your username",
-                        prefixIcon:  Icon(Icons.person_2_outlined),
+                        prefixIcon: Icon(Icons.person_2_outlined),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -211,10 +219,10 @@ class _SignupscreenState extends State<Signupscreen> {
                       },
                     ),
 
-                     SizedBox(height: 12),
+                    SizedBox(height: 12),
 
-                    // Email
-                     Text(
+                    // EMAIL
+                    Text(
                       "Email address*",
                       style: TextStyle(
                         fontSize: 15,
@@ -222,14 +230,14 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                     SizedBox(height: 6),
+                    SizedBox(height: 6),
 
                     TextFormField(
                       controller: emailController,
                       keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
                         hintText: "Enter your email",
-                        prefixIcon:  Icon(Icons.email_outlined),
+                        prefixIcon: Icon(Icons.email_outlined),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -247,10 +255,10 @@ class _SignupscreenState extends State<Signupscreen> {
                       },
                     ),
 
-                     SizedBox(height: 12),
+                    SizedBox(height: 12),
 
-                    // Password
-                     Text(
+                    // PASSWORD
+                    Text(
                       "Password*",
                       style: TextStyle(
                         fontSize: 15,
@@ -258,14 +266,14 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                     SizedBox(height: 6),
+                    SizedBox(height: 6),
 
                     TextFormField(
                       controller: passwordController,
                       obscureText: !isPasswordVisible,
                       decoration: InputDecoration(
                         hintText: "Enter your password",
-                        prefixIcon:  Icon(Icons.lock_outline),
+                        prefixIcon: Icon(Icons.lock_outline),
                         suffixIcon: IconButton(
                           icon: Icon(
                             isPasswordVisible
@@ -294,10 +302,10 @@ class _SignupscreenState extends State<Signupscreen> {
                       },
                     ),
 
-                     SizedBox(height: 12),
+                    SizedBox(height: 12),
 
-                    // Confirm Password
-                     Text(
+                    // CONFIRM PASSWORD
+                    Text(
                       "Confirm Password*",
                       style: TextStyle(
                         fontSize: 15,
@@ -305,14 +313,14 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                     SizedBox(height: 6),
+                    SizedBox(height: 6),
 
                     TextFormField(
                       controller: confirmPasswordController,
                       obscureText: !isConfirmPasswordVisible,
                       decoration: InputDecoration(
                         hintText: "Confirm your password",
-                        prefixIcon:  Icon(Icons.lock_outline),
+                        prefixIcon: Icon(Icons.lock_outline),
                         suffixIcon: IconButton(
                           icon: Icon(
                             isConfirmPasswordVisible
@@ -341,9 +349,9 @@ class _SignupscreenState extends State<Signupscreen> {
                       },
                     ),
 
-                     SizedBox(height: 45),
+                    SizedBox(height: 45),
 
-                    // Register Account Button
+                    // REGISTER ACCOUNT BUTTON
                     SizedBox(
                       width: double.infinity,
                       height: 45,
@@ -358,9 +366,9 @@ class _SignupscreenState extends State<Signupscreen> {
                           ),
                         ),
 
-                        // Loading Indicator
+                        // LOADING INDICATOR
                         child: isLoading
-                            ?  SizedBox(
+                            ? SizedBox(
                                 height: 22,
                                 width: 22,
                                 child: CircularProgressIndicator(
@@ -368,7 +376,7 @@ class _SignupscreenState extends State<Signupscreen> {
                                   strokeWidth: 2,
                                 ),
                               )
-                            :  Text(
+                            : Text(
                                 "Register Account",
                                 style: TextStyle(
                                   fontSize: 16,
@@ -377,14 +385,14 @@ class _SignupscreenState extends State<Signupscreen> {
                       ),
                     ),
 
-                     SizedBox(height: 20),
+                    SizedBox(height: 20),
 
-                    // Already have an account
+                    // ALREADY HAVE AN ACCOUNT
                     Center(
                       child: Column(
                         children: [
 
-                           Text(
+                          Text(
                             "Already have an account?",
                             style: TextStyle(
                               fontSize: 12,
@@ -393,7 +401,7 @@ class _SignupscreenState extends State<Signupscreen> {
                             ),
                           ),
 
-                           SizedBox(height: 1),
+                          SizedBox(height: 1),
 
                           TextButton(
                             onPressed: () {
