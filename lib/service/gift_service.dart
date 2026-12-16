@@ -8,7 +8,7 @@ class GiftService {
 
 //add by cheching the validation
 Future<int> addGift(GiftModel gift, int userId)async{
-if(gift.userId ! =userId){
+if(gift.userId != userId){
 throw Exception('Invalid user Id');
  }
  return await giftBox.add(gift);

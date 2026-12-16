@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/Model/gift_model.dart';
-import 'package:gift_list_app/Controller/gift_controller.dart';
+import 'package:gift_list_app/Service/gift_service.dart';
 import 'package:gift_list_app/Service/notification_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Addscreen extends StatefulWidget {
   final GiftModel? gift;
@@ -19,6 +20,10 @@ class Addscreen extends StatefulWidget {
 }
 
 class _AddscreenState extends State<Addscreen> {
+
+  // Gift Service
+  final GiftService _giftService = GiftService();
+
   String? selectedStatus;
   String? selectedImageBase64;
 
@@ -174,124 +179,166 @@ class _AddscreenState extends State<Addscreen> {
     );
   }
 
-  // Save or Update Gift
-  Future<void> saveGift() async {
-    if (giftNameController.text.trim().isEmpty ||
-        personNameController.text.trim().isEmpty ||
-        priceController.text.trim().isEmpty ||
-        selectedStatus == null) {
+
+// Save or Update Gift
+Future<void> saveGift() async {
+
+  // 1. CHECK REQUIRED FIELDS
+  if (giftNameController.text.trim().isEmpty ||
+      personNameController.text.trim().isEmpty ||
+      priceController.text.trim().isEmpty ||
+      selectedStatus == null) {
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("Please fill all required fields"),
+      ),
+    );
+
+    return;
+  }
+
+  try {
+
+    // 2. GET CURRENT LOGGED-IN USER ID
+    final prefs = await SharedPreferences.getInstance();
+
+    final userId = prefs.getInt('loggedInUserId');
+
+    if (userId == null) {
+
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text("Please fill all required fields"),
+          content: Text("Please login again"),
+          backgroundColor: Colors.red,
         ),
       );
+
       return;
     }
 
-    try {
-      // GET CURRENT LOGGED-IN USER ID
-      final userId = GiftController.currentUserId;
+    // 3. CHECK GIFT OWNER WHEN EDITING
+    if (widget.gift != null &&
+        widget.gift!.userId != userId) {
 
-      if (userId == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Please login again"),
-            backgroundColor: Colors.red,
-          ),
-        );
-        return;
-      }
+      throw Exception('You cannot edit another user gift');
+    }
 
-      // CREATE UPDATED GIFT
-      final updatedGift = GiftModel(
-        image: selectedImageBase64 != null
-            ? 'base64:$selectedImageBase64'
-            : widget.gift?.image ?? '',
-        name: giftNameController.text.trim(),
-        person: personNameController.text.trim(),
-        price: '₹${priceController.text.trim()}',
-        status: selectedStatus!,
-        giftDate: selectedDate,
-        reminderTime:
-            selectedTime?.format(context) ?? existingReminderTime,
-        description: descriptionController.text.trim(),
+    // 4. CREATE UPDATED GIFT
+    final updatedGift = GiftModel(
+      image: selectedImageBase64 != null
+          ? 'base64:$selectedImageBase64'
+          : widget.gift?.image ?? '',
 
-        // SAVE USER ID
-        userId: widget.gift?.userId ?? userId,
-      );
+      name: giftNameController.text.trim(),
 
-      int notificationId;
+      person: personNameController.text.trim(),
+
+      price: '₹${priceController.text.trim()}',
+
+      status: selectedStatus!,
+
+      giftDate: selectedDate,
+
+      reminderTime:
+          selectedTime?.format(context) ?? existingReminderTime,
+
+      description: descriptionController.text.trim(),
+
+      userId: userId,
+    );
+
+    int notificationId;
+
+    // 5. ADD NEW GIFT OR UPDATE EXISTING GIFT
+    if (widget.gift == null) {
 
       // ADD NEW GIFT
-      if (widget.gift == null) {
-        notificationId = await GiftController.addGift(updatedGift);
-      } else {
-        // CHECK GIFT OWNER
-        if (widget.gift!.userId != userId) {
-          throw Exception('You cannot edit another user gift');
-        }
-
-        // GET EXISTING NOTIFICATION ID
-        notificationId =
-            GiftController.getNotificationId(widget.gift!) ?? -1;
-
-        await GiftController.updateGift(
-          widget.gift!,
-          updatedGift,
-        );
-      }
-
-      // CANCEL PREVIOUS NOTIFICATION WHEN EDITING
-      if (widget.gift != null && notificationId != -1) {
-        await NotificationService.cancelNotification(
-          notificationId,
-        );
-      }
-
-      // GET SCHEDULED DATE AND TIME
-      final scheduledDateTime = getScheduledDateTime();
-
-      // SCHEDULE NOTIFICATION
-      if (scheduledDateTime != null &&
-          scheduledDateTime.isAfter(DateTime.now())) {
-        try {
-          await NotificationService.requestExactAlarmPermission();
-
-          await NotificationService.scheduleNotification(
-            id: notificationId,
-            title: 'Gift Reminder',
-            body: 'Reminder for ${updatedGift.name}',
-            scheduledDate: scheduledDateTime,
-          );
-        } catch (e) {
-          debugPrint('Notification scheduling failed: $e');
-        }
-      }
-
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            widget.gift == null
-                ? "Gift added successfully!"
-                : "Gift updated successfully!",
-          ),
-        ),
+      notificationId = await _giftService.addGift(
+        updatedGift,
+        userId,
       );
 
-      // RETURN UPDATED GIFT TO DETAILS SCREEN
-      Navigator.pop(context, updatedGift);
-    } catch (e) {
-      if (!mounted) return;
+    } else {
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("Unable to save gift: $e"),
-        ),
+      // GET EXISTING GIFT KEY
+      notificationId =
+          await _giftService.getGiftKey(widget.gift!) ?? -1;
+
+      if (notificationId == -1) {
+        throw Exception('Gift not found');
+      }
+
+      // UPDATE EXISTING GIFT
+      await _giftService.updateGift(
+        widget.gift!,
+        updatedGift,
+        userId,
       );
     }
+
+    // 6. CANCEL OLD NOTIFICATION WHEN EDITING
+    if (widget.gift != null) {
+
+      await NotificationService.cancelNotification(
+        notificationId,
+      );
+    }
+
+    // 7. GET SCHEDULED DATE AND TIME
+    final scheduledDateTime = getScheduledDateTime();
+
+    // 8. SCHEDULE NEW NOTIFICATION
+    if (scheduledDateTime != null &&
+        scheduledDateTime.isAfter(DateTime.now())) {
+
+      try {
+
+        await NotificationService.requestExactAlarmPermission();
+
+        await NotificationService.scheduleNotification(
+          id: notificationId,
+          title: 'Gift Reminder',
+          body: 'Reminder for ${updatedGift.name}',
+          scheduledDate: scheduledDateTime,
+        );
+
+      } catch (e) {
+
+        debugPrint('Notification scheduling failed: $e');
+      }
+    }
+
+    if (!mounted) return;
+
+    // 9. SHOW SUCCESS MESSAGE
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          widget.gift == null
+              ? "Gift added successfully!"
+              : "Gift updated successfully!",
+        ),
+      ),
+    );
+
+    // 10. RETURN TO PREVIOUS SCREEN
+    Navigator.pop(context, updatedGift);
+
+  } catch (e) {
+
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text("Unable to save gift: $e"),
+      ),
+    );
   }
+}
+
 
   @override
   void dispose() {
@@ -405,6 +452,7 @@ class _AddscreenState extends State<Addscreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+
                 // Add Image
                 Center(
                   child: InkWell(

@@ -5,7 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:gift_list_app/Model/user_model.dart';
 import 'package:gift_list_app/Model/gift_model.dart';
-import 'package:gift_list_app/Controller/gift_controller.dart';
 
 class Profilescreen extends StatefulWidget {
   const Profilescreen({super.key});
@@ -63,9 +62,8 @@ class _ProfilescreenState extends State<Profilescreen> {
     await prefs.remove('loggedInUser');
     await prefs.remove('loggedInUserId');
 
-    // CLEAR ONLY IN-MEMORY USER GIFTS
-    // Hive saved gifts will NOT be deleted.
-    GiftController.clearUserGifts();
+    // No need to clear gifts from memory.
+    // Hive saved gifts will remain safe.
 
     if (!mounted) return;
 

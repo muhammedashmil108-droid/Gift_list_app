@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/navigations/move_page.dart';
 import 'package:gift_list_app/Model/user_model.dart';
-import 'package:gift_list_app/Controller/gift_controller.dart';
+
 
 class Loginscreen extends StatefulWidget {
   const Loginscreen({super.key});
@@ -85,7 +85,7 @@ class _LoginscreenState extends State<Loginscreen> {
       await prefs.setString('loggedInUser', loggedInUser.name);
       await prefs.setInt('loggedInUserId', userId);
 
-      GiftController.loadUserGifts(userId);
+
 
       if (!mounted) return;
 

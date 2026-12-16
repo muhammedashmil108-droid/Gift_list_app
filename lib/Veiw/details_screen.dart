@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/Model/gift_model.dart';
-import 'package:gift_list_app/Controller/gift_controller.dart';
+import 'package:gift_list_app/Service/gift_service.dart';
+import 'package:gift_list_app/Service/notification_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:gift_list_app/Veiw/add_screen.dart';
 
 class Giftdetailsscreen extends StatefulWidget {
@@ -20,9 +22,9 @@ class Giftdetailsscreen extends StatefulWidget {
 
 class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
 
-  // Store Current Gift Details
+final GiftService _giftService = GiftService();
   late GiftModel? currentGift;
-
+  
   @override
   void initState() {
     super.initState();
@@ -51,24 +53,50 @@ class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
     }
   }
 
-  // Delete Gift
-  Future<void> deleteGift() async {
-    if (currentGift == null) return;
+//  delect
+Future<void> deleteGift()async{
+if(currentGift == null) return;
 
-    final messenger = ScaffoldMessenger.of(context);
+final messenger = ScaffoldMessenger.of(context);
+try{
 
-    await GiftController.deleteGift(currentGift!);
+  // current logined user id
+  final prefs = await SharedPreferences.getInstance();
+  final UserId = prefs.getInt('loggedInUserId');
 
-    if (!mounted) return;
-
-    Navigator.pop(context);
-
-    messenger.showSnackBar(
-       SnackBar(
-        content: Text('Gift deleted successfully!'),
-      ),
-    );
+  if(UserId == null){
+    throw Exception('Please login again');
   }
+  // just look the delecting gift is surely his gift
+  if(currentGift!.userId != UserId){
+    throw Exception('You cannot delete another useres gift');
+  }
+  // get hive key before delete
+  final GiftKey = await _giftService.getGiftKey(currentGift!);
+  if(GiftKey == null){
+    throw Exception('Gift not founded');
+  }
+// cencel gift noti..
+await NotificationService.cancelNotification(GiftKey);
+// delete gift using service
+await _giftService.deleteGift(currentGift!, UserId);
+
+if(!mounted) return;
+Navigator.pop(context);
+messenger.showSnackBar(
+  SnackBar(
+    content: Text("Gift deleted successfully"),
+    ),
+);
+} catch (e) {
+  if(!mounted) return;
+  messenger.showSnackBar(
+    SnackBar(
+      content:  Text("Unable to delete gift: $e"),
+      ),
+  );
+}
+}
 
   @override
   Widget build(BuildContext context) {
