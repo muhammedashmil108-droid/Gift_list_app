@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/Gift_card/giftcardmethods.dart';
-import 'package:gift_list_app/Controller/gift_controller.dart';
+
 import 'package:gift_list_app/Model/gift_model.dart';
 import 'package:gift_list_app/Veiw/details_screen.dart';
+
+
+
 
 class Homescreen extends StatefulWidget {
    const Homescreen({super.key});
@@ -109,8 +112,7 @@ class _HomescreenState extends State<Homescreen> {
                 // Gift Cards List
                 Expanded(
                   child: ValueListenableBuilder<List<GiftModel>>(
-                    valueListenable: GiftController.gifts,
-
+                    valueListenable: Hive.box<GiftModel>('giftBox').listenable(),
                     builder: (context, gifts, child) {
 
                       // Filter gifts based on selected category

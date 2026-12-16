@@ -18,7 +18,7 @@ class GiftController {
 
     gifts.value = _giftService.getGiftsByUser(userId);
   }
-
+  
   // ADD GIFT
   static Future<int> addGift(GiftModel gift) async {
     if (currentUserId == null || gift.userId != currentUserId) {

@@ -174,7 +174,6 @@ class _SignupscreenState extends State<Signupscreen> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-
                     SizedBox(height: 6),
 
                     TextFormField(
