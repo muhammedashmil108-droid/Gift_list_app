@@ -132,7 +132,7 @@ class _SignupscreenState extends State<Signupscreen> {
                       },
                       icon: Icon(
                         Icons.arrow_back,
-                        size: 29,
+                        size: 28,
                         color: Colors.black,
                       ),
                       padding: EdgeInsets.zero,

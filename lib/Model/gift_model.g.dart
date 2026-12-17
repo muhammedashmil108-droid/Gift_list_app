@@ -25,13 +25,14 @@ class GiftModelAdapter extends TypeAdapter<GiftModel> {
       giftDate: fields[5] as DateTime?,
       reminderTime: fields[6] as String?,
       description: fields[7] as String,
+      userId: fields[8] as int?,
     );
   }
 
   @override
   void write(BinaryWriter writer, GiftModel obj) {
     writer
-      ..writeByte(8)
+      ..writeByte(9)
       ..writeByte(0)
       ..write(obj.image)
       ..writeByte(1)
@@ -47,7 +48,9 @@ class GiftModelAdapter extends TypeAdapter<GiftModel> {
       ..writeByte(6)
       ..write(obj.reminderTime)
       ..writeByte(7)
-      ..write(obj.description);
+      ..write(obj.description)
+      ..writeByte(8)
+      ..write(obj.userId);
   }
 
   @override
