@@ -396,7 +396,7 @@ Future<void> saveGift() async {
           Icon(
             Icons.add_photo_alternate,
             color: MainColour.purple,
-            size: 35,
+            size: 34,
           ),
           const SizedBox(height: 5),
           Text(
