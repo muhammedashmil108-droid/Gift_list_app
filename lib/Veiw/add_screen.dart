@@ -403,7 +403,7 @@ Future<void> saveGift() async {
             "Add Image",
             style: TextStyle(
               color: MainColour.purple,
-              fontSize: 13,
+              fontSize: 14,
             ),
           ),
         ],
