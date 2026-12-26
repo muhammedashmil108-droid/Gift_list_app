@@ -144,182 +144,188 @@ class _LoginscreenState extends State<Loginscreen> {
     showDialog(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
-          title: const Text(
-            'Reset Password',
-            textAlign: TextAlign.center,
-          ),
-          content: Form(
-            key: _resetFormKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextFormField(
-                  controller: resetUsernameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Username',
-                    prefixIcon: Icon(Icons.person),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Enter username';
-                    }
-                    return null;
-                  },
-                ),
-
-                const SizedBox(height: 15),
-
-                // NEW PASSWORD FIELD
-                TextFormField(
-                  controller: newPasswordController,
-                  obscureText: !isNewPasswordVisible,
-                  keyboardType: TextInputType.visiblePassword,
-                  decoration: InputDecoration(
-                    labelText: 'New Password',
-                    prefixIcon: const Icon(Icons.lock),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        isNewPasswordVisible
-                            ? Icons.visibility
-                            : Icons.visibility_off,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          isNewPasswordVisible =
-                              !isNewPasswordVisible;
-                        });
-                      },
-                    ),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Enter new password';
-                    }
-
-                    if (!RegExp(passwordPattern).hasMatch(value)) {
-                      return 'Password must contain 8 characters, uppercase, lowercase, number and special character';
-                    }
-
-                    return null;
-                  },
-                ),
-
-                const SizedBox(height: 15),
-
-                // CONFIRM PASSWORD FIELD
-                TextFormField(
-                  controller: confirmPasswordController,
-                  obscureText: !isConfirmPasswordVisible,
-                  keyboardType: TextInputType.visiblePassword,
-                  decoration: InputDecoration(
-                    labelText: 'Confirm Password',
-                    prefixIcon: const Icon(Icons.lock_outline),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        isConfirmPasswordVisible
-                            ? Icons.visibility
-                            : Icons.visibility_off,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          isConfirmPasswordVisible =
-                              !isConfirmPasswordVisible;
-                        });
-                      },
-                    ),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Confirm your password';
-                    }
-
-                    if (!RegExp(passwordPattern).hasMatch(value)) {
-                      return 'Enter a valid password';
-                    }
-
-                    if (value != newPasswordController.text) {
-                      return 'Password does not match';
-                    }
-
-                    return null;
-                  },
-                ),
-              ],
+        return StatefulBuilder(builder: (dialogContext, setDialogState) {
+          return AlertDialog(
+            title: const Text(
+              'Reset Password',
+              textAlign: TextAlign.center,
             ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: const Text('Cancel'),
+            content: Form(
+              key: _resetFormKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextFormField(
+                    controller: resetUsernameController,
+                    decoration: const InputDecoration(
+                      labelText: 'Username',
+                      prefixIcon: Icon(Icons.person),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Enter username';
+                      }
+                      return null;
+                    },
+                  ),
+          
+                  const SizedBox(height: 15),
+          
+                  // NEW PASSWORD FIELD
+                  TextFormField(
+                    controller: newPasswordController,
+                    obscureText: !isNewPasswordVisible,
+                    keyboardType: TextInputType.visiblePassword,
+                    decoration: InputDecoration(
+                      labelText: 'New Password',
+                      prefixIcon: const Icon(Icons.lock),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          isNewPasswordVisible
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                        ),
+                        onPressed: () {
+                          setDialogState(() {
+                            isNewPasswordVisible =
+                                !isNewPasswordVisible;
+                          });
+                        },
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Enter new password';
+                      }
+          
+                      if (!RegExp(passwordPattern).hasMatch(value)) {
+                        return 'Password must contain 8 characters, uppercase, lowercase, number and special character';
+                      }
+          
+                      return null;
+                    },
+                  ),
+          
+                  const SizedBox(height: 15),
+          
+                  // CONFIRM PASSWORD FIELD
+                  TextFormField(
+                    controller: confirmPasswordController,
+                    obscureText: !isConfirmPasswordVisible,
+                    keyboardType: TextInputType.visiblePassword,
+                    decoration: InputDecoration(
+                      labelText: 'Confirm Password',
+                      prefixIcon: const Icon(Icons.lock_outline),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          isConfirmPasswordVisible
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                        ),
+                        onPressed: () {
+                          setDialogState(() {
+                            isConfirmPasswordVisible =
+                                !isConfirmPasswordVisible;
+                          });
+                        },
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Confirm your password';
+                      }
+          
+                      if (!RegExp(passwordPattern).hasMatch(value)) {
+                        return 'Enter a valid password';
+                      }
+          
+                      if (value != newPasswordController.text) {
+                        return 'Password does not match';
+                      }
+          
+                      return null;
+                    },
+                  ),
+                ],
+              ),
             ),
-
-            ElevatedButton(
-              onPressed: () async {
-                if (!_resetFormKey.currentState!.validate()) {
-                  return;
-                }
-
-                final username =
-                    resetUsernameController.text.trim();
-
-                final users = UserService.getAllUsers();
-
-                UserModel? existingUser;
-
-                for (var user in users) {
-                  if (user.name.toLowerCase() ==
-                      username.toLowerCase()) {
-                    existingUser = user;
-                    break;
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: const Text('Cancel'),
+              ),
+          
+              ElevatedButton(
+                onPressed: () async {
+                  if (!_resetFormKey.currentState!.validate()) {
+                    return;
                   }
-                }
-
-                if (existingUser == null) {
+          
+                  final username =
+                      resetUsernameController.text.trim();
+          
+                  final users = UserService.getAllUsers();
+          
+                  UserModel? existingUser;
+          
+                  for (var user in users) {
+                    if (user.name.toLowerCase() ==
+                        username.toLowerCase()) {
+                      existingUser = user;
+                      break;
+                    }
+                  }
+          
+                  if (existingUser == null) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Username not found'),
+                        backgroundColor: Colors.red,
+                      ),
+                    );
+                    return;
+                  }
+          
+                  final userKey = existingUser.key;
+          
+                  if (userKey is! int) {
+                    return;
+                  }
+          
+                  final updatedUser = UserModel(
+                    name: existingUser.name,
+                    email: existingUser.email,
+                    password: newPasswordController.text.trim(),
+                  );
+          
+                  await UserService.updateUser(
+                    userKey,
+                    updatedUser,
+                  );
+          
+                  if (!mounted) return;
+          
+                  Navigator.pop(context);
+          
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('Username not found'),
-                      backgroundColor: Colors.red,
+                      content: Text(
+                        'Password changed successfully',
+                      ),
                     ),
                   );
-                  return;
-                }
-
-                final userKey = existingUser.key;
-
-                if (userKey is! int) {
-                  return;
-                }
-
-                final updatedUser = UserModel(
-                  name: existingUser.name,
-                  email: existingUser.email,
-                  password: newPasswordController.text.trim(),
-                );
-
-                await UserService.updateUser(
-                  userKey,
-                  updatedUser,
-                );
-
-                if (!mounted) return;
-
-                Navigator.pop(context);
-
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text(
-                      'Password changed successfully',
-                    ),
-                  ),
-                );
-              },
-              child: const Text('Save'),
-            ),
-          ],
+                },
+                child: const Text('Save'),
+              ),
+            ],
+        
+          );
+        }
+        
         );
+      
       },
     );
   }
