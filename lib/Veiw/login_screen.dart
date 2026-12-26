@@ -137,7 +137,7 @@ class _LoginscreenState extends State<Loginscreen> {
 
   // FORGOT PASSWORD
   void forgetPassword() {
-    resetUsernameController.clear();
+    resetUsernameController.text = usernameController.text.trim();
     newPasswordController.clear();
     confirmPasswordController.clear();
 
