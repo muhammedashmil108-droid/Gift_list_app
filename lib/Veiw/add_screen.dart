@@ -684,7 +684,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   // Gift Date
                   Text(
-                    "Gift Date*",
+                    "Gift Date",
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -741,7 +741,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   // Reminder Time
                   Text(
-                    "Reminder Time*",
+                    "Reminder Time",
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
