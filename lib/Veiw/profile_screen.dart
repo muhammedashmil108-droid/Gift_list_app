@@ -15,6 +15,7 @@ class Profilescreen extends StatefulWidget {
 
 class _ProfilescreenState extends State<Profilescreen> {
 
+  bool isLogoutLoading = false;
   String username = "Loading...";
   String email = "Loading...";
   int? currentUserId;
@@ -56,22 +57,36 @@ class _ProfilescreenState extends State<Profilescreen> {
 
   // LOGOUT FUNCTION
   Future<void> logout() async {
-    final prefs = await SharedPreferences.getInstance();
+    if(isLogoutLoading) return;
+    setState(() {
+      isLogoutLoading = true;
+    });
+ try {
+      final prefs = await SharedPreferences.getInstance();
+await prefs.setBool('isLoggedIn', false);
+await prefs.remove('loggedInUser');
+await prefs.remove('loggedInUserId');
 
-    await prefs.setBool('isLoggedIn', false);
-    await prefs.remove('loggedInUser');
-    await prefs.remove('loggedInUserId');
+if(!mounted) return;
 
-    // No need to clear gifts from memory.
-    // Hive saved gifts will remain safe.
-
-    if (!mounted) return;
-
-    // CLOSE LOGOUT DIALOG
-    Navigator.pop(context);
-
-    // NAVIGATE TO LOGIN SCREEN
-    Movepage.logout(context);
+Navigator.pop(context);
+Movepage.logout(context);
+  
+    }catch (e){
+      if(!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+     SnackBar(content: Text('Logout failed: $e'),
+     backgroundColor: Colors.red,
+     )
+      );
+    }finally {
+      if(mounted){
+        setState(() {
+          isLogoutLoading = false;
+        });
+      }
+    }
+  
   }
 
   @override
@@ -117,7 +132,7 @@ class _ProfilescreenState extends State<Profilescreen> {
 
               SizedBox(height: 10),
 
-              // DYNAMIC USERNAME
+              //  USERNAME
               Text(
                 username,
                 style: TextStyle(
@@ -129,7 +144,7 @@ class _ProfilescreenState extends State<Profilescreen> {
 
               SizedBox(height: 5),
 
-              // DYNAMIC EMAIL
+              // EMAIL
               Text(
                 email,
                 style: TextStyle(
@@ -268,8 +283,17 @@ class _ProfilescreenState extends State<Profilescreen> {
                             ),
 
                             TextButton(
-                              onPressed: logout,
-                              child: Text(
+                              onPressed: isLogoutLoading ? null : logout,
+                              child: isLogoutLoading
+                              ? SizedBox(
+                                height: 20,
+                                width: 20,
+                                child:  CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.red,
+                                ),
+                              )
+                               :Text(
                                 "Logout",
                                 style: TextStyle(
                                   color: Colors.red,
@@ -277,6 +301,7 @@ class _ProfilescreenState extends State<Profilescreen> {
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
+                              
                             ),
 
                           ],

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
@@ -27,6 +28,10 @@ class _AddscreenState extends State<Addscreen> {
 
   String? selectedStatus;
   String? selectedImageBase64;
+
+  // Loading variables
+  bool isPickingImage = false;
+  bool isSaving = false;
 
   final ImagePicker picker = ImagePicker();
 
@@ -60,6 +65,13 @@ class _AddscreenState extends State<Addscreen> {
 
   // Gallery Image Picker
   Future<void> pickImage() async {
+
+    if (isPickingImage || isSaving) return;
+
+    setState(() {
+      isPickingImage = true;
+    });
+
     try {
       final XFile? image = await picker.pickImage(
         source: ImageSource.gallery,
@@ -82,11 +94,20 @@ class _AddscreenState extends State<Addscreen> {
           content: Text('Unable to pick image: $e'),
         ),
       );
+    } finally {
+      if (mounted) {
+        setState(() {
+          isPickingImage = false;
+        });
+      }
     }
   }
 
   // Date Picker
   Future<void> selectGiftDate() async {
+
+    if (isSaving || isPickingImage) return;
+
     DateTime? pickedDate = await showDatePicker(
       context: context,
       initialDate: selectedDate ?? DateTime.now(),
@@ -103,6 +124,9 @@ class _AddscreenState extends State<Addscreen> {
 
   // Time Picker
   Future<void> selectReminderTime() async {
+
+    if (isSaving || isPickingImage) return;
+
     TimeOfDay? pickedTime = await showTimePicker(
       context: context,
       initialTime: selectedTime ?? TimeOfDay.now(),
@@ -118,6 +142,7 @@ class _AddscreenState extends State<Addscreen> {
 
   // Convert Existing Reminder Time into TimeOfDay
   TimeOfDay? getReminderTime() {
+
     if (selectedTime != null) {
       return selectedTime;
     }
@@ -154,6 +179,7 @@ class _AddscreenState extends State<Addscreen> {
         hour: hour,
         minute: minute,
       );
+
     } catch (e) {
       return null;
     }
@@ -161,6 +187,7 @@ class _AddscreenState extends State<Addscreen> {
 
   // Create Scheduled Date and Time
   DateTime? getScheduledDateTime() {
+
     if (selectedDate == null) {
       return null;
     }
@@ -183,10 +210,17 @@ class _AddscreenState extends State<Addscreen> {
   // Save or Update Gift
   Future<void> saveGift() async {
 
+    // Prevent repeated clicks
+    if (isSaving || isPickingImage) return;
+
     // Validate all required fields
     if (!_formKey.currentState!.validate()) {
       return;
     }
+
+    setState(() {
+      isSaving = true;
+    });
 
     try {
 
@@ -198,7 +232,6 @@ class _AddscreenState extends State<Addscreen> {
       if (userId == null) {
 
         if (!mounted) return;
-
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text("Please login again"),
@@ -319,6 +352,14 @@ class _AddscreenState extends State<Addscreen> {
           content: Text("Unable to save gift: $e"),
         ),
       );
+
+    } finally {
+
+      if (mounted) {
+        setState(() {
+          isSaving = false;
+        });
+      }
     }
   }
 
@@ -337,6 +378,7 @@ class _AddscreenState extends State<Addscreen> {
     Widget giftImage;
 
     if (selectedImageBase64 != null) {
+
       giftImage = Image.memory(
         base64Decode(selectedImageBase64!),
         width: 230,
@@ -345,6 +387,7 @@ class _AddscreenState extends State<Addscreen> {
       );
 
     } else if (widget.gift?.image.startsWith('base64:') == true) {
+
       try {
         giftImage = Image.memory(
           base64Decode(widget.gift!.image.substring(7)),
@@ -352,6 +395,7 @@ class _AddscreenState extends State<Addscreen> {
           height: 180,
           fit: BoxFit.contain,
         );
+
       } catch (e) {
         giftImage = Icon(
           Icons.add_photo_alternate,
@@ -362,6 +406,7 @@ class _AddscreenState extends State<Addscreen> {
 
     } else if (widget.gift != null &&
         widget.gift!.image.isNotEmpty) {
+
       giftImage = Image.asset(
         widget.gift!.image,
         width: 230,
@@ -377,15 +422,19 @@ class _AddscreenState extends State<Addscreen> {
       );
 
     } else {
+
       giftImage = Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+
           Icon(
             Icons.add_photo_alternate,
             color: MainColour.purple,
             size: 34,
           ),
+
           SizedBox(height: 5),
+
           Text(
             "Add Image",
             style: TextStyle(
@@ -398,19 +447,25 @@ class _AddscreenState extends State<Addscreen> {
     }
 
     return Scaffold(
+
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: MainColour.purple,
+
         leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
+          onPressed: (isSaving || isPickingImage)
+              ? null
+              : () {
+                  Navigator.pop(context);
+                },
+
           icon: Icon(
             Icons.arrow_back,
             size: 28,
             color: Colors.white,
           ),
         ),
+
         title: Text(
           widget.gift == null ? "ADD GIFT" : "EDIT GIFT",
           style: const TextStyle(
@@ -419,7 +474,9 @@ class _AddscreenState extends State<Addscreen> {
             color: Colors.white,
           ),
         ),
+
         centerTitle: true,
+
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
             bottomLeft: Radius.circular(15),
@@ -432,6 +489,7 @@ class _AddscreenState extends State<Addscreen> {
         child: Container(
           width: double.infinity,
           height: double.infinity,
+
           decoration: BoxDecoration(
             gradient: AppColour.backgroundGradient,
           ),
@@ -449,19 +507,30 @@ class _AddscreenState extends State<Addscreen> {
                   // Add Image
                   Center(
                     child: InkWell(
-                      onTap: pickImage,
+                      onTap: (isPickingImage || isSaving)
+                          ? null
+                          : pickImage,
+
                       borderRadius: BorderRadius.circular(12),
+
                       child: Container(
                         width: 230,
                         height: 180,
+
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(12),
                         ),
+
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(12),
+
                           child: Center(
-                            child: giftImage,
+                            child: isPickingImage
+                                ? CircularProgressIndicator(
+                                    color: MainColour.purple,
+                                  )
+                                : giftImage,
                           ),
                         ),
                       ),
@@ -483,6 +552,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   Row(
                     children: [
+
                       Icon(
                         Icons.card_giftcard,
                         color: MainColour.purple,
@@ -526,9 +596,10 @@ class _AddscreenState extends State<Addscreen> {
                   ),
 
                   SizedBox(height: 4),
-                  
+
                   Row(
                     children: [
+
                       Icon(
                         Icons.person,
                         color: MainColour.purple,
@@ -575,6 +646,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   Row(
                     children: [
+
                       Icon(
                         Icons.currency_rupee,
                         color: MainColour.purple,
@@ -631,6 +703,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   Row(
                     children: [
+
                       Icon(
                         Icons.circle,
                         color: MainColour.purple,
@@ -659,6 +732,7 @@ class _AddscreenState extends State<Addscreen> {
                           ),
 
                           items: [
+
                             DropdownMenuItem(
                               value: "Pending",
                               child: Text("Pending"),
@@ -695,6 +769,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   Row(
                     children: [
+
                       Icon(
                         Icons.calendar_month,
                         color: MainColour.purple,
@@ -705,7 +780,9 @@ class _AddscreenState extends State<Addscreen> {
 
                       Expanded(
                         child: InkWell(
-                          onTap: selectGiftDate,
+                          onTap: (isSaving || isPickingImage)
+                              ? null
+                              : selectGiftDate,
 
                           child: InputDecorator(
                             decoration: InputDecoration(
@@ -752,6 +829,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   Row(
                     children: [
+
                       Icon(
                         Icons.access_time,
                         color: MainColour.purple,
@@ -762,7 +840,9 @@ class _AddscreenState extends State<Addscreen> {
 
                       Expanded(
                         child: InkWell(
-                          onTap: selectReminderTime,
+                          onTap: (isSaving || isPickingImage)
+                              ? null
+                              : selectReminderTime,
 
                           child: InputDecorator(
                             decoration: InputDecoration(
@@ -811,6 +891,7 @@ class _AddscreenState extends State<Addscreen> {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+
                       Icon(
                         Icons.description,
                         color: MainColour.purple,
@@ -851,25 +932,42 @@ class _AddscreenState extends State<Addscreen> {
                     height: 45,
 
                     child: ElevatedButton(
-                      onPressed: saveGift,
+
+                      onPressed: isSaving || isPickingImage
+                          ? null
+                          : saveGift,
 
                       style: ElevatedButton.styleFrom(
                         backgroundColor: MainColour.purple,
                         foregroundColor: Colors.white,
+
+                        disabledBackgroundColor: MainColour.purple,
+                        disabledForegroundColor: Colors.white,
 
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
 
-                      child: Text(
-                        widget.gift == null ? "Save" : "Update",
+                      child: isSaving
+                          ? SizedBox(
+                              height: 22,
+                              width: 22,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.5,
+                                color: Colors.white,
+                              ),
+                            )
+                          : Text(
+                              widget.gift == null
+                                  ? "Save"
+                                  : "Update",
 
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                     ),
                   ),
                 ],
