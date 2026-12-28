@@ -799,7 +799,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   // Description
                   Text(
-                    "Description",
+                    "Description*",
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
