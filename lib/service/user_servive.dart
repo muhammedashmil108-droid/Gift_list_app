@@ -8,19 +8,19 @@ class UserService {
       Hive.box<UserModel>('userBox');
 
 
-  // CREATE - Add User
+  // Add User
   static Future<int> addUser(UserModel user) async {
     return await _userBox.add(user);
   }
 
 
-  // READ - Get All Users
+  // Get All Users
   static List<UserModel> getAllUsers() {
     return _userBox.values.toList();
   }
 
 
-  // READ - Get User By Email
+  //  Get User By Email
   static UserModel? getUserByEmail(String email) {
 
     try {
@@ -33,7 +33,7 @@ class UserService {
   }
 
 
-  // UPDATE - Update User
+  //  Update User
   static Future<void> updateUser(
     int key,
     UserModel updatedUser,
@@ -42,19 +42,19 @@ class UserService {
   }
 
 
-  // DELETE - Delete One User
+  //  Delete One User
   static Future<void> deleteUser(int key) async {
     await _userBox.delete(key);
   }
 
 
-  // DELETE - Delete All Users
+  //  Delete All Users
   static Future<void> deleteAllUsers() async {
     await _userBox.clear();
   }
 
 
-  // CHECK - Email Already Exists
+  // CHECK Email Already Exists
   static bool isEmailExists(String email) {
 
     return _userBox.values.any(

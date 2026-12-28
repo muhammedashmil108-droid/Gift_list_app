@@ -472,7 +472,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   // Gift Name
                   Text(
-                    "Gift Name",
+                    "Gift Name*",
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -518,7 +518,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   // Person Name
                   Text(
-                    "Person Name",
+                    "Person Name*",
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -526,7 +526,7 @@ class _AddscreenState extends State<Addscreen> {
                   ),
 
                   SizedBox(height: 4),
-
+                  
                   Row(
                     children: [
                       Icon(
@@ -564,7 +564,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   // Price
                   Text(
-                    "Price (₹)",
+                    "Price (₹)*",
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -620,7 +620,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   // Status
                   Text(
-                    "Status",
+                    "Status*",
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -684,7 +684,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   // Gift Date
                   Text(
-                    "Gift Date",
+                    "Gift Date*",
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -741,7 +741,7 @@ class _AddscreenState extends State<Addscreen> {
 
                   // Reminder Time
                   Text(
-                    "Reminder Time",
+                    "Reminder Time*",
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
