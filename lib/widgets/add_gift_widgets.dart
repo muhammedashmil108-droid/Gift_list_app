@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gift_list_app/Colors/app_color.dart';
 
-// 1. REUSABLE TEXT FIELD
-
 class GiftTextField extends StatelessWidget {
   final String title;
   final String hint;
@@ -31,25 +29,22 @@ class GiftTextField extends StatelessWidget {
 
         Text(
           title,
-          style: const TextStyle(
+          style:  TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
           ),
         ),
 
-        const SizedBox(height: 4),
-
+         SizedBox(height: 4),
         Row(
           children: [
-
             Icon(
               icon,
               color: MainColour.purple,
               size: 20,
             ),
 
-            const SizedBox(width: 8),
-
+             SizedBox(width: 8),
             Expanded(
               child: TextFormField(
                 controller: controller,
@@ -67,15 +62,11 @@ class GiftTextField extends StatelessWidget {
             ),
           ],
         ),
-
-        const SizedBox(height: 12),
+ SizedBox(height: 12),
       ],
     );
   }
 }
-
-
-// 2. STATUS DROPDOWN
 
 class GiftStatusDropdown extends StatelessWidget {
   final String? selectedStatus;
@@ -92,8 +83,7 @@ class GiftStatusDropdown extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
-        const Text(
+         Text(
           'Status*',
           style: TextStyle(
             fontSize: 14,
@@ -101,25 +91,19 @@ class GiftStatusDropdown extends StatelessWidget {
           ),
         ),
 
-        const SizedBox(height: 4),
-
+       SizedBox(height: 4),
         Row(
           children: [
-
-            const Icon(
+             Icon(
               Icons.circle,
               color: MainColour.purple,
               size: 18,
             ),
-
-            const SizedBox(width: 8),
-
+             SizedBox(width: 8),
             Expanded(
               child: DropdownButtonFormField<String>(
                 initialValue: selectedStatus,
-
-                hint: const Text('Select status'),
-
+                hint:  Text('Select status'),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'Please select status';
@@ -132,8 +116,7 @@ class GiftStatusDropdown extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-
-                items: const [
+                items:  [
                   DropdownMenuItem(
                     value: 'Pending',
                     child: Text('Pending'),
@@ -143,22 +126,19 @@ class GiftStatusDropdown extends StatelessWidget {
                     child: Text('Purchased'),
                   ),
                 ],
-
                 onChanged: onChanged,
               ),
             ),
           ],
         ),
-
-        const SizedBox(height: 12),
+         SizedBox(height: 12),
       ],
     );
   }
 }
 
 
-// 3. DATE AND TIME PICKER FIELD
-
+// date, time picker nte feild
 class GiftPickerField extends StatelessWidget {
   final String title;
   final IconData icon;
@@ -182,38 +162,31 @@ class GiftPickerField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
         Text(
           title,
-          style: const TextStyle(
+          style:  TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
           ),
         ),
 
-        const SizedBox(height: 4),
-
+         SizedBox(height: 4),
         Row(
           children: [
-
             Icon(
               icon,
               color: MainColour.purple,
               size: 20,
-            ),
-
-            const SizedBox(width: 8),
-
+          ),
+             SizedBox(width: 8),
             Expanded(
               child: InkWell(
                 onTap: enabled ? onTap : null,
-
                 child: InputDecorator(
                   decoration: InputDecoration(
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-
                     suffixIcon: Icon(
                       icon,
                       color: MainColour.purple,
@@ -235,15 +208,11 @@ class GiftPickerField extends StatelessWidget {
             ),
           ],
         ),
-
-        const SizedBox(height: 12),
+         SizedBox(height: 12),
       ],
     );
   }
 }
-
-
-// 4. IMAGE PICKER WIDGET
 
 class GiftImagePicker extends StatelessWidget {
   final Widget image;
@@ -264,21 +233,16 @@ class GiftImagePicker extends StatelessWidget {
     return Center(
       child: InkWell(
         onTap: enabled ? onTap : null,
-
         borderRadius: BorderRadius.circular(12),
-
         child: Container(
           width: 230,
           height: 180,
-
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
           ),
-
           child: ClipRRect(
             borderRadius: BorderRadius.circular(12),
-
             child: Center(
               child: isLoading
                   ? CircularProgressIndicator(
@@ -292,9 +256,6 @@ class GiftImagePicker extends StatelessWidget {
     );
   }
 }
-
-
-// 5. SAVE BUTTON WIDGET
 
 class GiftSaveButton extends StatelessWidget {
   final bool isLoading;
@@ -315,23 +276,20 @@ class GiftSaveButton extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       height: 45,
-
       child: ElevatedButton(
         onPressed: enabled ? onPressed : null,
-
         style: ElevatedButton.styleFrom(
           backgroundColor: MainColour.purple,
           foregroundColor: Colors.white,
           disabledBackgroundColor: MainColour.purple,
           disabledForegroundColor: Colors.white,
-
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
           ),
         ),
 
         child: isLoading
-            ? const SizedBox(
+            ?  SizedBox(
                 height: 22,
                 width: 22,
                 child: CircularProgressIndicator(
@@ -341,7 +299,7 @@ class GiftSaveButton extends StatelessWidget {
               )
             : Text(
                 title,
-                style: const TextStyle(
+                style:  TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
