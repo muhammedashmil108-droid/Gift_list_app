@@ -2,70 +2,71 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:gift_list_app/Colors/app_color.dart';
 import 'package:gift_list_app/Model/gift_model.dart';
 import 'package:gift_list_app/Service/gift_service.dart';
 import 'package:gift_list_app/Service/notification_service.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:gift_list_app/widgets/add_gift_widgets.dart';
 
 class Addscreen extends StatefulWidget {
   final GiftModel? gift;
 
-  const Addscreen({
-    super.key,
-    this.gift,
-  });
+  const Addscreen({super.key, this.gift});
 
   @override
   State<Addscreen> createState() => _AddscreenState();
 }
 
 class _AddscreenState extends State<Addscreen> {
-
   final GiftService _giftService = GiftService();
 
   final _formKey = GlobalKey<FormState>();
 
-  String? selectedStatus;
-  String? selectedImageBase64;
-
-  // Loading variables
-  bool isPickingImage = false;
-  bool isSaving = false;
-
   final ImagePicker picker = ImagePicker();
 
-  final giftNameController = TextEditingController();
-  final personNameController = TextEditingController();
-  final priceController = TextEditingController();
-  final descriptionController = TextEditingController();
+  final TextEditingController giftNameController = TextEditingController();
+
+  final TextEditingController personNameController = TextEditingController();
+
+  final TextEditingController priceController = TextEditingController();
+
+  final TextEditingController descriptionController = TextEditingController();
+
+  String? selectedStatus;
+  String? selectedImageBase64;
 
   DateTime? selectedDate;
   TimeOfDay? selectedTime;
 
   String? existingReminderTime;
 
+  bool isPickingImage = false;
+  bool isSaving = false;
+
   @override
   void initState() {
     super.initState();
 
+    // Load existing gift details when editing
     if (widget.gift != null) {
-      final gift = widget.gift!;
+      giftNameController.text = widget.gift!.name;
+      personNameController.text = widget.gift!.person;
 
-      giftNameController.text = gift.name;
-      personNameController.text = gift.person;
-      priceController.text = gift.price.replaceFirst('₹', '');
-      descriptionController.text = gift.description;
+      priceController.text = widget.gift!.price.replaceFirst('₹', '');
 
-      selectedStatus = gift.status;
-      selectedDate = gift.giftDate;
-      existingReminderTime = gift.reminderTime;
+      descriptionController.text = widget.gift!.description;
+
+      selectedStatus = widget.gift!.status;
+      selectedDate = widget.gift!.giftDate;
+      existingReminderTime = widget.gift!.reminderTime;
     }
   }
 
-  // Gallery Image Picker
-  Future<void> pickImage() async {
+  // ---------------- PICK IMAGE ----------------
 
+  Future<void> pickImage() async {
     if (isPickingImage || isSaving) return;
 
     setState(() {
@@ -73,9 +74,7 @@ class _AddscreenState extends State<Addscreen> {
     });
 
     try {
-      final XFile? image = await picker.pickImage(
-        source: ImageSource.gallery,
-      );
+      final XFile? image = await picker.pickImage(source: ImageSource.gallery);
 
       if (image != null) {
         final bytes = await image.readAsBytes();
@@ -89,11 +88,8 @@ class _AddscreenState extends State<Addscreen> {
     } catch (e) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Unable to pick image: $e'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Unable to pick image: $e')));
     } finally {
       if (mounted) {
         setState(() {
@@ -103,12 +99,12 @@ class _AddscreenState extends State<Addscreen> {
     }
   }
 
-  // Date Picker
-  Future<void> selectGiftDate() async {
+  // ---------------- GIFT DATE ----------------
 
+  Future<void> selectGiftDate() async {
     if (isSaving || isPickingImage) return;
 
-    DateTime? pickedDate = await showDatePicker(
+    final DateTime? pickedDate = await showDatePicker(
       context: context,
       initialDate: selectedDate ?? DateTime.now(),
       firstDate: DateTime(2000),
@@ -122,12 +118,12 @@ class _AddscreenState extends State<Addscreen> {
     }
   }
 
-  // Time Picker
-  Future<void> selectReminderTime() async {
+  // ---------------- REMINDER TIME ----------------
 
+  Future<void> selectReminderTime() async {
     if (isSaving || isPickingImage) return;
 
-    TimeOfDay? pickedTime = await showTimePicker(
+    final TimeOfDay? pickedTime = await showTimePicker(
       context: context,
       initialTime: selectedTime ?? TimeOfDay.now(),
     );
@@ -140,9 +136,9 @@ class _AddscreenState extends State<Addscreen> {
     }
   }
 
-  // Convert Existing Reminder Time into TimeOfDay
-  TimeOfDay? getReminderTime() {
+  // ---------------- GET REMINDER TIME ----------------
 
+  TimeOfDay? getReminderTime() {
     if (selectedTime != null) {
       return selectedTime;
     }
@@ -151,50 +147,36 @@ class _AddscreenState extends State<Addscreen> {
       return null;
     }
 
-    try {
-      final time = existingReminderTime!.trim();
+    final RegExp regex = RegExp(
+      r'^(\d{1,2}):(\d{2})\s*(AM|PM)$',
+      caseSensitive: false,
+    );
 
-      final regex = RegExp(
-        r'^(\d{1,2}):(\d{2})\s*(AM|PM)$',
-        caseSensitive: false,
-      );
+    final match = regex.firstMatch(existingReminderTime!);
 
-      final match = regex.firstMatch(time);
-
-      if (match == null) {
-        return null;
-      }
-
-      int hour = int.parse(match.group(1)!);
-      final minute = int.parse(match.group(2)!);
-      final period = match.group(3)!.toUpperCase();
-
-      if (period == 'PM' && hour != 12) {
-        hour += 12;
-      } else if (period == 'AM' && hour == 12) {
-        hour = 0;
-      }
-
-      return TimeOfDay(
-        hour: hour,
-        minute: minute,
-      );
-
-    } catch (e) {
+    if (match == null) {
       return null;
     }
+
+    int hour = int.parse(match.group(1)!);
+    final int minute = int.parse(match.group(2)!);
+    final String period = match.group(3)!.toUpperCase();
+
+    if (period == 'PM' && hour != 12) {
+      hour += 12;
+    } else if (period == 'AM' && hour == 12) {
+      hour = 0;
+    }
+
+    return TimeOfDay(hour: hour, minute: minute);
   }
 
-  // Create Scheduled Date and Time
+  // ---------------- SCHEDULED DATE TIME ----------------
+
   DateTime? getScheduledDateTime() {
+    final TimeOfDay? reminderTime = getReminderTime();
 
-    if (selectedDate == null) {
-      return null;
-    }
-
-    final reminderTime = getReminderTime();
-
-    if (reminderTime == null) {
+    if (selectedDate == null || reminderTime == null) {
       return null;
     }
 
@@ -207,13 +189,35 @@ class _AddscreenState extends State<Addscreen> {
     );
   }
 
-  // Save or Update Gift
-  Future<void> saveGift() async {
+  // ---------------- IMAGE DISPLAY ----------------
 
-    // Prevent repeated clicks
+  Widget _buildGiftImage() {
+    if (selectedImageBase64 != null) {
+      return Image.memory(
+        base64Decode(selectedImageBase64!),
+        fit: BoxFit.cover,
+      );
+    }
+
+    if (widget.gift?.image != null && widget.gift!.image.isNotEmpty) {
+      if (widget.gift!.image.startsWith('base64:')) {
+        return Image.memory(
+          base64Decode(widget.gift!.image.replaceFirst('base64:', '')),
+          fit: BoxFit.cover,
+        );
+      }
+
+      return Image.asset(widget.gift!.image, fit: BoxFit.cover);
+    }
+
+    return const Icon(Icons.add_a_photo, size: 40, color: Colors.grey);
+  }
+
+  // ---------------- SAVE GIFT ----------------
+
+  Future<void> saveGift() async {
     if (isSaving || isPickingImage) return;
 
-    // Validate all required fields
     if (!_formKey.currentState!.validate()) {
       return;
     }
@@ -223,33 +227,20 @@ class _AddscreenState extends State<Addscreen> {
     });
 
     try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
 
-      // Get current logged-in user ID
-      final prefs = await SharedPreferences.getInstance();
-
-      final userId = prefs.getInt('loggedInUserId');
+      final int? userId = prefs.getInt('loggedInUserId');
 
       if (userId == null) {
-
-        if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Please login again"),
-            backgroundColor: Colors.red,
-          ),
-        );
-
-        return;
+        throw Exception('Please login again.');
       }
 
-      // Check gift owner when editing
-      if (widget.gift != null &&
-          widget.gift!.userId != userId) {
-        throw Exception('You cannot edit another user gift');
+      // Check gift ownership while editing
+      if (widget.gift != null && widget.gift!.userId != userId) {
+        throw Exception('You cannot edit this gift.');
       }
 
-      // Create updated gift
-      final updatedGift = GiftModel(
+      final GiftModel updatedGift = GiftModel(
         image: selectedImageBase64 != null
             ? 'base64:$selectedImageBase64'
             : widget.gift?.image ?? '',
@@ -264,8 +255,7 @@ class _AddscreenState extends State<Addscreen> {
 
         giftDate: selectedDate,
 
-        reminderTime:
-            selectedTime?.format(context) ?? existingReminderTime,
+        reminderTime: selectedTime?.format(context) ?? existingReminderTime,
 
         description: descriptionController.text.trim(),
 
@@ -274,87 +264,59 @@ class _AddscreenState extends State<Addscreen> {
 
       int notificationId;
 
-      // Add new gift or update existing gift
       if (widget.gift == null) {
-
-        notificationId = await _giftService.addGift(
-          updatedGift,
-          userId,
-        );
-
+        // Add new gift
+        notificationId = await _giftService.addGift(updatedGift, userId);
       } else {
+        // Update existing gift
+        final int? key = await _giftService.getGiftKey(widget.gift!);
 
-        notificationId =
-            await _giftService.getGiftKey(widget.gift!) ?? -1;
-
-        if (notificationId == -1) {
-          throw Exception('Gift not found');
+        if (key == null) {
+          throw Exception('Gift not found.');
         }
 
-        await _giftService.updateGift(
-          widget.gift!,
-          updatedGift,
-          userId,
-        );
+        await _giftService.updateGift(widget.gift!, updatedGift, userId);
+
+        notificationId = key;
+
+        // Cancel previous notification
+        await NotificationService.cancelNotification(notificationId);
       }
 
-      // Cancel old notification when editing
-      if (widget.gift != null) {
-        await NotificationService.cancelNotification(
-          notificationId,
-        );
-      }
+      // Schedule notification
+      final DateTime? scheduledDateTime = getScheduledDateTime();
 
-      // Get scheduled date and time
-      final scheduledDateTime = getScheduledDateTime();
-
-      // Schedule new notification
       if (scheduledDateTime != null &&
           scheduledDateTime.isAfter(DateTime.now())) {
+        await NotificationService.requestExactAlarmPermission();
 
-        try {
-          await NotificationService.requestExactAlarmPermission();
-
-          await NotificationService.scheduleNotification(
-            id: notificationId,
-            title: 'Gift Reminder',
-            body: 'Reminder for ${updatedGift.name}',
-            scheduledDate: scheduledDateTime,
-          );
-
-        } catch (e) {
-          debugPrint('Notification scheduling failed: $e');
-        }
+        await NotificationService.scheduleNotification(
+          id: notificationId,
+          title: 'Gift Reminder',
+          body: 'Reminder for ${updatedGift.name}',
+          scheduledDate: scheduledDateTime,
+        );
       }
 
       if (!mounted) return;
 
-      // Show success message
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
             widget.gift == null
-                ? "Gift added successfully!"
-                : "Gift updated successfully!",
+                ? 'Gift added successfully!'
+                : 'Gift updated successfully!',
           ),
         ),
       );
 
-      // Return to previous screen
       Navigator.pop(context, updatedGift);
-
     } catch (e) {
-
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("Unable to save gift: $e"),
-        ),
-      );
-
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Unable to save gift: $e')));
     } finally {
-
       if (mounted) {
         setState(() {
           isSaving = false;
@@ -363,139 +325,45 @@ class _AddscreenState extends State<Addscreen> {
     }
   }
 
+  // ---------------- DISPOSE ----------------
+
   @override
   void dispose() {
     giftNameController.dispose();
     personNameController.dispose();
     priceController.dispose();
     descriptionController.dispose();
+
     super.dispose();
   }
 
+  // ---------------- BUILD UI ----------------
+
   @override
   Widget build(BuildContext context) {
-
-    Widget giftImage;
-
-    if (selectedImageBase64 != null) {
-
-      giftImage = Image.memory(
-        base64Decode(selectedImageBase64!),
-        width: 230,
-        height: 180,
-        fit: BoxFit.contain,
-      );
-
-    } else if (widget.gift?.image.startsWith('base64:') == true) {
-
-      try {
-        giftImage = Image.memory(
-          base64Decode(widget.gift!.image.substring(7)),
-          width: 230,
-          height: 180,
-          fit: BoxFit.contain,
-        );
-
-      } catch (e) {
-        giftImage = Icon(
-          Icons.add_photo_alternate,
-          color: MainColour.purple,
-          size: 35,
-        );
-      }
-
-    } else if (widget.gift != null &&
-        widget.gift!.image.isNotEmpty) {
-
-      giftImage = Image.asset(
-        widget.gift!.image,
-        width: 230,
-        height: 180,
-        fit: BoxFit.contain,
-        errorBuilder: (context, error, stackTrace) {
-          return Icon(
-            Icons.add_photo_alternate,
-            color: MainColour.purple,
-            size: 35,
-          );
-        },
-      );
-
-    } else {
-
-      giftImage = Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-
-          Icon(
-            Icons.add_photo_alternate,
-            color: MainColour.purple,
-            size: 34,
-          ),
-
-          SizedBox(height: 5),
-
-          Text(
-            "Add Image",
-            style: TextStyle(
-              color: MainColour.purple,
-              fontSize: 14,
-            ),
-          ),
-        ],
-      );
-    }
-
     return Scaffold(
-
       appBar: AppBar(
-        automaticallyImplyLeading: false,
         backgroundColor: MainColour.purple,
-
-        leading: IconButton(
-          onPressed: (isSaving || isPickingImage)
-              ? null
-              : () {
-                  Navigator.pop(context);
-                },
-
-          icon: Icon(
-            Icons.arrow_back,
-            size: 28,
-            color: Colors.white,
-          ),
-        ),
-
-        title: Text(
-          widget.gift == null ? "ADD GIFT" : "EDIT GIFT",
-          style: const TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
-        ),
-
         centerTitle: true,
-
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(15),
-            bottomRight: Radius.circular(15),
+        title: Text(
+          widget.gift == null ? 'ADD GIFT' : 'EDIT GIFT',
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+            fontSize: 22,
           ),
+        ),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(15)),
         ),
       ),
 
-      body: SafeArea(
-        child: Container(
-          width: double.infinity,
-          height: double.infinity,
+      body: Container(
+        decoration: BoxDecoration(gradient: AppColour.backgroundGradient),
 
-          decoration: BoxDecoration(
-            gradient: AppColour.backgroundGradient,
-          ),
-
+        child: SafeArea(
           child: SingleChildScrollView(
-            padding: EdgeInsets.all(15),
+            padding: const EdgeInsets.all(20),
 
             child: Form(
               key: _formKey,
@@ -503,473 +371,139 @@ class _AddscreenState extends State<Addscreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-
-                  // Add Image
+                  // IMAGE PICKER
                   Center(
-                    child: InkWell(
-                      onTap: (isPickingImage || isSaving)
-                          ? null
-                          : pickImage,
-
-                      borderRadius: BorderRadius.circular(12),
-
-                      child: Container(
-                        width: 230,
-                        height: 180,
-
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-
-                          child: Center(
-                            child: isPickingImage
-                                ? CircularProgressIndicator(
-                                    color: MainColour.purple,
-                                  )
-                                : giftImage,
-                          ),
-                        ),
-                      ),
+                    child: GiftImagePicker(
+                      image: _buildGiftImage(),
+                      onTap: pickImage,
+                      isLoading: isPickingImage,
+                      enabled: !isSaving && !isPickingImage,
                     ),
                   ),
 
-                  SizedBox(height: 12),
+                  const SizedBox(height: 25),
 
-                  // Gift Name
-                  Text(
-                    "Gift Name*",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  // GIFT NAME
+                  GiftTextField(
+                    title: 'Gift Name',
+                    hint: 'Enter gift name',
+                    icon: Icons.card_giftcard,
+                    controller: giftNameController,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter gift name';
+                      }
+                      return null;
+                    },
                   ),
 
-                  SizedBox(height: 4),
+                  const SizedBox(height: 18),
 
-                  Row(
-                    children: [
-
-                      Icon(
-                        Icons.card_giftcard,
-                        color: MainColour.purple,
-                        size: 20,
-                      ),
-
-                      SizedBox(width: 8),
-
-                      Expanded(
-                        child: TextFormField(
-                          controller: giftNameController,
-
-                          validator: (value) {
-                            if (value == null ||
-                                value.trim().isEmpty) {
-                              return "Please enter gift name";
-                            }
-                            return null;
-                          },
-
-                          decoration: InputDecoration(
-                            hintText: "Enter gift name",
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+                  // PERSON NAME
+                  GiftTextField(
+                    title: 'Person Name',
+                    hint: 'Enter person name',
+                    icon: Icons.person,
+                    controller: personNameController,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter person name';
+                      }
+                      return null;
+                    },
                   ),
 
-                  SizedBox(height: 12),
+                  const SizedBox(height: 18),
 
-                  // Person Name
-                  Text(
-                    "Person Name*",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  // PRICE
+                  GiftTextField(
+                    title: 'Price',
+                    hint: 'Enter gift price',
+                    icon: Icons.currency_rupee,
+                    controller: priceController,
+                    keyboardType: TextInputType.number,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter price';
+                      }
+
+                      final double? price = double.tryParse(value.trim());
+
+                      if (price == null || price <= 0) {
+                        return 'Enter a valid price';
+                      }
+
+                      return null;
+                    },
                   ),
 
-                  SizedBox(height: 4),
+                  const SizedBox(height: 18),
 
-                  Row(
-                    children: [
-
-                      Icon(
-                        Icons.person,
-                        color: MainColour.purple,
-                        size: 20,
-                      ),
-
-                      SizedBox(width: 8),
-
-                      Expanded(
-                        child: TextFormField(
-                          controller: personNameController,
-
-                          validator: (value) {
-                            if (value == null ||
-                                value.trim().isEmpty) {
-                              return "Please enter person name";
-                            }
-                            return null;
-                          },
-
-                          decoration: InputDecoration(
-                            hintText: "Enter person name",
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+                  // STATUS
+                  GiftStatusDropdown(
+                    selectedStatus: selectedStatus,
+                    onChanged: (value) {
+                      setState(() {
+                        selectedStatus = value;
+                      });
+                    },
                   ),
 
-                  SizedBox(height: 12),
+                  const SizedBox(height: 18),
 
-                  // Price
-                  Text(
-                    "Price (₹)*",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  // GIFT DATE
+                  GiftPickerField(
+                    title: 'Gift Date',
+                    icon: Icons.calendar_month,
+                    hint: 'Select gift date',
+                    value: selectedDate == null
+                        ? null
+                        : '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}',
+                    onTap: selectGiftDate,
+                    enabled: !isSaving && !isPickingImage,
                   ),
 
-                  SizedBox(height: 4),
+                  const SizedBox(height: 18),
 
-                  Row(
-                    children: [
-
-                      Icon(
-                        Icons.currency_rupee,
-                        color: MainColour.purple,
-                        size: 20,
-                      ),
-
-                      SizedBox(width: 8),
-
-                      Expanded(
-                        child: TextFormField(
-                          controller: priceController,
-                          keyboardType: TextInputType.number,
-
-                          validator: (value) {
-                            if (value == null ||
-                                value.trim().isEmpty) {
-                              return "Please enter price";
-                            }
-
-                            final price = double.tryParse(
-                              value.trim(),
-                            );
-
-                            if (price == null || price <= 0) {
-                              return "Please enter a valid price";
-                            }
-
-                            return null;
-                          },
-
-                          decoration: InputDecoration(
-                            hintText: "Enter price",
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+                  // REMINDER TIME
+                  GiftPickerField(
+                    title: 'Reminder Time',
+                    icon: Icons.access_time,
+                    hint: 'Select reminder time',
+                    value:
+                        selectedTime?.format(context) ?? existingReminderTime,
+                    onTap: selectReminderTime,
+                    enabled: !isSaving && !isPickingImage,
                   ),
 
-                  SizedBox(height: 12),
+                  const SizedBox(height: 18),
 
-                  // Status
-                  Text(
-                    "Status*",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  // DESCRIPTION
+                  GiftTextField(
+                    title: 'Description',
+                    hint: 'Enter gift description',
+                    icon: Icons.description,
+                    controller: descriptionController,
+                    maxLines: 3,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter description';
+                      }
+                      return null;
+                    },
                   ),
 
-                  SizedBox(height: 4),
+                  const SizedBox(height: 30),
 
-                  Row(
-                    children: [
-
-                      Icon(
-                        Icons.circle,
-                        color: MainColour.purple,
-                        size: 18,
-                      ),
-
-                      SizedBox(width: 8),
-
-                      Expanded(
-                        child: DropdownButtonFormField<String>(
-                          initialValue: selectedStatus,
-
-                          hint: Text("Select status"),
-
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return "Please select status";
-                            }
-                            return null;
-                          },
-
-                          decoration: InputDecoration(
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-
-                          items: [
-
-                            DropdownMenuItem(
-                              value: "Pending",
-                              child: Text("Pending"),
-                            ),
-
-                            DropdownMenuItem(
-                              value: "Purchased",
-                              child: Text("Purchased"),
-                            ),
-                          ],
-
-                          onChanged: (value) {
-                            setState(() {
-                              selectedStatus = value;
-                            });
-                          },
-                        ),
-                      ),
-                    ],
+                  // SAVE / UPDATE BUTTON
+                  GiftSaveButton(
+                    isLoading: isSaving,
+                    title: widget.gift == null ? 'Save' : 'Update',
+                    onPressed: saveGift,
+                    enabled: !isSaving && !isPickingImage,
                   ),
 
-                  SizedBox(height: 12),
-
-                  // Gift Date
-                  Text(
-                    "Gift Date",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-
-                  SizedBox(height: 4),
-
-                  Row(
-                    children: [
-
-                      Icon(
-                        Icons.calendar_month,
-                        color: MainColour.purple,
-                        size: 20,
-                      ),
-
-                      SizedBox(width: 8),
-
-                      Expanded(
-                        child: InkWell(
-                          onTap: (isSaving || isPickingImage)
-                              ? null
-                              : selectGiftDate,
-
-                          child: InputDecorator(
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-
-                              suffixIcon: Icon(
-                                Icons.calendar_today,
-                                color: MainColour.purple,
-                              ),
-                            ),
-
-                            child: Text(
-                              selectedDate == null
-                                  ? "Select gift date"
-                                  : "${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}",
-
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: selectedDate == null
-                                    ? Colors.grey
-                                    : Colors.black,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: 12),
-
-                  // Reminder Time
-                  Text(
-                    "Reminder Time",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-
-                  SizedBox(height: 4),
-
-                  Row(
-                    children: [
-
-                      Icon(
-                        Icons.access_time,
-                        color: MainColour.purple,
-                        size: 20,
-                      ),
-
-                      SizedBox(width: 8),
-
-                      Expanded(
-                        child: InkWell(
-                          onTap: (isSaving || isPickingImage)
-                              ? null
-                              : selectReminderTime,
-
-                          child: InputDecorator(
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-
-                              suffixIcon: Icon(
-                                Icons.schedule,
-                                color: MainColour.purple,
-                              ),
-                            ),
-
-                            child: Text(
-                              selectedTime?.format(context) ??
-                                  existingReminderTime ??
-                                  "Select reminder time",
-
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: selectedTime == null &&
-                                        existingReminderTime == null
-                                    ? Colors.grey
-                                    : Colors.black,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: 12),
-
-                  // Description
-                  Text(
-                    "Description*",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-
-                  SizedBox(height: 4),
-
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-
-                      Icon(
-                        Icons.description,
-                        color: MainColour.purple,
-                        size: 20,
-                      ),
-
-                      SizedBox(width: 8),
-
-                      Expanded(
-                        child: TextFormField(
-                          controller: descriptionController,
-                          maxLines: 3,
-
-                          validator: (value) {
-                            if (value == null ||
-                                value.trim().isEmpty) {
-                              return "Please enter description";
-                            }
-                            return null;
-                          },
-
-                          decoration: InputDecoration(
-                            hintText: "Enter description...",
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: 15),
-
-                  // Save Button
-                  SizedBox(
-                    width: double.infinity,
-                    height: 45,
-
-                    child: ElevatedButton(
-
-                      onPressed: isSaving || isPickingImage
-                          ? null
-                          : saveGift,
-
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: MainColour.purple,
-                        foregroundColor: Colors.white,
-
-                        disabledBackgroundColor: MainColour.purple,
-                        disabledForegroundColor: Colors.white,
-
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-
-                      child: isSaving
-                          ? SizedBox(
-                              height: 22,
-                              width: 22,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.5,
-                                color: Colors.white,
-                              ),
-                            )
-                          : Text(
-                              widget.gift == null
-                                  ? "Save"
-                                  : "Update",
-
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                    ),
-                  ),
+                  const SizedBox(height: 20),
                 ],
               ),
             ),

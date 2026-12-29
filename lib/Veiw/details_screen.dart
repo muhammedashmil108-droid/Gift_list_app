@@ -62,24 +62,24 @@ try{
 
   // current logined user id
   final prefs = await SharedPreferences.getInstance();
-  final UserId = prefs.getInt('loggedInUserId');
+  final userId = prefs.getInt('loggedInUserId');
 
-  if(UserId == null){
+  if(userId == null){
     throw Exception('Please login again');
   }
   // just look the delecting gift is surely his gift
-  if(currentGift!.userId != UserId){
+  if(currentGift!.userId != userId){
     throw Exception('You cannot delete another useres gift');
   }
   // get hive key before delete
-  final GiftKey = await _giftService.getGiftKey(currentGift!);
-  if(GiftKey == null){
+  final giftKey = await _giftService.getGiftKey(currentGift!);
+  if(giftKey == null){
     throw Exception('Gift not founded');
   }
 // cencel gift noti..
-await NotificationService.cancelNotification(GiftKey);
+await NotificationService.cancelNotification(giftKey);
 // delete gift using service
-await _giftService.deleteGift(currentGift!, UserId);
+await _giftService.deleteGift(currentGift!, userId);
 
 if(!mounted) return;
 Navigator.pop(context);

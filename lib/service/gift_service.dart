@@ -6,14 +6,14 @@ class GiftService {
   final Box<GiftModel> giftBox = 
   Hive.box<GiftModel>('giftBox');
 
-//add by cheching the validation
+
 Future<int> addGift(GiftModel gift, int userId)async{
 if(gift.userId != userId){
 throw Exception('Invalid user Id');
  }
  return await giftBox.add(gift);
 }
-// taking the gift that match userid or retriving gift
+
 Future<List<GiftModel>> getGiftsByUser(int userId)async{
 return await Future.value(
   giftBox.values
@@ -21,7 +21,7 @@ return await Future.value(
   .toList (),
 );
 }
-// gift key
+
 Future<int?> getGiftKey(GiftModel gift)async{
 for(var key in giftBox.keys){
   if(identical(giftBox.get(key),gift)){
@@ -30,7 +30,7 @@ for(var key in giftBox.keys){
 }
 return null;
 }
-// update
+
 Future<void> updateGift(
 GiftModel oldGift,
 GiftModel updatedGift,
@@ -45,7 +45,7 @@ int userId,
       await giftBox.put(key, updatedGift);
     }
 }
-// delect
+
 Future<void> deleteGift(
   GiftModel gift,
   int userId,
