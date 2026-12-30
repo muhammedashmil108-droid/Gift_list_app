@@ -25,10 +25,7 @@ class _SignupscreenState extends State<Signupscreen> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
-
-  // PASSWORD REGEX
-  final String passwordPattern =
-      r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$';
+  final String passwordPattern =  r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$';
 
   @override
   void dispose() {
@@ -40,72 +37,58 @@ class _SignupscreenState extends State<Signupscreen> {
     super.dispose();
   }
 
-  // SIGNUP FUNCTION
+  // signup nte function
   Future<void> signup() async {
-    if (!_formKey.currentState!.validate()) {
-      return;
-    }
-
-    setState(() {
-      isLoading = true;
-    });
-
-    try {
-      final email = emailController.text.trim().toLowerCase();
-
-      final existingUser = UserService.isEmailExists(email);
-
-      if (existingUser) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text("Email already registered"),
-            backgroundColor: Colors.red,
-          ),
-        );
-      } else {
-        final newUser = UserModel(
-          name: usernameController.text.trim(),
-          email: email,
-          password: passwordController.text,
-        );
-
-        final userId = await UserService.addUser(newUser);
-
-        final prefs = await SharedPreferences.getInstance();
-
-        await prefs.setBool('isLoggedIn', true);
-        await prefs.setString('loggedInUser', newUser.name);
-        await prefs.setInt('loggedInUserId', userId);
-
-
-        if (!mounted) return;
-
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text("Account created successfully!"),
-            backgroundColor: Colors.green,
-          ),
-        );
-
-        Movepage.goToHomenav(context);
-      }
-    } catch (e) {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("Registration failed: $e"),
-          backgroundColor: Colors.red,
-        ),
-      );
-    } finally {
-      if (mounted) {
-        setState(() {
-          isLoading = false;
-        });
-      }
-    }
+  if (!_formKey.currentState!.validate()) {
+    return;
   }
+  setState(() {
+    isLoading = true;
+  });
+
+  final email = emailController.text.trim().toLowerCase();
+  final existingUser = UserService.isEmailExists(email);
+
+  if (existingUser) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text("Email already registered"),
+        backgroundColor: Colors.red,
+      ),
+    );
+    setState(() {
+      isLoading = false;
+    });
+    return;
+  }
+
+// pudiya user create
+  final newUser = UserModel(
+    name: usernameController.text.trim(),
+    email: email,
+    password: passwordController.text,
+  );
+
+  final userId = await UserService.addUser(newUser);
+  final prefs = await SharedPreferences.getInstance();
+
+  await prefs.setBool('isLoggedIn', true);
+  await prefs.setString('loggedInUser', newUser.name);
+  await prefs.setInt('loggedInUserId', userId);
+
+  if (!mounted) return;
+
+  setState(() {
+    isLoading = false;
+  });
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text("Account created successfully!"),
+      backgroundColor: Colors.green,
+    ),
+  );
+  Movepage.goToHomenav(context);
+}
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +108,6 @@ class _SignupscreenState extends State<Signupscreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // BACK BUTTON
                     IconButton(
                       onPressed: () {
                         Movepage.goToLoginpageback(context);
@@ -140,8 +122,6 @@ class _SignupscreenState extends State<Signupscreen> {
                     ),
 
                     SizedBox(height: 15),
-
-                    // HEADING
                     Text(
                       "Create Account",
                       style: TextStyle(
@@ -164,8 +144,6 @@ class _SignupscreenState extends State<Signupscreen> {
                     ),
 
                     SizedBox(height: 50),
-
-                    // USERNAME
                     Text(
                       "Username*",
                       style: TextStyle(
@@ -197,8 +175,6 @@ class _SignupscreenState extends State<Signupscreen> {
                     ),
 
                     SizedBox(height: 12),
-
-                    // EMAIL
                     Text(
                       "Email address*",
                       style: TextStyle(
@@ -208,7 +184,6 @@ class _SignupscreenState extends State<Signupscreen> {
                     ),
 
                     SizedBox(height: 6),
-
                     TextFormField(
                       controller: emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -233,8 +208,6 @@ class _SignupscreenState extends State<Signupscreen> {
                     ),
 
                     SizedBox(height: 12),
-
-                    // PASSWORD
                     Text(
                       "Password*",
                       style: TextStyle(
@@ -244,7 +217,6 @@ class _SignupscreenState extends State<Signupscreen> {
                     ),
 
                     SizedBox(height: 6),
-
                     TextFormField(
                       controller: passwordController,
                       obscureText: !isPasswordVisible,
@@ -281,8 +253,6 @@ class _SignupscreenState extends State<Signupscreen> {
                     ),
 
                     SizedBox(height: 12),
-
-                    // CONFIRM PASSWORD
                     Text(
                       "Confirm Password*",
                       style: TextStyle(
@@ -292,7 +262,6 @@ class _SignupscreenState extends State<Signupscreen> {
                     ),
 
                     SizedBox(height: 6),
-
                     TextFormField(
                       controller: confirmPasswordController,
                       obscureText: !isConfirmPasswordVisible,
@@ -332,8 +301,6 @@ class _SignupscreenState extends State<Signupscreen> {
                     ),
 
                     SizedBox(height: 45),
-
-                    // REGISTER ACCOUNT BUTTON
                     SizedBox(
                       width: double.infinity,
                       height: 45,
@@ -346,8 +313,6 @@ class _SignupscreenState extends State<Signupscreen> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-
-                        // LOADING INDICATOR
                         child: isLoading
                             ? SizedBox(
                                 height: 22,
@@ -367,8 +332,6 @@ class _SignupscreenState extends State<Signupscreen> {
                     ),
 
                     SizedBox(height: 20),
-
-                    // ALREADY HAVE AN ACCOUNT
                     Center(
                       child: Column(
                         children: [

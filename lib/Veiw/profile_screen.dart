@@ -26,7 +26,7 @@ class _ProfilescreenState extends State<Profilescreen> {
     loadUserDetails();
   }
 
-  // LOAD LOGGED-IN USER DETAILS
+  // name email edth kanikkan
   Future<void> loadUserDetails() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -55,39 +55,26 @@ class _ProfilescreenState extends State<Profilescreen> {
     });
   }
 
-  // LOGOUT FUNCTION
-  Future<void> logout() async {
-    if(isLogoutLoading) return;
-    setState(() {
-      isLogoutLoading = true;
-    });
- try {
-      final prefs = await SharedPreferences.getInstance();
-await prefs.setBool('isLoggedIn', false);
-await prefs.remove('loggedInUser');
-await prefs.remove('loggedInUserId');
+// logut nte function
+Future<void> logout() async {
+  if (isLogoutLoading) return;
+  setState(() {
+    isLogoutLoading = true;
+  });
 
-if(!mounted) return;
+  final prefs = await SharedPreferences.getInstance();
 
-Navigator.pop(context);
-Movepage.logout(context);
-  
-    }catch (e){
-      if(!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-     SnackBar(content: Text('Logout failed: $e'),
-     backgroundColor: Colors.red,
-     )
-      );
-    }finally {
-      if(mounted){
-        setState(() {
-          isLogoutLoading = false;
-        });
-      }
-    }
-  
-  }
+  await prefs.setBool('isLoggedIn', false);
+  await prefs.remove('loggedInUser');
+  await prefs.remove('loggedInUserId');
+
+  if (!mounted) return;
+  setState(() {
+    isLogoutLoading = false;
+  });
+  Navigator.pop(context);
+  Movepage.logout(context);
+}
 
   @override
   Widget build(BuildContext context) {
@@ -123,7 +110,6 @@ Movepage.logout(context);
             children: [
 
               SizedBox(height: 20),
-
               Icon(
                 Icons.person,
                 size: 85,
@@ -131,8 +117,6 @@ Movepage.logout(context);
               ),
 
               SizedBox(height: 10),
-
-              //  USERNAME
               Text(
                 username,
                 style: TextStyle(
@@ -143,8 +127,6 @@ Movepage.logout(context);
               ),
 
               SizedBox(height: 5),
-
-              // EMAIL
               Text(
                 email,
                 style: TextStyle(
@@ -155,7 +137,6 @@ Movepage.logout(context);
 
               SizedBox(height: 25),
 
-              // TOTAL GIFTS CARD
               ValueListenableBuilder<Box<GiftModel>>(
                 valueListenable:
                     Hive.box<GiftModel>('giftBox').listenable(),
@@ -214,8 +195,6 @@ Movepage.logout(context);
               ),
 
               SizedBox(height: 50),
-
-              // APP INFO
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
@@ -259,8 +238,6 @@ Movepage.logout(context);
               ),
 
               SizedBox(height: 20),
-
-              // LOGOUT BUTTON
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
@@ -274,7 +251,6 @@ Movepage.logout(context);
                             "Are you sure you want to logout?",
                           ),
                           actions: [
-
                             TextButton(
                               onPressed: () {
                                 Navigator.pop(context);
@@ -301,9 +277,7 @@ Movepage.logout(context);
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-                              
                             ),
-
                           ],
                         );
                       },

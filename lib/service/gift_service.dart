@@ -3,7 +3,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:gift_list_app/Model/gift_model.dart';
 
 class GiftService {
-  final Box<GiftModel> giftBox = 
+  late final Box<GiftModel> giftBox = 
   Hive.box<GiftModel>('giftBox');
 
 

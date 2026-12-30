@@ -27,21 +27,18 @@ class _HomescreenState extends State<Homescreen> {
     loadCurrentUser();
   }
 
-  // LOAD CURRENT USER ID
+  // shrd prefs nin login cheyda user id currentuserid le save akan
   Future<void> loadCurrentUser() async {
     final prefs = await SharedPreferences.getInstance();
-
     final userId = prefs.getInt('loggedInUserId');
 
     if (!mounted) return;
-
     setState(() {
       currentUserId = userId;
       isLoading = false;
     });
   }
 
-  // CATEGORY BUTTON
   Widget categoryButton(String category) {
     bool isSelected = selectedCategory == category;
 
@@ -70,7 +67,7 @@ class _HomescreenState extends State<Homescreen> {
     );
   }
 
-  // OPEN GIFT DETAILS
+ 
   void openDetails(GiftModel gift) {
     Navigator.push(
       context,
@@ -132,49 +129,48 @@ class _HomescreenState extends State<Homescreen> {
                         )
                       : currentUserId == null
                           ? Center(
-                              child: Text('No user logged in!'),
-                            )
-                          : ValueListenableBuilder<Box<GiftModel>>(
-                              valueListenable:
-                                  _giftService.giftBox.listenable(),
-                              builder: (context, box, child) {
+                        child: Text('No user logged in!'),
+                     )
+                       : ValueListenableBuilder<Box<GiftModel>>(
+                        valueListenable:
+                       _giftService.giftBox.listenable(),
+                       builder: (context, box, child) {
 
-                                return FutureBuilder<List<GiftModel>>(
-                                  future: _giftService.getGiftsByUser(
-                                    currentUserId!,
-                                  ),
-                                  builder: (context, snapshot) {
+                       return FutureBuilder<List<GiftModel>>(
+                        future: _giftService.getGiftsByUser(
+                          currentUserId!,
+                            ),
+                     builder: (context, snapshot) {
 
-                                    if (snapshot.connectionState ==
-                                        ConnectionState.waiting) {
-                                      return Center(
-                                        child: CircularProgressIndicator(),
+                          if (snapshot.connectionState ==
+                             ConnectionState.waiting) {
+                                return Center(
+                           child: CircularProgressIndicator(),
                                       );
                                     }
 
-                                    if (snapshot.hasError) {
-                                      return Center(
-                                        child: Text('Something went wrong!'),
+                               if (snapshot.hasError) {
+                                 return Center(
+                               child: Text('Something went wrong!'),
                                       );
                                     }
 
-                                    final gifts = snapshot.data ?? [];
+                              final gifts = snapshot.data ?? [];
+                           final filteredGifts = gifts.where((gift) {
+                            return selectedCategory == 'All' ||
+                             gift.status == selectedCategory;
+                              }).toList();
 
-                                    final filteredGifts = gifts.where((gift) {
-                                      return selectedCategory == 'All' ||
-                                          gift.status == selectedCategory;
-                                    }).toList();
-
-                                    if (filteredGifts.isEmpty) {
-                                      return Center(
-                                        child: Text(
-                                          selectedCategory == 'All'
-                                              ? 'No gifts added yet!'
-                                              : 'No $selectedCategory gifts found!',
-                                          style: TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.black54,
+                             if (filteredGifts.isEmpty) {
+                                 return Center(
+                                 child: Text(
+                                  selectedCategory == 'All'
+                                    ? 'No gifts added yet!'
+                                    : 'No $selectedCategory gifts found!',
+                                     style: TextStyle(
+                                       fontSize: 16,
+                                       fontWeight: FontWeight.bold,
+                                         color: Colors.black54,
                                           ),
                                         ),
                                       );
@@ -183,27 +179,26 @@ class _HomescreenState extends State<Homescreen> {
                                     return ListView(
                                       padding: EdgeInsets.zero,
                                       children: filteredGifts.map((gift) {
-                                        return GiftCard(
-                                          image: gift.image,
-                                          name: gift.name,
-                                          person: 'For: ${gift.person}',
-                                          price: gift.price,
-                                          status: gift.status,
-                                          statusColor:
-                                              gift.status == 'Purchased'
-                                                  ? Colors.green
-                                                  : Color.fromARGB(
-                                                      255, 255, 169, 9),
-                                          onTap: () {
-                                            openDetails(gift);
-                                          },
-                                        );
-                                      }).toList(),
-                                    );
-                                  },
+                                      return GiftCard(
+                                      image: gift.image,
+                                     name: gift.name,
+                                     person: 'For: ${gift.person}',
+                                     price: gift.price,
+                                    status: gift.status,
+                                    statusColor:
+                                       gift.status == 'Purchased'
+                                      ? Colors.green
+                                     : Color.fromARGB( 255, 255, 169, 9),
+                                    onTap: () {
+                                    openDetails(gift);
+                                   },
                                 );
-                              },
-                            ),
+                             }).toList(),
+                          );
+                          },
+                      );
+                    },
+                 ),
                 ),
               ],
             ),
@@ -213,3 +208,4 @@ class _HomescreenState extends State<Homescreen> {
     );
   }
 }
+

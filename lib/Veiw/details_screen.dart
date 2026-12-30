@@ -6,11 +6,12 @@ import 'package:gift_list_app/Service/gift_service.dart';
 import 'package:gift_list_app/Service/notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:gift_list_app/Veiw/add_screen.dart';
+import 'package:gift_list_app/widgets/detail_widget.dart';
 
 class Giftdetailsscreen extends StatefulWidget {
   final GiftModel? gift;
 
-   const Giftdetailsscreen({
+  const Giftdetailsscreen({
     super.key,
     this.gift,
   });
@@ -21,17 +22,16 @@ class Giftdetailsscreen extends StatefulWidget {
 }
 
 class _GiftdetailsscreenState extends State<Giftdetailsscreen> {
+  final GiftService _giftService = GiftService();
 
-final GiftService _giftService = GiftService();
   late GiftModel? currentGift;
-  
+
   @override
   void initState() {
     super.initState();
     currentGift = widget.gift;
   }
 
-  // Edit Gift
   Future<void> editGift() async {
     if (currentGift == null) return;
 
@@ -45,7 +45,6 @@ final GiftService _giftService = GiftService();
     );
 
     if (!mounted) return;
-
     if (updatedGift != null) {
       setState(() {
         currentGift = updatedGift;
@@ -53,66 +52,65 @@ final GiftService _giftService = GiftService();
     }
   }
 
-//  delect
-Future<void> deleteGift()async{
-if(currentGift == null) return;
+  Future<void> deleteGift() async {
+    if (currentGift == null) return;
 
-final messenger = ScaffoldMessenger.of(context);
-try{
+    final messenger = ScaffoldMessenger.of(context);
+    final prefs = await SharedPreferences.getInstance();
+    final userId = prefs.getInt('loggedInUserId');
 
-  // current logined user id
-  final prefs = await SharedPreferences.getInstance();
-  final userId = prefs.getInt('loggedInUserId');
+    if (userId == null) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text('Please login again'),
+        ),
+      );
+      return;
+    }
 
-  if(userId == null){
-    throw Exception('Please login again');
-  }
-  // just look the delecting gift is surely his gift
-  if(currentGift!.userId != userId){
-    throw Exception('You cannot delete another useres gift');
-  }
-  // get hive key before delete
-  final giftKey = await _giftService.getGiftKey(currentGift!);
-  if(giftKey == null){
-    throw Exception('Gift not founded');
-  }
-// cencel gift noti..
-await NotificationService.cancelNotification(giftKey);
-// delete gift using service
-await _giftService.deleteGift(currentGift!, userId);
+    if (currentGift!.userId != userId) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text('You cannot delete another user\'s gift'),
+        ),
+      );
+      return;
+    }
 
-if(!mounted) return;
-Navigator.pop(context);
-messenger.showSnackBar(
-  SnackBar(
-    content: Text("Gift deleted successfully"),
-    ),
-);
-} catch (e) {
-  if(!mounted) return;
-  messenger.showSnackBar(
-    SnackBar(
-      content:  Text("Unable to delete gift: $e"),
+    final giftKey = await _giftService.getGiftKey(currentGift!);
+
+    if (giftKey == null) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text('Gift not found'),
+        ),
+      );
+      return;
+    }
+
+    await NotificationService.cancelNotification(giftKey);
+    await _giftService.deleteGift(currentGift!, userId);
+
+    if (!mounted) return;
+    Navigator.pop(context);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text('Gift deleted successfully'),
       ),
-  );
-}
-}
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-
     final gift = currentGift;
-
     final String giftName = gift?.name ?? 'Watch';
     final String person = gift?.person ?? 'Friend';
     final String price = gift?.price ?? '₹1500';
     final String status = gift?.status ?? 'Purchased';
-
     final Color statusColor = status == 'Purchased'
         ? Colors.green
         : Colors.orange;
 
-    // Gift Image
     Widget giftImage;
 
     if (gift == null || gift.image.isEmpty) {
@@ -122,25 +120,17 @@ messenger.showSnackBar(
         color: MainColour.purple,
       );
     } else if (gift.image.startsWith('base64:')) {
-      try {
-        giftImage = Image.memory(
-          base64Decode(gift.image.substring(7)),
-          fit: BoxFit.contain,
-          errorBuilder: (context, error, stackTrace) {
-            return Icon(
-              Icons.card_giftcard,
-              size: 85,
-              color: MainColour.purple,
-            );
-          },
-        );
-      } catch (e) {
-        giftImage = Icon(
-          Icons.card_giftcard,
-          size: 85,
-          color: MainColour.purple,
-        );
-      }
+      giftImage = Image.memory(
+        base64Decode(gift.image.substring(7)),
+        fit: BoxFit.contain,
+        errorBuilder: (context, error, stackTrace) {
+          return Icon(
+            Icons.card_giftcard,
+            size: 85,
+            color: MainColour.purple,
+          );
+        },
+      );
     } else {
       giftImage = Image.asset(
         gift.image,
@@ -157,7 +147,7 @@ messenger.showSnackBar(
 
     return Scaffold(
       appBar: AppBar(
-        title:  Text(
+        title: Text(
           'Gift Details',
           style: TextStyle(
             color: Colors.white,
@@ -171,7 +161,7 @@ messenger.showSnackBar(
           onPressed: () {
             Navigator.pop(context);
           },
-          icon:  Icon(
+          icon: Icon(
             Icons.arrow_back,
             color: Colors.white,
           ),
@@ -184,16 +174,13 @@ messenger.showSnackBar(
         decoration: BoxDecoration(
           gradient: AppColour.backgroundGradient,
         ),
-
         child: SafeArea(
           child: SingleChildScrollView(
-            padding:  EdgeInsets.all(18),
+            padding: EdgeInsets.all(18),
 
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
-                // Gift Image
                 Center(
                   child: Container(
                     height: 250,
@@ -211,9 +198,7 @@ messenger.showSnackBar(
                   ),
                 ),
 
-                 SizedBox(height: 28),
-
-                // Gift Name and Status
+                SizedBox(height: 28),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
@@ -221,7 +206,7 @@ messenger.showSnackBar(
                     Expanded(
                       child: Text(
                         giftName,
-                        style:  TextStyle(
+                        style: TextStyle(
                           fontSize: 23,
                           fontWeight: FontWeight.bold,
                           color: Colors.black,
@@ -230,7 +215,7 @@ messenger.showSnackBar(
                     ),
 
                     Container(
-                      padding:  EdgeInsets.symmetric(
+                      padding: EdgeInsets.symmetric(
                         horizontal: 12,
                         vertical: 7,
                       ),
@@ -240,7 +225,7 @@ messenger.showSnackBar(
                       ),
                       child: Text(
                         status,
-                        style:  TextStyle(
+                        style: TextStyle(
                           color: Colors.white,
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
@@ -250,12 +235,10 @@ messenger.showSnackBar(
                   ],
                 ),
 
-                 SizedBox(height: 20),
-
-                // Gift Information Card
+                SizedBox(height: 20),
                 Container(
                   width: double.infinity,
-                  padding:  EdgeInsets.all(18),
+                  padding: EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(15),
@@ -263,16 +246,15 @@ messenger.showSnackBar(
                       BoxShadow(
                         color: Colors.black,
                         blurRadius: 8,
-                        offset:  Offset(0, 3),
-                      )
+                        offset: Offset(0, 3),
+                      ),
                     ],
                   ),
 
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-
-                       Text(
+                      Text(
                         'Gift Information',
                         style: TextStyle(
                           fontSize: 18,
@@ -281,59 +263,54 @@ messenger.showSnackBar(
                         ),
                       ),
 
-                       SizedBox(height: 20),
-
-                      detailRow(
-                        Icons.person_outline,
-                        'Gift For',
-                        person,
+                      SizedBox(height: 20),
+                      GiftDetailRow(
+                        icon: Icons.person_outline,
+                        title: 'Gift For',
+                        value: person,
                       ),
 
-                       SizedBox(height: 18),
-
-                      detailRow(
-                        Icons.currency_rupee,
-                        'Price',
-                        price,
+                      SizedBox(height: 18),
+                      GiftDetailRow(
+                        icon: Icons.currency_rupee,
+                        title: 'Price',
+                        value: price,
                       ),
 
-                       SizedBox(height: 18),
-
-                      detailRow(
-                        Icons.info_outline,
-                        'Status',
-                        status,
+                      SizedBox(height: 18),
+                      GiftDetailRow(
+                        icon: Icons.info_outline,
+                        title: 'Status',
+                        value: status,
                       ),
 
                       if (gift?.giftDate != null) ...[
-                         SizedBox(height: 18),
+                        SizedBox(height: 18),
 
-                        detailRow(
-                          Icons.calendar_month,
-                          'Gift Date',
-                          '${gift!.giftDate!.day}/${gift.giftDate!.month}/${gift.giftDate!.year}',
+                        GiftDetailRow(
+                          icon: Icons.calendar_month,
+                          title: 'Gift Date',
+                          value:
+                              '${gift!.giftDate!.day}/${gift.giftDate!.month}/${gift.giftDate!.year}',
                         ),
                       ],
-
                       if (gift?.reminderTime != null) ...[
-                         SizedBox(height: 18),
+                        SizedBox(height: 18),
 
-                        detailRow(
-                          Icons.access_time,
-                          'Reminder Time',
-                          gift!.reminderTime!,
+                        GiftDetailRow(
+                          icon: Icons.access_time,
+                          title: 'Reminder Time',
+                          value: gift!.reminderTime!,
                         ),
                       ],
                     ],
                   ),
                 ),
 
-                 SizedBox(height: 20),
-
-                // Description Card
+                SizedBox(height: 20),
                 Container(
                   width: double.infinity,
-                  padding:  EdgeInsets.all(18),
+                  padding: EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(15),
@@ -342,8 +319,7 @@ messenger.showSnackBar(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-
-                       Row(
+                      Row(
                         children: [
                           Icon(
                             Icons.description_outlined,
@@ -351,7 +327,6 @@ messenger.showSnackBar(
                           ),
 
                           SizedBox(width: 8),
-
                           Text(
                             'Description',
                             style: TextStyle(
@@ -362,13 +337,12 @@ messenger.showSnackBar(
                         ],
                       ),
 
-                       SizedBox(height: 12),
-
+                      SizedBox(height: 12),
                       Text(
                         gift?.description.isNotEmpty == true
                             ? gift!.description
                             : 'No description available.',
-                        style:  TextStyle(
+                        style: TextStyle(
                           fontSize: 15,
                           height: 1.5,
                           color: Colors.black87,
@@ -378,12 +352,9 @@ messenger.showSnackBar(
                   ),
                 ),
 
-                 SizedBox(height: 28),
-
-                // Edit and Delete Buttons
+                SizedBox(height: 28),
                 Row(
                   children: [
-
                     Expanded(
                       child: SizedBox(
                         height: 48,
@@ -396,7 +367,7 @@ messenger.showSnackBar(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child:  Text(
+                          child: Text(
                             'Edit',
                             style: TextStyle(
                               fontSize: 16,
@@ -407,8 +378,7 @@ messenger.showSnackBar(
                       ),
                     ),
 
-                     SizedBox(width: 15),
-
+                    SizedBox(width: 15),
                     Expanded(
                       child: SizedBox(
                         height: 48,
@@ -418,26 +388,24 @@ messenger.showSnackBar(
                               context: context,
                               builder: (dialogContext) {
                                 return AlertDialog(
-                                  title:  Text('Delete Gift'),
-                                  content:  Text(
+                                  title: Text('Delete Gift'),
+
+                                  content: Text(
                                     'Are you sure you want to delete this gift?',
                                   ),
                                   actions: [
-
                                     TextButton(
                                       onPressed: () {
                                         Navigator.pop(dialogContext);
                                       },
-                                      child:  Text('Cancel'),
-                                    ),
-
+                                      child: Text('Cancel'),
+                                    ),                             
                                     TextButton(
                                       onPressed: () async {
                                         Navigator.pop(dialogContext);
-
                                         await deleteGift();
                                       },
-                                      child:  Text(
+                                      child: Text(
                                         'Delete',
                                         style: TextStyle(
                                           color: Colors.red,
@@ -449,6 +417,7 @@ messenger.showSnackBar(
                               },
                             );
                           },
+
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.red,
                             foregroundColor: Colors.white,
@@ -456,7 +425,8 @@ messenger.showSnackBar(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child:  Text(
+
+                          child: Text(
                             'Delete',
                             style: TextStyle(
                               fontSize: 16,
@@ -468,56 +438,12 @@ messenger.showSnackBar(
                     ),
                   ],
                 ),
-
-                 SizedBox(height: 10),
+                SizedBox(height: 10),
               ],
             ),
           ),
         ),
       ),
-    );
-  }
-
-  // Detail Row
-  Widget detailRow(
-    IconData icon,
-    String title,
-    String value,
-  ) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-
-        Icon(
-          icon,
-          color: MainColour.purple,
-          size: 22,
-        ),
-
-         SizedBox(width: 12),
-
-        SizedBox(
-          width: 105,
-          child: Text(
-            title,
-            style:  TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: Colors.black87,
-            ),
-          ),
-        ),
-
-        Expanded(
-          child: Text(
-            value,
-            style:  TextStyle(
-              fontSize: 14,
-              color: Colors.black87,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

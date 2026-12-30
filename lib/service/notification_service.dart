@@ -8,12 +8,12 @@ class NotificationService {
       flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
-  // Initialize Notification and Timezone
+  final time = DateTime.now();
   static Future<void> initialize() async {
-    // Initialize Timezone Database
+   
     tz.initializeTimeZones();
 
-    // Get Device Local Timezone
+
     final timezoneInfo =
         await FlutterTimezone.getLocalTimezone();
 
@@ -21,7 +21,6 @@ class NotificationService {
       tz_location.getLocation(timezoneInfo.identifier),
     );
 
-    // Android Initialization
     const AndroidInitializationSettings androidSettings =
         AndroidInitializationSettings('@mipmap/ic_launcher');
 
@@ -29,20 +28,16 @@ class NotificationService {
         InitializationSettings(
       android: androidSettings,
     );
-
-    // Initialize Notification Plugin
     await flutterLocalNotificationsPlugin.initialize(
       settings: settings,
     );
 
-    // Request Notification Permission
     await flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>()
         ?.requestNotificationsPermission();
   }
 
-  // Request Exact Alarm Permission
   static Future<void> requestExactAlarmPermission() async {
     await flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
@@ -50,7 +45,6 @@ class NotificationService {
         ?.requestExactAlarmsPermission();
   }
 
-  // Schedule Gift Reminder Notification
   static Future<void> scheduleNotification({
     required int id,
     required String title,
@@ -62,7 +56,7 @@ class NotificationService {
       tz_location.local,
     );
 
-    const AndroidNotificationDetails androidDetails =
+     AndroidNotificationDetails androidDetails =
         AndroidNotificationDetails(
       'gift_reminder_channel',
       'Gift Reminders',
@@ -71,20 +65,20 @@ class NotificationService {
       priority: Priority.high,
     );
 
-    const NotificationDetails notificationDetails =
+     NotificationDetails notificationDetails =
         NotificationDetails(
       android: androidDetails,
     );
 
-    await flutterLocalNotificationsPlugin.zonedSchedule(
-      id: id,
-      title: title,
-      body: body,
-      scheduledDate: scheduledTime,
-      notificationDetails: notificationDetails,
-      androidScheduleMode:
-          AndroidScheduleMode.exactAllowWhileIdle,
-    );
+    // await flutterLocalNotificationsPlugin.zonedSchedule(
+    //   id: id,
+    //   title: title,
+    //   body: body,
+    //   scheduledDate: scheduledTime,
+    //   notificationDetails: notificationDetails,
+    //   androidScheduleMode:
+    //       AndroidScheduleMode.exactAllowWhileIdle,
+    // );
   }
 
  static Future<void> cancelNotification(int id) async {
